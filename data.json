@@ -1,0 +1,21 @@
+{
+    "links": [
+        {
+            "img": "/gfx/icons/facebook.png",
+            "link": "https://www.facebook.com/LizardsGames"
+        },
+        {
+            "img": "/gfx/icons/youtube.png",
+            "link": "https://www.youtube.com/channel/UC49m_Rts8Yljp1KCMRlBO5A"
+        },
+        {
+            "img": "/gfx/icons/gamejolt.jpg",
+            "link": "https://gamejolt.com/@LizardsGames"
+        },
+        {
+            "img": "/gfx/icons/mail.png",
+            "link": "javascript:email()"
+        }
+    ],
+    "contactEmail": "contact@lizards.games"
+}

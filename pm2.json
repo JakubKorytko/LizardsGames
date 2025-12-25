@@ -1,0 +1,9 @@
+{
+    "script": "./server.js",
+    "watch": true,
+    "ignore_watch": ["static"],
+    "watch_options": {
+        "followSymlinks": false
+    },
+    "name": "LizardsGames"
+}

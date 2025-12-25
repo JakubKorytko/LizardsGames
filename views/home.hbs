@@ -1,0 +1,11 @@
+<h1 id="title" style="color: white;">Games made by LizardsGames</h1>
+
+<div id="icons">
+{{#each links}}
+<social-icon img="{{this.img}}" width="0px" height="100%" link="{{this.link}}"></social-icon>
+{{/each}}
+</div>
+
+{{#each games}}
+<game-div class="game" width="30%" height="0px" price="{{this.price}}" {{this.status}} img="{{this.img}}" link={{this.link}} title="{{this.name}}">{{this.desc}}</game-div>
+{{/each}}
