@@ -42,6 +42,9 @@ function setLamp(on, lamp) {
 function placeGlow(lamp, glow) {
   if (!glow) return;
   const box = lamp.getBoundingClientRect();
-  glow.style.setProperty('--lamp-x', `${box.left + box.width * 0.16}px`);
-  glow.style.setProperty('--lamp-y', `${box.top + box.height * 0.48}px`);
+  const narrow = window.matchMedia('(max-width: 800px)').matches;
+  const fx = narrow ? 0.35 : 0.16;
+  const fy = narrow ? 0.39 : 0.48;
+  glow.style.setProperty('--lamp-x', `${box.left + box.width * fx}px`);
+  glow.style.setProperty('--lamp-y', `${box.top + box.height * fy}px`);
 }

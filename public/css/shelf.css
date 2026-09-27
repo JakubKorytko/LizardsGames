@@ -7,13 +7,16 @@
 }
 
 #games {
-    width: fit-content;
-    max-width: min(70vw, 1470px);
+    container-type: inline-size;
+    width: var(--top-w);
+    max-width: 100%;
+    margin-top: auto;
     overflow: visible;
 }
 
 .shelf-stage {
-    --book_size: clamp(224px, 11.2vw + 8.4vh, 392px);
+    /* Width only. A shorter window does not shrink this shelf. */
+    --book_size: min(28cqw, 440px);
     --case_ratio: 0.78;
     --case_w: calc(var(--book_size) * var(--case_ratio));
     --plank-h: calc(114% * 71 / 1390);
@@ -27,8 +30,8 @@
     display: flex;
     justify-content: center;
     align-items: flex-end;
-    gap: clamp(0.2rem, 0.45vw, 0.55rem);
-    padding: 0 4% 0;
+    gap: 0.45rem;
+    padding: 0;
     margin-bottom: calc(var(--plank-h) * -0.18);
 }
 
@@ -38,6 +41,7 @@ body.case-open .shelf-cases {
 
 .game-slot {
     position: relative;
+    flex-shrink: 0;
     width: calc(var(--case_w) * 1.02);
     height: var(--book_size);
     z-index: calc(var(--n) - var(--i));
@@ -46,6 +50,7 @@ body.case-open .shelf-cases {
 .shelf-prop {
     position: relative;
     z-index: 1;
+    flex-shrink: 0;
     display: block;
     width: auto;
     height: calc(var(--book_size) * 0.72);
@@ -64,9 +69,10 @@ body.case-open .shelf-cases {
 .shelf-lamp {
     appearance: none;
     display: block;
+    flex-shrink: 0;
     height: calc(var(--book_size) * 0.98);
     width: max-content;
-    margin-left: clamp(1.4rem, 2.4vw, 2.6rem);
+    margin-left: 0.45rem;
     padding: 0;
     border: 0;
     background: transparent;
@@ -110,8 +116,8 @@ body.lamp-off .shelf-lamp .lamp-face-off {
 }
 
 .shelf-plant {
-    height: calc(var(--book_size) * 0.7);
-    margin-right: clamp(1.4rem, 2.4vw, 2.6rem);
+    height: calc(var(--book_size) * 0.9);
+    margin-right: 0.45rem;
 }
 
 .shelf-plank {
@@ -123,7 +129,8 @@ body.lamp-off .shelf-lamp .lamp-face-off {
 
 .shelf-art {
     display: block;
-    width: 100%;
+    width: 0;
+    min-width: 100%;
     height: auto;
     pointer-events: none;
     user-select: none;

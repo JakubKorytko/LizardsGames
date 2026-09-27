@@ -1,8 +1,10 @@
 .social-shelf {
     position: relative;
     z-index: 2;
-    width: min(52vw, 860px);
+    width: var(--bot-w);
+    max-width: 100%;
     margin-top: clamp(1.2rem, 3.5vh, 2.4rem);
+    margin-bottom: auto;
 }
 
 .social-shelf .shelf-plank {
@@ -17,7 +19,7 @@
     align-items: flex-end;
     justify-content: center;
     gap: clamp(0.7rem, 1.6vw, 1.4rem);
-    margin: 0 0 -0.35em;
+    margin: 0 0 calc(var(--bot-w) * 71 / 1390 * -0.35);
     padding: 0 8%;
 }
 
@@ -32,8 +34,11 @@
 
 .social-fig img {
     display: block;
-    width: 100%;
+    width: auto;
+    max-width: 100%;
     height: auto;
+    max-height: min(15vh, calc(var(--book_size) * 0.52));
+    margin-inline: auto;
     pointer-events: none;
     user-select: none;
     filter: drop-shadow(0 5px 6px rgba(0, 0, 0, 0.4));

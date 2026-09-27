@@ -10,7 +10,6 @@
 .game {
     --case_x: -10deg;
     --case_y: -30deg;
-    --book_size: clamp(224px, 11.2vw + 8.4vh, 392px);
     --case_ratio: 0.78;
     --case_w: calc(var(--book_size) * var(--case_ratio));
     --case_h: var(--book_size);

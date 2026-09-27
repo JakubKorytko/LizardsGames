@@ -1,20 +1,17 @@
 .brand-sign {
-    --sign-hang: clamp(1.6rem, 4.8vh, 3.2rem);
     display: flex;
     align-items: center;
     justify-content: center;
-    position: absolute;
-    top: var(--sign-hang);
-    left: 50%;
+    position: relative;
+    flex-shrink: 0;
     z-index: 3;
     width: min(32vw, 26rem);
-    margin: 0;
+    margin: var(--sign-hang) 0 0;
     padding: 0.65rem 1.15rem 0.7rem;
     background: #f3ead3;
     border: 1px solid #d5c4a2;
     border-radius: 5px;
     box-shadow: 0 7px 16px rgba(0, 0, 0, 0.38);
-    transform: translateX(-50%);
 }
 
 .brand-sign::before {

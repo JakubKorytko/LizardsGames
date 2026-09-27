@@ -35,16 +35,22 @@ body {
 }
 
 .lounge {
+    --sign-hang: clamp(1.6rem, 4.8vh, 3.2rem);
+    /* Top shelf tracks width. Past ~2000px it grows, eased to 85% so
+       a 2560-wide screen is not oversized. Height never feeds this size. */
+    --top-w: min(82vw, 1680px, max(960px, calc((100vw - 1040px) * 0.85)));
+    --book_size: min(calc(var(--top-w) * 0.28), 440px);
+    --bot-w: min(860px, calc(var(--top-w) * 1.14), max(15rem, calc(100vw - 424px)));
     position: relative;
     z-index: 2;
     display: flex;
     flex: 1;
     flex-direction: column;
     align-items: center;
-    justify-content: center;
+    justify-content: flex-start;
     gap: 0;
     min-height: 0;
-    padding: 2.5vh 0 4vh;
+    padding: 0 0 4vh;
 }
 
 .lounge::after {
