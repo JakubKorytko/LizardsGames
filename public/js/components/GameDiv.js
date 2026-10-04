@@ -49,7 +49,10 @@ class GameDiv extends HTMLElement {
         this.openCompactLink(event);
         return;
       }
-      this.setOpen(!this.isOpen);
+      if (this.isOpen) {
+        return;
+      }
+      this.setOpen(true);
     });
 
     this.addEventListener('keydown', (event) => {
@@ -59,7 +62,10 @@ class GameDiv extends HTMLElement {
           this.openCompactLink(event);
           return;
         }
-        this.setOpen(!this.isOpen);
+        if (this.isOpen) {
+          return;
+        }
+        this.setOpen(true);
       }
     });
   }
