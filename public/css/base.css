@@ -1,0 +1,94 @@
+@font-face {
+    font-family: pixelFont;
+    src: url(/PressStart2P-Regular.ttf);
+}
+
+:root {
+    --book_size: 200px;
+    --disk_color: #d3eaff;
+    --inside_color: #2f8c38;
+    --cover_color: #246b2c;
+    --front_font_size: 0.7rem;
+    --cream: #f4f0e4;
+    --forest: #14110e;
+}
+
+* {
+    box-sizing: border-box;
+}
+
+html,
+body {
+    font-family: pixelFont, ui-sans-serif, system-ui, sans-serif;
+    width: 100%;
+    height: 100%;
+    margin: 0;
+    padding: 0;
+    background: var(--forest) url("/gfx/lounge-bg.png") center bottom / cover no-repeat;
+}
+
+body {
+    display: flex;
+    flex-direction: column;
+    overflow: hidden;
+    color: var(--cream);
+}
+
+.lounge {
+    --sign-hang: clamp(1.6rem, 4.8vh, 3.2rem);
+    /* Top shelf tracks width. Past ~2000px it grows, eased to 85% so
+       a 2560-wide screen is not oversized. Height never feeds this size. */
+    --top-w: min(82vw, 1680px, max(960px, calc((100vw - 1040px) * 0.85)));
+    --book_size: min(calc(var(--top-w) * 0.28), 440px);
+    --bot-w: min(860px, calc(var(--top-w) * 1.14), max(15rem, calc(100vw - 424px)));
+    position: relative;
+    z-index: 2;
+    display: flex;
+    flex: 1;
+    flex-direction: column;
+    align-items: center;
+    justify-content: flex-start;
+    gap: 0;
+    min-height: 0;
+    padding: 0 0 4vh;
+}
+
+.lounge::after {
+    content: "";
+    position: fixed;
+    inset: 0;
+    background: rgba(0, 0, 0, 0);
+    pointer-events: none;
+    z-index: 4;
+    transition: background 0.45s ease;
+}
+
+body.lamp-off .lounge::after {
+    background: rgba(0, 0, 0, 0.5);
+}
+
+.lamp-glow {
+    position: fixed;
+    inset: 0;
+    z-index: 3;
+    pointer-events: none;
+    background:
+        radial-gradient(
+            circle min(12vw, 16vh) at var(--lamp-x, 70%) var(--lamp-y, 40%),
+            rgba(255, 214, 150, 0.52) 0%,
+            rgba(255, 176, 80, 0.18) 46%,
+            transparent 72%
+        ),
+        radial-gradient(
+            circle min(36vw, 46vh) at var(--lamp-x, 70%) var(--lamp-y, 40%),
+            rgba(255, 200, 120, 0.3) 0%,
+            rgba(255, 168, 70, 0.12) 40%,
+            transparent 70%
+        );
+    opacity: 1;
+    transition: opacity 0.45s ease;
+}
+
+body.lamp-off .lamp-glow {
+    opacity: 0;
+}

@@ -1,17 +1,12 @@
 import { resizeBlocks, initResizeHandlers } from './utils/resize.js';
-import { openEmailDialog } from './utils/email.js';
+import { initLamp } from './utils/lamp.js';
 import './components/index.js';
-
-// Make email function globally available for inline handlers
-window.email = function() {
-  const contactEmail = window.contactEmail || 'contact@lizards.games';
-  openEmailDialog(contactEmail);
-};
 
 $(document).ready(function() {
   resizeBlocks();
   initResizeHandlers();
-  
+  initLamp();
+
   setTimeout(function() {
     const loadingBlock = document.getElementById('loadingb');
     if (loadingBlock) {
@@ -19,4 +14,3 @@ $(document).ready(function() {
     }
   }, 500);
 });
-

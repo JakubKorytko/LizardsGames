@@ -1,0 +1,155 @@
+.bookcase-art {
+    display: none;
+}
+
+.bookcase {
+    display: contents;
+}
+
+#games {
+    container-type: inline-size;
+    width: var(--top-w);
+    max-width: 100%;
+    margin-top: auto;
+    overflow: visible;
+}
+
+.shelf-stage {
+    /* Width only. A shorter window does not shrink this shelf. */
+    --book_size: min(28cqw, 440px);
+    --case_ratio: 0.78;
+    --case_w: calc(var(--book_size) * var(--case_ratio));
+    --plank-h: calc(114% * 71 / 1390);
+    position: relative;
+    width: 100%;
+}
+
+.shelf-cases {
+    position: relative;
+    z-index: 2;
+    display: flex;
+    justify-content: center;
+    align-items: flex-end;
+    gap: 0.45rem;
+    padding: 0;
+    margin-bottom: calc(var(--plank-h) * -0.18);
+}
+
+body.case-open .shelf-cases {
+    perspective: none;
+}
+
+.game-slot {
+    position: relative;
+    flex-shrink: 0;
+    width: calc(var(--case_w) * 1.02);
+    height: var(--book_size);
+    z-index: calc(var(--n) - var(--i));
+}
+
+.shelf-prop {
+    position: relative;
+    z-index: 1;
+    flex-shrink: 0;
+    display: block;
+    width: auto;
+    height: calc(var(--book_size) * 0.72);
+    object-fit: contain;
+    object-position: bottom center;
+    pointer-events: none;
+    user-select: none;
+    margin-bottom: 0;
+}
+
+.shelf-stage,
+.shelf-cases {
+    overflow: visible;
+}
+
+.shelf-lamp {
+    appearance: none;
+    display: block;
+    flex-shrink: 0;
+    height: calc(var(--book_size) * 0.98);
+    width: max-content;
+    margin-left: 0.45rem;
+    padding: 0;
+    border: 0;
+    background: transparent;
+    cursor: pointer;
+    pointer-events: auto;
+    overflow: visible;
+    z-index: 5;
+    line-height: 0;
+    font-size: 0;
+}
+
+.shelf-lamp:focus-visible {
+    outline: 2px solid var(--cream);
+    outline-offset: 4px;
+}
+
+.shelf-lamp .lamp-face {
+    display: block;
+    height: 100%;
+    width: auto;
+    object-fit: contain;
+    object-position: bottom center;
+    pointer-events: none;
+    user-select: none;
+    transition: opacity 0.35s ease;
+}
+
+.shelf-lamp .lamp-face-off {
+    position: absolute;
+    left: 0;
+    bottom: 0;
+    opacity: 0;
+}
+
+body.lamp-off .shelf-lamp .lamp-face-on {
+    opacity: 0;
+}
+
+body.lamp-off .shelf-lamp .lamp-face-off {
+    opacity: 1;
+}
+
+.shelf-plant {
+    height: calc(var(--book_size) * 0.9);
+    margin-right: 0.45rem;
+}
+
+.shelf-plank {
+    position: relative;
+    z-index: 1;
+    width: 114%;
+    margin: 0 -7%;
+}
+
+.shelf-art {
+    display: block;
+    width: 0;
+    min-width: 100%;
+    height: auto;
+    pointer-events: none;
+    user-select: none;
+}
+
+.shelf-plank::after {
+    content: "";
+    position: absolute;
+    left: 2%;
+    right: 2%;
+    top: 75%;
+    height: 0;
+    padding-bottom: 12%;
+    background: radial-gradient(
+        ellipse 88% 75% at 50% 0%,
+        rgba(0, 0, 0, 0.92) 0%,
+        rgba(0, 0, 0, 0.55) 42%,
+        transparent 72%
+    );
+    pointer-events: none;
+    z-index: -1;
+}

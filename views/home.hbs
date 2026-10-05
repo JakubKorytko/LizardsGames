@@ -1,11 +1,64 @@
-<h1 id="title" style="color: white;">Games made by LizardsGames</h1>
+<img class="ivy ivy-left" src="/gfx/ivy/left.png" alt="" aria-hidden="true">
+<img class="ivy ivy-right" src="/gfx/ivy/right.png" alt="" aria-hidden="true">
+<div class="lamp-glow" aria-hidden="true"></div>
 
-<div id="icons">
-{{#each links}}
-<social-icon img="{{this.img}}" width="0px" height="100%" link="{{this.link}}"></social-icon>
-{{/each}}
+<div class="lounge">
+  <header class="brand-sign">
+    <img src="/gfx/brand.png" alt="LizardsGames">
+  </header>
+  <div class="bookcase">
+    <img class="bookcase-art" src="/gfx/shelf/case.png" alt="" aria-hidden="true">
+    <main id="games" style="--n: {{games.length}}">
+      <div class="shelf-stage">
+        <div class="shelf-cases">
+          <img class="shelf-prop shelf-plant" src="/gfx/shelf/plant.png" alt="" aria-hidden="true">
+          {{#each games}}
+          <div class="game-slot" style="--i: {{@index}}">
+            <game-div
+              class="game"
+              style="--i: {{@index}}"
+              price="{{this.price}}"
+              img="{{this.img}}"
+              link="{{this.link}}"
+              title="{{this.name}}"
+              {{#if this.disabled}}disabled{{/if}}
+              {{#if this.tba}}tba{{/if}}
+            >{{this.desc}}</game-div>
+          </div>
+          {{/each}}
+          <button type="button" class="shelf-prop shelf-lamp" aria-pressed="true" aria-label="Turn lamp off">
+            <img class="lamp-face lamp-face-on" src="/gfx/lamp/on.png" alt="">
+            <img class="lamp-face lamp-face-off" src="/gfx/lamp/off.png" alt="">
+          </button>
+        </div>
+        <div class="shelf-plank">
+          <img class="shelf-art" src="/gfx/shelf/plank.png" alt="">
+        </div>
+      </div>
+    </main>
+    <aside class="social-shelf">
+      <nav id="icons" class="social-shelf-items" aria-label="Social">
+        {{#each links}}
+        {{#if this.link}}
+        <a class="social-fig" href="{{this.link}}" target="_blank" rel="noopener noreferrer" aria-label="{{this.label}}">
+          <img src="{{this.img}}" alt="">
+        </a>
+        {{else}}
+        <a class="social-fig" href="mailto:{{../contactEmail}}" aria-label="{{this.label}}">
+          <img src="{{this.img}}" alt="">
+        </a>
+        {{/if}}
+        {{/each}}
+      </nav>
+      <div class="shelf-plank">
+        <img class="shelf-art" src="/gfx/shelf/plank.png" alt="">
+      </div>
+    </aside>
+  </div>
 </div>
 
-{{#each games}}
-<game-div class="game" width="30%" height="0px" price="{{this.price}}" img="{{this.img}}" link="{{this.link}}" title="{{this.name}}">{{this.desc}}</game-div>
-{{/each}}
+<div class="case-backdrop" hidden></div>
+<button type="button" class="case-close" hidden aria-label="Close">
+  <span aria-hidden="true">×</span>
+  <small>ESC</small>
+</button>

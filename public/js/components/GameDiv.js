@@ -1,289 +1,163 @@
-/**
- * Custom element for displaying game cards
- */
+import { buildCase } from './caseMarkup.js';
+import {
+  bindCaseListeners,
+  getActiveCase,
+  isCompactLayout,
+  parkCase,
+  playShelfFlip,
+  prefersReducedMotion,
+  restartLidOpen,
+  restoreCase,
+  setActiveCase,
+  shelfRotation,
+  syncOverlay
+} from './caseStage.js';
+
 class GameDiv extends HTMLElement {
   constructor() {
     super();
+    this.isOpen = false;
     this.init();
   }
 
   init() {
-    const width = this.getAttribute('width');
-    const height = this.getAttribute('height');
     const image = this.getAttribute('img');
     const link = this.getAttribute('link');
     const title = this.getAttribute('title');
     const price = this.getAttribute('price');
-    const text = this.innerText;
+    const text = (this.textContent || '').trim();
     const disabled = this.hasAttribute('disabled');
     const tba = this.hasAttribute('tba');
 
-    this.validateAttributes({ width, height, image, link, title, price, text });
+    if (!image || !title) {
+      console.error('game-div needs img and title');
+    }
 
-    // Clean up attributes
-    ['src', 'disabled', 'img', 'height', 'width', 'title', 'price', 'link'].forEach(attr => {
+    ['src', 'img', 'height', 'width', 'title', 'price', 'link'].forEach((attr) => {
       this.removeAttribute(attr);
     });
-    this.innerHTML = '';
 
-    // Add styles
-    this.addStyles();
-
-    // Calculate dimensions
-    const calculatedWidth = this.calculateDimension(width, 'width');
-    const calculatedHeight = this.calculateDimension(height, 'height');
-
-    // Build component
-    this.buildComponent({
-      width: calculatedWidth,
-      height: calculatedHeight,
-      image,
-      link,
-      title,
-      price,
-      text,
-      disabled,
-      tba
-    });
+    this.replaceChildren();
+    buildCase(this, { image, link, title, price, text, disabled, tba });
+    this.bindCase();
+    bindCaseListeners();
   }
 
-  validateAttributes(attrs) {
-    const required = ['width', 'height', 'image', 'link', 'title', 'price', 'text'];
-    required.forEach(key => {
-      if (!attrs[key]) {
-        console.error(`Add ${key} attribute to game-div element`);
+  bindCase() {
+    this.addEventListener('click', (event) => {
+      if (isCompactLayout()) {
+        this.openCompactLink(event);
+        return;
+      }
+      if (this.isOpen) {
+        return;
+      }
+      this.setOpen(true);
+    });
+
+    this.addEventListener('keydown', (event) => {
+      if (event.key === 'Enter' || event.key === ' ') {
+        event.preventDefault();
+        if (isCompactLayout()) {
+          this.openCompactLink(event);
+          return;
+        }
+        if (this.isOpen) {
+          return;
+        }
+        this.setOpen(true);
       }
     });
   }
 
-  calculateDimension(value, type) {
-    if (value.includes('%')) {
-      const percent = parseFloat(value.split('%')[0]) / 100;
-      const parentSize = parseFloat($(this.parentNode).css(type).split('px')[0]);
-      return `${parentSize * percent}px`;
+  openCompactLink(event) {
+    if (event.target.closest('a')) {
+      return;
     }
-    return value.includes('px') ? value : `${value}px`;
-  }
-
-  addStyles() {
-    if (!document.getElementById('game-div-styles')) {
-      const style = document.createElement('style');
-      style.id = 'game-div-styles';
-      style.innerHTML = `
-        :root {
-          --ggs: 2;
-        }
-        .gg-play-button {
-          box-sizing: border-box;
-          position: relative;
-          display: block;
-          transform: scale(var(--ggs, 1));
-          width: 22px;
-          height: 22px;
-        }
-        .gg-play-button::before {
-          content: "";
-          display: block;
-          box-sizing: border-box;
-          position: absolute;
-          width: 0;
-          height: 10px;
-          border-top: 5px solid transparent;
-          border-bottom: 5px solid transparent;
-          border-left: 6px solid;
-          top: 6px;
-          left: 9px;
-        }
-        @font-face {
-          font-family: pixelFont;
-          src: url(/PressStart2P-Regular.ttf);
-        }
-      `;
-      document.head.appendChild(style);
+    const play = this.querySelector('a.game-play:not(.is-disabled)');
+    if (play?.href) {
+      window.open(play.href, play.target || '_blank', 'noopener,noreferrer');
     }
   }
 
-  buildComponent({ width, height, image, link, title, price, text, disabled, tba }) {
-    $(this).css({
-      fontFamily: 'pixelFont',
-      width,
-      height,
-      display: 'block',
-      position: 'relative',
-      borderRadius: '10%',
-      overflow: 'hidden'
-    });
-
-    // Image container
-    const imgContainer = this.createImageContainer(image, price, tba);
-    
-    // Content container
-    const contentContainer = this.createContentContainer(title, text, link, disabled, tba);
-
-    // Disabled overlay
-    if (disabled || tba) {
-      const overlay = this.createDisabledOverlay(disabled, tba);
-      this.appendChild(overlay);
+  setOpen(open, { immediate = false } = {}) {
+    if (open && isCompactLayout()) {
+      return;
     }
 
-    this.appendChild(imgContainer);
-    this.appendChild(contentContainer);
-
-    // Apply fitText
-    $('.game-title', this).fitText(2);
-    $('.game-disabled-text', this).fitText(2);
-    $('.game-info', this).fitText(1.07);
-    $('.game-desc', this).fitText(2.8);
-    $('.game-play', this).fitText(2);
-  }
-
-  createImageContainer(image, price, tba) {
-    const container = document.createElement('div');
-    $(container).css({
-      width: '100%',
-      height: '60%',
-      position: 'relative',
-      display: 'block',
-      backgroundImage: `url(${image})`,
-      backgroundSize: 'cover',
-      backgroundRepeat: 'no-repeat',
-      backgroundPosition: 'center'
-    });
-
-    const infoDiv = document.createElement('div');
-    infoDiv.className = 'game-info';
-    $(infoDiv).css({
-      position: 'absolute',
-      left: '10px',
-      top: '10px',
-      opacity: '0.7',
-      width: '40%',
-      whiteSpace: 'nowrap',
-      height: '15%',
-      textAlign: 'center',
-      backgroundColor: 'black',
-      color: 'white',
-      padding: '15px',
-      borderRadius: '200000px',
-      display: 'flex',
-      justifyContent: 'center',
-      alignItems: 'center'
-    });
-
-    if (tba) {
-      infoDiv.innerHTML = '<span style="display: inline-block">TBA</span>';
-    } else {
-      const priceSpan = document.createElement('span');
-      priceSpan.textContent = price;
-      $(priceSpan).css({ display: 'inline-block' });
-      infoDiv.appendChild(priceSpan);
+    if (this._closeTimer) {
+      clearTimeout(this._closeTimer);
+      this._closeTimer = null;
     }
 
-    container.appendChild(infoDiv);
-    return container;
-  }
-
-  createContentContainer(title, text, link, disabled, tba) {
-    const container = document.createElement('div');
-    $(container).css({
-      width: '100%',
-      height: '40%'
-    });
-
-    // Title
-    const titleDiv = document.createElement('div');
-    titleDiv.className = 'game-title';
-    titleDiv.textContent = title;
-    $(titleDiv).css({
-      textAlign: 'center',
-      fontWeight: 'bold',
-      display: 'flex',
-      justifyContent: 'center',
-      alignItems: 'center',
-      backgroundColor: '#262626',
-      color: 'white',
-      height: '30%'
-    });
-
-    // Description
-    const descDiv = document.createElement('div');
-    descDiv.className = 'game-desc';
-    descDiv.textContent = text;
-    $(descDiv).css({
-      textAlign: 'center',
-      fontWeight: 'bold',
-      display: 'block',
-      width: '90%',
-      padding: '0 5%',
-      lineHeight: '150%',
-      backgroundColor: '#323232',
-      color: 'white',
-      paddingTop: '2%',
-      height: '45%'
-    });
-
-    // Play button
-    const playLink = document.createElement('a');
-    playLink.className = 'game-play';
-    if (!disabled && !tba) {
-      playLink.href = link;
-      playLink.target = '_blank';
-      const icon = document.createElement('i');
-      icon.className = 'gg-play-button';
-      playLink.appendChild(icon);
-    } else {
-      $(playLink).css({ backgroundColor: 'rgb(50, 50, 50)' });
+    if (this._flip) {
+      this._flip.cancel();
+      this._flip = null;
     }
-    $(playLink).css({
-      textAlign: 'center',
-      fontWeight: 'bold',
-      display: 'flex',
-      justifyContent: 'center',
-      alignItems: 'center',
-      backgroundColor: disabled || tba ? 'rgb(50, 50, 50)' : '#165320',
-      color: 'white',
-      height: '21%',
-      textDecoration: 'none'
-    });
 
-    container.appendChild(titleDiv);
-    container.appendChild(descDiv);
-    container.appendChild(playLink);
-    return container;
+    if (!open) {
+      if (!this.isOpen && !this.classList.contains('active')) {
+        return;
+      }
+      if (this.classList.contains('is-closing') && !immediate) {
+        return;
+      }
+      if (immediate || prefersReducedMotion()) {
+        this.snapClosed();
+        return;
+      }
+      this.classList.add('is-closing');
+      this._closeTimer = setTimeout(() => this.finishClose(), 520);
+      return;
+    }
+
+    const activeCase = getActiveCase();
+    if (activeCase && activeCase !== this) {
+      activeCase.setOpen(false, { immediate: true });
+    }
+
+    this.classList.remove('is-closing');
+    this._flip = playShelfFlip(this, () => {
+      this.isOpen = true;
+      parkCase(this);
+      this.classList.add('active');
+      restartLidOpen(this);
+      this.setAttribute('aria-expanded', 'true');
+      document.body.classList.add('case-open');
+      setActiveCase(this);
+      syncOverlay(true);
+    }, 'translateX(46%) rotateX(-5deg) rotateY(-30deg)');
   }
 
-  createDisabledOverlay(disabled, tba) {
-    const overlay = document.createElement('div');
-    $(overlay).css({
-      width: '100%',
-      position: 'absolute',
-      height: '100%',
-      zIndex: '4',
-      opacity: '1'
-    });
+  snapClosed() {
+    this.classList.remove('is-closing', 'active', 'is-flipping');
+    this.isOpen = false;
+    this.setAttribute('aria-expanded', 'false');
+    restoreCase(this);
+    if (getActiveCase() === this) {
+      setActiveCase(null);
+    }
+    if (!getActiveCase()) {
+      document.body.classList.remove('case-open');
+      syncOverlay(false);
+    }
+  }
 
-    const textOverlay = document.createElement('div');
-    textOverlay.className = 'game-disabled-text';
-    const message = tba ? 'Game not published yet' : 'Game disabled';
-    textOverlay.innerHTML = `<span>${message}</span>`;
-    $(textOverlay).css({
-      width: '100%',
-      height: '15%',
-      zIndex: '5',
-      top: '50%',
-      position: 'absolute',
-      transform: 'translate(0, -50%)',
-      backgroundColor: 'gray',
-      display: 'flex',
-      justifyContent: 'center',
-      alignItems: 'center',
-      opacity: '1'
-    });
-
-    overlay.appendChild(textOverlay);
-    return overlay;
+  finishClose() {
+    this._closeTimer = null;
+    this.classList.remove('is-closing');
+    this._flip = playShelfFlip(this, () => {
+      this.isOpen = false;
+      this.classList.remove('active');
+      this.setAttribute('aria-expanded', 'false');
+      restoreCase(this);
+      if (getActiveCase() === this) {
+        setActiveCase(null);
+      }
+      document.body.classList.remove('case-open');
+      syncOverlay(false);
+    }, shelfRotation(this));
   }
 }
 
 customElements.define('game-div', GameDiv);
-
