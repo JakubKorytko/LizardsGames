@@ -51,18 +51,35 @@ function initLamp(): void {
     on = true;
   }
   setLamp(on, lamp);
-  placeGlow(lamp, glowEl);
+
+  const syncGlow = (): void => {
+    placeGlow(lamp, glowEl);
+  };
+  syncGlow();
 
   lamp.addEventListener('click', () => {
     setLamp(document.body.classList.contains('lamp-off'), lamp);
   });
 
-  const syncGlow = (): void => {
-    placeGlow(lamp, glowEl);
-  };
   window.addEventListener('resize', syncGlow);
-  if (typeof ResizeObserver === 'function') {
-    new ResizeObserver(syncGlow).observe(lamp);
+  if (document.readyState !== 'complete') {
+    window.addEventListener('load', syncGlow, { once: true });
+  }
+  void document.fonts.ready.then(syncGlow);
+  if (typeof ResizeObserver !== 'function') {
+    return;
+  }
+  const observer = new ResizeObserver(syncGlow);
+  const boxes = [
+    lamp,
+    lamp.closest('#games'),
+    document.querySelector('.brand-sign'),
+    document.querySelector('.social-shelf'),
+  ];
+  for (const box of boxes) {
+    if (box instanceof HTMLElement) {
+      observer.observe(box);
+    }
   }
 }
 
