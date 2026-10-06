@@ -1,6 +1,6 @@
 # LizardsGames Website
 
-Shelf site for LizardsGames. Astro renders the lounge, TypeScript runs the case and lamp, and a Node server keeps the clicker score endpoint.
+Shelf site for LizardsGames. Astro renders the lounge and TypeScript runs the case and lamp.
 
 ## Requirements
 
