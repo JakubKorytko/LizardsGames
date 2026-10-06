@@ -1,3 +1,7 @@
+---
+import { gfx } from "@shared/gfx";
+---
+
 <div id="loadingb" class="loading-block" aria-hidden="true">
   <div class="loading-sizer">
     <div class="loading-fade">
@@ -5,7 +9,7 @@
         <div class="loading-img animate__animated animate__rotateIn">
           <img
             class="animate__animated animate__zoomIn animate__slow"
-            src="/gfx/icon.png"
+            src={gfx("icon.png")}
             alt=""
           />
         </div>

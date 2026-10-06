@@ -24,8 +24,7 @@ body {
   height: 100%;
   margin: 0;
   padding: 0;
-  background: var(--forest) url('/gfx/lounge-bg.png') center bottom / cover
-    no-repeat;
+  background: var(--forest) var(--lounge-bg) center bottom / cover no-repeat;
 }
 
 body {

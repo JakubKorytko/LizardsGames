@@ -1,15 +1,18 @@
 ---
 import "@app/styles/animate.css";
 import "@app/styles/global.css";
+import { gfx } from "@shared/gfx";
+
+const loungeBg = `url('${gfx("lounge-bg.png")}')`;
 ---
 
 <!doctype html>
-<html lang="en">
+<html lang="en" style={`--lounge-bg: ${loungeBg}`}>
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>LizardsGames</title>
-    <link rel="icon" href="/gfx/icon.png" type="image/x-icon" />
+    <link rel="icon" href={gfx("icon.png")} type="image/x-icon" />
     <script is:inline async src="https://www.googletagmanager.com/gtag/js?id=G-8W191VE0VB"></script>
     <script is:inline>
       window.dataLayer = window.dataLayer || [];

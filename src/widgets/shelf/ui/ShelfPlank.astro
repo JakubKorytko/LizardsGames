@@ -1,4 +1,6 @@
 ---
+import { gfx } from "@shared/gfx";
+
 interface Props {
   flush?: boolean;
 }
@@ -7,7 +9,7 @@ const { flush = false } = Astro.props;
 ---
 
 <div class:list={["shelf-plank", { "is-flush": flush }]}>
-  <img class="shelf-art" src="/gfx/shelf/plank.png" alt="" />
+  <img class="shelf-art" src={gfx("shelf/plank.png")} alt="" />
 </div>
 
 <style>

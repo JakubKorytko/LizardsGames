@@ -1,4 +1,5 @@
 ---
+import { gfx } from "@shared/gfx";
 import GameShelf from "@widgets/shelf/ui/GameShelf.astro";
 import SocialShelf from "@widgets/shelf/ui/SocialShelf.astro";
 
@@ -15,7 +16,7 @@ const { games, links, contactEmail } = Astro.props;
 ---
 
 <div class="bookcase">
-  <img class="bookcase-art" src="/gfx/shelf/case.png" alt="" aria-hidden="true" />
+  <img class="bookcase-art" src={gfx("shelf/case.png")} alt="" aria-hidden="true" />
   <GameShelf games={games} />
   <SocialShelf links={links} contactEmail={contactEmail} />
 </div>

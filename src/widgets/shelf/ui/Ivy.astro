@@ -1,5 +1,9 @@
-<img class="ivy ivy-left" src="/gfx/ivy/left.png" alt="" aria-hidden="true" />
-<img class="ivy ivy-right" src="/gfx/ivy/right.png" alt="" aria-hidden="true" />
+---
+import { gfx } from "@shared/gfx";
+---
+
+<img class="ivy ivy-left" src={gfx("ivy/left.png")} alt="" aria-hidden="true" />
+<img class="ivy ivy-right" src={gfx("ivy/right.png")} alt="" aria-hidden="true" />
 
 <style>
   .ivy {

@@ -1,11 +1,15 @@
+---
+import { gfx } from "@shared/gfx";
+---
+
 <button
   type="button"
   class="shelf-lamp"
   aria-pressed="true"
   aria-label="Turn lamp off"
 >
-  <img class="lamp-face lamp-face-on" src="/gfx/lamp/on.png" alt="" />
-  <img class="lamp-face lamp-face-off" src="/gfx/lamp/off.png" alt="" />
+  <img class="lamp-face lamp-face-on" src={gfx("lamp/on.png")} alt="" />
+  <img class="lamp-face lamp-face-off" src={gfx("lamp/off.png")} alt="" />
 </button>
 
 <style>

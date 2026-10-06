@@ -1,6 +1,12 @@
+---
+import { gfx } from "@shared/gfx";
+
+const disk = `url("${gfx("disk-lizard.svg")}")`;
+---
+
 <div class="face -disk"></div>
 
-<style>
+<style define:vars={{ disk }}>
   @keyframes spin {
     0% {
       transform: translateZ(0) rotateZ(0deg);
@@ -22,7 +28,7 @@
     margin: calc(var(--disk_size) * -0.5) 0 0 calc(var(--disk_size) * -0.5);
     border-radius: 99999px;
     border: calc(var(--disk_size) * 0.186) solid var(--disk_color);
-    background: white url("/gfx/disk-lizard.svg") no-repeat center / 70%;
+    background: white var(--disk) no-repeat center / 70%;
     opacity: 0;
     pointer-events: none;
     transform: translateZ(0);

@@ -1,4 +1,6 @@
 ---
+import { gfx } from "@shared/gfx";
+
 export const prerender = true;
 ---
 
@@ -8,7 +10,7 @@ export const prerender = true;
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>Privacy - LizardsGames</title>
-    <link rel="icon" href="/gfx/icon.png" type="image/x-icon" />
+    <link rel="icon" href={gfx("icon.png")} type="image/x-icon" />
   </head>
   <body>
     <main>

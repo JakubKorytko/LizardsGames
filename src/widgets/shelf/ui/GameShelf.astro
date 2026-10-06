@@ -1,4 +1,5 @@
 ---
+import { gfx } from "@shared/gfx";
 import { GameCase } from "@entities/game";
 import { Lamp } from "@features/toggle-lamp";
 import ShelfPlank from "@widgets/shelf/ui/ShelfPlank.astro";
@@ -17,7 +18,7 @@ const { games } = Astro.props;
     <div class="shelf-cases">
       <img
         class="shelf-prop shelf-plant"
-        src="/gfx/shelf/plant.png"
+        src={gfx("shelf/plant.png")}
         alt=""
         aria-hidden="true"
       />

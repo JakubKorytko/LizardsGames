@@ -1,4 +1,5 @@
 ---
+import { gfx } from "@shared/gfx";
 import CaseBox from "@entities/game/ui/CaseBox.astro";
 import PlayLink from "@entities/game/ui/PlayLink.astro";
 
@@ -9,6 +10,7 @@ interface Props {
 }
 
 const { game } = Astro.props;
+const brand = `url("${gfx("brand.png")}")`;
 ---
 
 <div class="case-lid">
@@ -40,7 +42,7 @@ const { game } = Astro.props;
   <CaseBox kind="lid" />
 </div>
 
-<style>
+<style define:vars={{ brand }}>
   .case-lid {
     position: absolute;
     inset: 0;
@@ -85,7 +87,7 @@ const { game } = Astro.props;
     width: 100%;
     height: 10%;
     flex-shrink: 0;
-    background: #2d7a34 url("/gfx/brand.png") no-repeat center / contain;
+    background: #2d7a34 var(--brand) no-repeat center / contain;
   }
 
   .front-bg {
