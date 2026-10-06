@@ -1,0 +1,61 @@
+---
+import GameShelf from "@widgets/shelf/ui/GameShelf.astro";
+import SocialShelf from "@widgets/shelf/ui/SocialShelf.astro";
+
+import type { Game } from "@entities/game";
+import type { SocialLink } from "@entities/social";
+
+interface Props {
+  games: Game[];
+  links: SocialLink[];
+  contactEmail: string;
+}
+
+const { games, links, contactEmail } = Astro.props;
+---
+
+<div class="bookcase">
+  <img class="bookcase-art" src="/gfx/shelf/case.png" alt="" aria-hidden="true" />
+  <GameShelf games={games} />
+  <SocialShelf links={links} contactEmail={contactEmail} />
+</div>
+
+<style>
+  .bookcase {
+    display: contents;
+  }
+
+  .bookcase-art {
+    display: none;
+  }
+
+  @media screen and (max-width: 800px) {
+    .bookcase {
+      --cubby-top: 4.6%;
+      --cubby-h: 21.2%;
+      --cubby-step: 25.65%;
+      --social-top: 79.2%;
+      --social-h: 15.8%;
+      --shelf-w: min(
+        82vw,
+        22rem,
+        calc((100dvh - 10.6rem) / (3356 / 1440 * (1 + var(--prop-rise))))
+      );
+      --prop-rise: 0.222;
+      display: block;
+      position: relative;
+      z-index: 2;
+      width: var(--shelf-w);
+      margin-top: auto;
+      margin-bottom: 4.6vh;
+    }
+
+    .bookcase-art {
+      display: block;
+      width: 100%;
+      height: auto;
+      pointer-events: none;
+      user-select: none;
+    }
+  }
+</style>

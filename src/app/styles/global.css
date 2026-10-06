@@ -1,0 +1,51 @@
+@font-face {
+  font-family: pixelFont;
+  src: url(/PressStart2P-Regular.ttf);
+}
+
+:root {
+  --book_size: 200px;
+  --disk_color: #d3eaff;
+  --inside_color: #2f8c38;
+  --cover_color: #246b2c;
+  --front_font_size: 0.7rem;
+  --cream: #f4f0e4;
+  --forest: #14110e;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html,
+body {
+  font-family: pixelFont, ui-sans-serif, system-ui, sans-serif;
+  width: 100%;
+  height: 100%;
+  margin: 0;
+  padding: 0;
+  background: var(--forest) url('/gfx/lounge-bg.png') center bottom / cover
+    no-repeat;
+}
+
+body {
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  color: var(--cream);
+}
+
+@media screen and (max-width: 800px) {
+  html {
+    height: auto !important;
+    min-height: 100%;
+    background-attachment: fixed;
+  }
+
+  body {
+    display: block;
+    height: auto;
+    min-height: 100%;
+    overflow: auto;
+  }
+}

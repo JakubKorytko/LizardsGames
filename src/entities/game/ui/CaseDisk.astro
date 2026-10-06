@@ -1,0 +1,56 @@
+<div class="face -disk"></div>
+
+<style>
+  @keyframes spin {
+    0% {
+      transform: translateZ(0) rotateZ(0deg);
+    }
+    100% {
+      transform: translateZ(0) rotateZ(360deg);
+    }
+  }
+
+  .face {
+    position: absolute;
+  }
+
+  .-disk {
+    width: var(--disk_size);
+    height: var(--disk_size);
+    left: 50%;
+    top: 50%;
+    margin: calc(var(--disk_size) * -0.5) 0 0 calc(var(--disk_size) * -0.5);
+    border-radius: 99999px;
+    border: calc(var(--disk_size) * 0.186) solid var(--disk_color);
+    background: white url("/gfx/disk-lizard.svg") no-repeat center / 70%;
+    opacity: 0;
+    pointer-events: none;
+    transform: translateZ(0);
+    z-index: 5;
+    transition:
+      opacity 0.25s ease,
+      border 0.1s ease;
+  }
+
+  :global(.game.active) .-disk {
+    opacity: 1;
+    transition:
+      opacity 0.25s ease 0.35s,
+      border 0.1s ease;
+    animation: spin 1s linear infinite;
+  }
+
+  :global(.game.active.is-closing) .-disk {
+    opacity: 0;
+    animation: none;
+    transition-delay: 0s;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .-disk,
+    :global(.game.active) .-disk {
+      transition: none;
+      animation: none;
+    }
+  }
+</style>

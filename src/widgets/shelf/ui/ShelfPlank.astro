@@ -1,0 +1,64 @@
+---
+interface Props {
+  flush?: boolean;
+}
+
+const { flush = false } = Astro.props;
+---
+
+<div class:list={["shelf-plank", { "is-flush": flush }]}>
+  <img class="shelf-art" src="/gfx/shelf/plank.png" alt="" />
+</div>
+
+<style>
+  .shelf-plank {
+    position: relative;
+    z-index: 1;
+    width: 114%;
+    margin: 0 -7%;
+  }
+
+  .shelf-plank.is-flush {
+    width: 100%;
+    margin: 0;
+  }
+
+  .shelf-art {
+    display: block;
+    width: 0;
+    min-width: 100%;
+    height: auto;
+    pointer-events: none;
+    user-select: none;
+  }
+
+  .shelf-plank::after {
+    content: "";
+    position: absolute;
+    left: 2%;
+    right: 2%;
+    top: 75%;
+    height: 0;
+    padding-bottom: 12%;
+    background: radial-gradient(
+      ellipse 88% 75% at 50% 0%,
+      rgba(0, 0, 0, 0.92) 0%,
+      rgba(0, 0, 0, 0.55) 42%,
+      transparent 72%
+    );
+    pointer-events: none;
+    z-index: -1;
+  }
+
+  @media screen and (max-width: 800px) {
+    .shelf-plank {
+      display: none;
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    :global(body.case-open) .shelf-art {
+      transition: none;
+    }
+  }
+</style>
