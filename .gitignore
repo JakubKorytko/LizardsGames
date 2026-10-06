@@ -29,3 +29,7 @@ Thumbs.db
 # Build outputs
 dist/
 build/
+.astro/
+
+# Local tool dumps
+.playwright-mcp/

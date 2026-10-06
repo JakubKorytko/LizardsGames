@@ -1,0 +1,19 @@
+---
+import LoadingScreen from "@app/ui/LoadingScreen.astro";
+import Messenger from "@app/ui/Messenger.astro";
+import Base from "@app/ui/Base.astro";
+import { getGames } from "@entities/game";
+import { getSocial } from "@entities/social";
+import { Shelf } from "@widgets/shelf";
+
+const games = getGames();
+const { links, contactEmail } = getSocial();
+
+export const prerender = true;
+---
+
+<Base>
+  <Shelf games={games} links={links} contactEmail={contactEmail} />
+  <LoadingScreen />
+  <Messenger />
+</Base>

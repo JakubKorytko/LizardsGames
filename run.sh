@@ -15,6 +15,7 @@ docker run \
   --cpus="0.5" \
   --pids-limit=100 \
   -e PORT="$1" \
+  -e HOST=0.0.0.0 \
   -e NODE_ENV=production \
   -p "127.0.0.1:$1:$1" \
   -d \

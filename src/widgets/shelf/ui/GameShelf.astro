@@ -1,0 +1,154 @@
+---
+import { GameCase } from "@entities/game";
+import { Lamp } from "@features/toggle-lamp";
+import ShelfPlank from "@widgets/shelf/ui/ShelfPlank.astro";
+
+import type { Game } from "@entities/game";
+
+interface Props {
+  games: Game[];
+}
+
+const { games } = Astro.props;
+---
+
+<main id="games" style={`--n: ${games.length}`}>
+  <div class="shelf-stage">
+    <div class="shelf-cases">
+      <img
+        class="shelf-prop shelf-plant"
+        src="/gfx/shelf/plant.png"
+        alt=""
+        aria-hidden="true"
+      />
+      {
+        games.map((game, index) => (
+          <div class="game-slot" style={`--i: ${index}`}>
+            <GameCase game={game} />
+          </div>
+        ))
+      }
+      <Lamp />
+    </div>
+    <ShelfPlank />
+  </div>
+</main>
+
+<style>
+  #games {
+    container-type: inline-size;
+    width: var(--top-w);
+    max-width: 100%;
+    margin-top: auto;
+    overflow: visible;
+  }
+
+  .shelf-stage {
+    --book_size: min(28cqw, 440px);
+    --case_ratio: 0.78;
+    --case_w: calc(var(--book_size) * var(--case_ratio));
+    --plank-h: calc(114% * 71 / 1390);
+    position: relative;
+    width: 100%;
+    overflow: visible;
+  }
+
+  .shelf-cases {
+    position: relative;
+    z-index: 2;
+    display: flex;
+    justify-content: center;
+    align-items: flex-end;
+    gap: 0.45rem;
+    padding: 0;
+    margin-bottom: calc(var(--plank-h) * -0.18);
+    overflow: visible;
+  }
+
+  :global(body.case-open) .shelf-cases {
+    perspective: none;
+  }
+
+  :global(body.case-open) .shelf-stage {
+    opacity: 0.38;
+    transition: opacity 0.3s ease;
+  }
+
+  .game-slot {
+    position: relative;
+    flex-shrink: 0;
+    width: calc(var(--case_w) * 1.02);
+    height: var(--book_size);
+    z-index: calc(var(--n) - var(--i));
+  }
+
+  .shelf-prop {
+    position: relative;
+    z-index: 1;
+    flex-shrink: 0;
+    display: block;
+    width: auto;
+    height: calc(var(--book_size) * 0.72);
+    object-fit: contain;
+    object-position: bottom center;
+    pointer-events: none;
+    user-select: none;
+    margin-bottom: 0;
+  }
+
+  .shelf-plant {
+    height: calc(var(--book_size) * 0.9);
+    margin-right: 0.45rem;
+  }
+
+  @media screen and (max-width: 800px) {
+    #games,
+    .shelf-stage {
+      position: absolute;
+      inset: 0;
+      width: auto;
+      max-width: none;
+      height: auto;
+      margin-top: 0;
+    }
+
+    .shelf-cases {
+      display: contents;
+    }
+
+    .shelf-prop {
+      position: absolute;
+      z-index: 3;
+      bottom: 98.2%;
+      height: 26%;
+      width: auto;
+      margin: 0;
+    }
+
+    .shelf-plant {
+      left: 4%;
+      height: 26%;
+    }
+
+    .game-slot {
+      position: absolute;
+      left: 0;
+      right: 0;
+      width: auto;
+      top: calc(var(--cubby-top) + (var(--i) * var(--cubby-step)));
+      height: var(--cubby-h);
+      z-index: 3;
+      display: flex;
+      align-items: flex-end;
+      justify-content: center;
+      overflow: visible;
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    :global(body.case-open) .game-slot,
+    :global(body.case-open) .shelf-stage {
+      transition: none;
+    }
+  }
+</style>

@@ -1,0 +1,227 @@
+---
+import CaseBox from "@entities/game/ui/CaseBox.astro";
+import PlayLink from "@entities/game/ui/PlayLink.astro";
+
+import type { Game } from "@entities/game/model/types";
+
+interface Props {
+  game: Game;
+}
+
+const { game } = Astro.props;
+---
+
+<div class="case-lid">
+  <div class="face -front">
+    <div class="front-inner">
+      <div class="front-header" aria-hidden="true"></div>
+      <div class="front-bg" style={`background-image: url(${game.img})`}>
+        {
+          (game.tba || game.price) && (
+            <span class="game-info">{game.tba ? "TBA" : game.price}</span>
+          )
+        }
+      </div>
+      <div class="front-bottom">
+        <h3 class="game-title">{game.name}</h3>
+        {game.desc && <p class="game-desc">{game.desc}</p>}
+        <PlayLink link={game.link} disabled={game.disabled} tba={game.tba} />
+      </div>
+    </div>
+  </div>
+  <div class="face lid-inside">
+    <div class="lid-art" style={`background-image: url(${game.img})`}></div>
+    <div class="lid-copy">
+      <h3 class="game-title">{game.name}</h3>
+      {game.desc && <p class="game-desc">{game.desc}</p>}
+      <PlayLink link={game.link} disabled={game.disabled} tba={game.tba} />
+    </div>
+  </div>
+  <CaseBox kind="lid" />
+</div>
+
+<style>
+  .case-lid {
+    position: absolute;
+    inset: 0;
+    transform-style: preserve-3d;
+    transform-origin: left center;
+    transition: transform 0.5s cubic-bezier(0.22, 1, 0.36, 1);
+  }
+
+  :global(.game.active) .case-lid {
+    transform: rotateY(-128deg);
+    transition-delay: 0.32s;
+  }
+
+  :global(.game.active.is-closing) .case-lid {
+    transform: none;
+    transition-delay: 0s;
+  }
+
+  .-front {
+    width: 100%;
+    height: 100%;
+    transform: translateZ(var(--case_half));
+    background-position: center;
+    background-size: cover;
+    backface-visibility: hidden;
+  }
+
+  .face {
+    position: absolute;
+  }
+
+  .front-inner {
+    width: 100%;
+    height: 100%;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    overflow: hidden;
+  }
+
+  .front-header {
+    width: 100%;
+    height: 10%;
+    flex-shrink: 0;
+    background: #2d7a34 url("/gfx/brand.png") no-repeat center / contain;
+  }
+
+  .front-bg {
+    flex-grow: 1;
+    min-height: 0;
+    position: relative;
+    background-repeat: no-repeat;
+    background-position: center;
+    background-size: cover;
+  }
+
+  :global(.game[disabled]) .front-bg,
+  :global(.game[tba]) .front-bg {
+    filter: grayscale(0.55) brightness(0.75);
+  }
+
+  .game-info {
+    position: absolute;
+    left: 8px;
+    top: 8px;
+    padding: 0.35em 0.7em;
+    border-radius: 999px;
+    background: rgba(0, 0, 0, 0.72);
+    color: #fff;
+    font-size: calc(var(--front_font_size) * 0.85);
+    letter-spacing: 0.04em;
+    white-space: nowrap;
+  }
+
+  .front-bottom {
+    width: 100%;
+    flex-shrink: 0;
+    display: flex;
+    flex-direction: column;
+    gap: calc(var(--front_font_size) * 0.55);
+    color: #fff;
+    padding: calc(var(--front_font_size) * 0.7);
+    background-color: #2d7a34;
+    font-family: ui-sans-serif, system-ui, sans-serif;
+  }
+
+  .front-bottom h3,
+  .front-bottom p {
+    margin: 0;
+  }
+
+  .front-bottom h3 {
+    font-size: calc(var(--front_font_size) * 1.2);
+  }
+
+  .front-bottom p {
+    display: none;
+    font-size: var(--front_font_size);
+    line-height: 1.35;
+    text-align: justify;
+  }
+
+  .lid-inside {
+    display: flex;
+    flex-direction: column;
+    width: calc(100% + 2px);
+    height: calc(100% + 2px);
+    left: -1px;
+    top: -1px;
+    overflow: hidden;
+    background: var(--inside_color);
+    color: #fff;
+    font-family: ui-sans-serif, system-ui, sans-serif;
+    transform: translateZ(-4px) rotateY(180deg);
+    backface-visibility: hidden;
+    pointer-events: auto;
+    opacity: 1;
+  }
+
+  .lid-art {
+    flex: 1 1 auto;
+    min-height: 0;
+    background-color: var(--inside_color);
+    background-position: center;
+    background-size: cover;
+    background-repeat: no-repeat;
+  }
+
+  .lid-copy {
+    display: flex;
+    flex-direction: column;
+    gap: calc(var(--front_font_size) * 0.55);
+    padding: calc(var(--front_font_size) * 0.9);
+    background: #2d7a34;
+  }
+
+  .lid-inside h3 {
+    margin: 0;
+    font-size: calc(var(--front_font_size) * 1.15);
+  }
+
+  .lid-inside p {
+    margin: 0;
+    font-size: calc(var(--front_font_size) * 0.85);
+    line-height: 1.4;
+  }
+
+  .lid-inside :global(.game-play) {
+    display: flex;
+    align-self: flex-start;
+  }
+
+  :global(.game-play) {
+    display: none;
+    align-items: center;
+    justify-content: center;
+    margin-top: 0.15rem;
+    padding: 0.45em 0.8em;
+    border-radius: 4px;
+    background: #133d1c;
+    color: #fff;
+    text-decoration: none;
+    font-weight: 700;
+    font-size: calc(var(--front_font_size) * 0.7);
+    letter-spacing: 0.04em;
+  }
+
+  :global(.game-play:hover:not(.is-disabled)) {
+    background: #0f2f16;
+  }
+
+  :global(.game-play.is-disabled) {
+    background: #3a3a3a;
+    cursor: default;
+    pointer-events: none;
+  }
+
+  @media screen and (max-width: 800px) {
+    .game-info,
+    .front-bottom {
+      display: none;
+    }
+  }
+</style>
