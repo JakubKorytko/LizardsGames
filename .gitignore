@@ -30,3 +30,6 @@ Thumbs.db
 dist/
 build/
 .astro/
+
+# Local tool dumps
+.playwright-mcp/
