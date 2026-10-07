@@ -6,7 +6,6 @@
   "ignorePatterns": [
     "dist",
     "public",
-    "src/shared/content",
-    "src/app/styles/animate.css"
+    "src/shared/content"
   ]
 }
