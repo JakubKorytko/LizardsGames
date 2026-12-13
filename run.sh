@@ -4,10 +4,13 @@ source ./validate_port.sh
 validate_port "$1" || exit 1
 
 docker build \
-  -t lizards-games .
+  -t lizards-games . || exit 1
+
+# A stopped container keeps its name, so remove it before starting a new one.
+docker rm -f lizards-games >/dev/null 2>&1
 
 docker run \
-  --rm \
+  --restart unless-stopped \
   --name lizards-games \
   --cap-drop ALL \
   --security-opt no-new-privileges \
