@@ -9,9 +9,13 @@ docker build \
 # A stopped container keeps its name, so remove it before starting a new one.
 docker rm -f lizards-games >/dev/null 2>&1
 
+# A network of its own keeps the site apart from the other containers on the host.
+docker network inspect lizards-games >/dev/null 2>&1 || docker network create lizards-games >/dev/null || exit 1
+
 docker run \
   --restart unless-stopped \
   --name lizards-games \
+  --network lizards-games \
   --cap-drop ALL \
   --security-opt no-new-privileges \
   --memory="256m" \
