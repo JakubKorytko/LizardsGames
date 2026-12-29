@@ -328,6 +328,18 @@ img { display: block; user-select: none; -webkit-user-drag: none; }
   .todo, .s-eyes { margin-top: calc(var(--gap) * -.28); } .figs .fig { bottom: calc((var(--sh) - var(--fb)) * var(--u) + var(--gap) * .24); }
   .tv, .tvscreen, .drawer, .plant, .cham.p0, .cham.p1, .s-raven { margin-top: calc(var(--lift) * -1); } .tvglow, .tvspill { translate: 0 calc(var(--lift) * -1); }
 }
+/* tall windows have height to spare for a row of notes above a bigger TV, with the plant taking the freed side */
+@media (min-aspect-ratio: 74/100) and (max-aspect-ratio: 80/100) {
+  :root { --tvx: 381; --tvy: 633; }
+  .tv { --x: 345; --y: 600; --w: 630; --h: 442; } .tvscreen { --x: 381; --y: 633; --w: 448; --h: 335; }
+  .drawer { --x: 324; --y: 1040; --w: 672; }
+  .cham.p0 { --x: 745; --y: 477; --w: 180; --h: 164; } .s-raven { --x: 385; --y: 506; }
+  .plant { --x: 1002; } .s-eyes { --x: 80; --y: 570; }
+  .sign, .ropes, .cham.p2 { margin-top: calc(var(--gap) * -.9); }
+  .p-games, .cases .case, .lamp, .ember, .s-alien { margin-top: calc(var(--gap) * -.75); } .lampglow { translate: 0 calc(var(--gap) * -.75); }
+  .figs { --fh: 105; } .figs .fig, .figs .fig:nth-child(n+3) { --fb: 565; bottom: calc((var(--sh) - var(--fb)) * var(--u) + var(--gap) * .375 + var(--lift) * .5); }
+  .figs .fig:nth-child(1) { --x: 345; --w: 124; } .figs .fig:nth-child(2) { --x: 510; --w: 112; } .figs .fig:nth-child(3) { --x: 665; --w: 124; } .figs .fig:nth-child(4) { --x: 830; --w: 122; }
+}
 /* phone on its side: the whole room stays visible, the description gives up its space */
 @media (min-aspect-ratio: 1/1) and (max-height: 560px) { .card p { display: none; } .fig span { display: none; } }
 /* small screens keep the list folded behind its title */
