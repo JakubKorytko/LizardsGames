@@ -219,7 +219,9 @@ img { display: block; user-select: none; -webkit-user-drag: none; }
 .tongue { z-index: 79; width: 100vw; height: 100vh; } .tongue path { stroke: #f0708e; stroke-linecap: round; } .tongue circle { fill: #ff5f84; }
 .disc { z-index: 78; width: calc(168 * var(--cs)); height: calc(168 * var(--cs)); border-radius: 50%; border: calc(30 * var(--cs)) solid #d3eaff; background: #fff url(/room/logo.png) center / 78% no-repeat; box-shadow: inset 0 0 0 1px #0003, 0 6px 18px #0008; opacity: 0; }
 .night .disc { filter: brightness(.14); }
-.leaf { position: fixed; z-index: 70; width: 16px; height: 16px; border-radius: 0 80% 0 80%; background: linear-gradient(135deg, #7fae3a, #38611c); pointer-events: none; }
+.leaf { position: fixed; z-index: 70; width: max(16px, 1.3vmax); height: max(16px, 1.3vmax); border: 1.5px solid #1c1013; border-radius: 0 80% 0 80%; background: #7fa84c; pointer-events: none; }
+.can { position: fixed; z-index: 70; transform-origin: 8% 26%; pointer-events: none; }
+.drop { position: fixed; z-index: 70; width: 5px; height: 9px; border-radius: 50% 50% 50% 50% / 65% 65% 35% 35%; background: #9fd4f2; pointer-events: none; }
 
 @media (min-width: 2000px) { .fly svg { width: 50px; height: 50px; left: -12px; top: -9px; } }
 

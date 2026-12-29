@@ -211,7 +211,7 @@
   });
   cv.addEventListener('blur', () => (ptr.on = false));
   let turn = 0;
-  $('#k-ch').addEventListener('click', (e) => { e.currentTarget.style.rotate = (turn += 72) + 'deg'; if (loadingDisc) return; const old = channel, next = old + 1 > (unlocked ? 3 : 2) ? -1 : old + 1; tune(next); if (next < 0 || next > 2) void eject(old); });
+  $('#k-ch').addEventListener('click', (e) => { if (loadingDisc || cases.some((c) => c.dataset.back)) return; e.currentTarget.style.rotate = (turn += 72) + 'deg'; const old = channel, next = old + 1 > (unlocked ? 3 : 2) ? -1 : old + 1; tune(next); void eject(old); });
   $('#k-snd').addEventListener('click', (e) => { sound = !sound; e.currentTarget.setAttribute('aria-pressed', sound); beep(700, 0.15); });
 
   /* ---------- lamp and the things in the dark ---------- */
@@ -272,9 +272,48 @@
     el.addEventListener('pointerenter', on); el.addEventListener('pointerleave', off); el.addEventListener('focus', on); el.addEventListener('blur', off);
   });
   const re = (el, c) => { el.classList.remove(c); void el.offsetWidth; el.classList.add(c); };
-  $('#plant').addEventListener('click', () => {
-    re($('#plant'), 'wob'); beep(200, 0.2, 'sine', 0.06, 140); if (still) return; const m = mid($('#plant'));
-    for (let i = 0; i < 3; i++) { const l = document.createElement('i'); l.className = 'leaf'; l.style.left = m.x + (Math.random() - 0.5) * m.w * 0.6 + 'px'; l.style.top = m.b.top + m.h * 0.3 + 'px'; body.append(l); const d = (Math.random() - 0.5) * 160; l.animate([{ transform: 'none' }, { transform: `translate(${d}px,${m.h * 0.35}px) rotate(200deg)` }, { transform: `translate(${-d / 3}px,${m.h * 0.64}px) rotate(330deg)`, opacity: 1, offset: 0.9 }, { transform: `translate(${-d / 3}px,${m.h * 0.64}px) rotate(330deg)`, opacity: 0 }], { duration: 2000 + i * 350, easing: 'ease-in-out' }).finished.then(() => l.remove()); }
+  const fleck = (cls, x, y) => { const l = document.createElement('i'); l.className = cls; l.style.left = x + 'px'; l.style.top = y + 'px'; body.append(l); return l; };
+  function shed(x, y, i) {
+    const l = fleck('leaf', x + (Math.random() - 0.5) * 50, y + (Math.random() - 0.5) * 30), d = (Math.random() - 0.5) * 170, h = Math.min(innerHeight - y, innerHeight * (0.3 + Math.random() * 0.35));
+    l.animate([{ transform: 'none' }, { transform: `translate(${d}px,${h * 0.5}px) rotate(200deg)` }, { transform: `translate(${-d / 3}px,${h * 0.9}px) rotate(340deg)`, opacity: 1, offset: 0.85 }, { transform: `translate(${-d / 3}px,${h}px) rotate(380deg)`, opacity: 0 }], { duration: 1800 + i * 260, easing: 'ease-in-out', fill: 'forwards' }).finished.then(() => l.remove());
+  }
+
+  // the ivy lets pointers through, so a click counts when it lands on a drawn leaf
+  const masks = new Map();
+  function leafy(v, x, y) {
+    const b = v.getBoundingClientRect(), u = (x - b.left) / b.width, w = (y - b.top) / b.height;
+    if (u < 0 || u >= 1 || w < 0 || w >= 1 || !v.naturalWidth) return false;
+    if (!masks.has(v)) { const c = document.createElement('canvas'); c.width = v.naturalWidth; c.height = v.naturalHeight; const g = c.getContext('2d', { willReadFrequently: true }); g.drawImage(v, 0, 0); masks.set(v, g); }
+    return masks.get(v).getImageData(u * v.naturalWidth, w * v.naturalHeight, 1, 1).data[3] > 128;
+  }
+  addEventListener('click', (e) => {
+    if (loader.on || e.target.closest('button, a')) return;
+    const v = ivies.find((i) => leafy(i, e.clientX, e.clientY)); if (!v) return;
+    beep(900, 0.18, 'triangle', 0.05, 320); if (still) return;
+    v.animate([{ transform: 'none' }, { transform: 'rotate(.8deg)' }, { transform: 'rotate(-.6deg)' }, { transform: 'none' }], { duration: 600, easing: 'ease-out' });
+    for (let i = 0; i < 5; i++) shed(e.clientX, e.clientY, i);
+  });
+
+  let watering = false;
+  $('#plant').addEventListener('click', async () => {
+    const plant = $('#plant'); if (watering) return; if (still) return beep(200, 0.2, 'sine', 0.06, 140);
+    watering = true;
+    const m = mid(plant), cw = Math.max(46, m.w * 0.62), ch = cw * 0.715, x = m.x + m.w * 0.06, y = m.b.top + m.h * 0.12;
+    const can = document.createElement('img'); can.src = '/room/can.webp'; can.alt = ''; can.className = 'can';
+    can.style.cssText = `left:${x - cw * 0.08}px;top:${y - ch * 0.26}px;width:${cw}px`; body.append(can);
+    const away = `translate(${cw * 0.5}px,${-ch * 0.5}px)`;
+    await can.animate([{ transform: away, opacity: 0 }, { transform: 'none', opacity: 1 }], { duration: 320, easing: 'ease-out' }).finished;
+    await can.animate([{ transform: 'none' }, { transform: 'rotate(-34deg)' }], { duration: 260, easing: 'ease-in', fill: 'forwards' }).finished;
+    const fall = m.b.top + m.h * 0.68 - y;
+    for (let i = 0; i < 14; i++) {
+      const d = fleck('drop', x + (Math.random() - 0.5) * 8, y);
+      d.animate([{ transform: 'none' }, { transform: `translate(${-m.w * 0.06 - Math.random() * 6}px,${fall}px)` }], { duration: 480, delay: i * 70, easing: 'cubic-bezier(.4,0,1,1)', fill: 'backwards' }).finished.then(() => d.remove());
+      if (i % 4 === 0) beep(700 + Math.random() * 300, 0.08, 'sine', 0.04, 300);
+    }
+    await wait(1250);
+    re(plant, 'wob');
+    await can.animate([{ transform: 'rotate(-34deg)', opacity: 1 }, { transform: 'none', opacity: 1, offset: 0.45 }, { transform: away, opacity: 0 }], { duration: 560, easing: 'ease-in-out', fill: 'forwards' }).finished;
+    can.remove(); watering = false;
   });
 
     /* ---------- loop ---------- */
