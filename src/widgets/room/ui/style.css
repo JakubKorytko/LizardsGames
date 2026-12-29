@@ -299,28 +299,8 @@ img { display: block; user-select: none; -webkit-user-drag: none; }
     radial-gradient(circle calc(680 * var(--u)) at calc(1032 * var(--u)) calc(836 * var(--u)), #ffc87850, #ffa84620 45%, transparent 72%); }
   .tvglow { background: radial-gradient(ellipse calc(530 * var(--u)) calc(370 * var(--u)) at calc(1450 * var(--u)) calc(986 * var(--u)), color-mix(in srgb, var(--a) 40%, transparent), transparent 72%); }
 }
-/* near-square windows stack the TV under the shelf instead of shrinking the wide room */
-@media (min-aspect-ratio: 74/100) and (max-aspect-ratio: 9/10) {
-  :root { --u: min(100vw / 1200, 100svh / 1370); --sw: 1200; --sh: 1370; --tvx: 575; --tvy: 813; }
-  .sign { --x: 320; --y: 40; } .ropes { --x: 420; --h: 1448; }
-  .p-games { --x: 60; --w: 1080; }
-  .cases .case { --y: 274; --w: 268; --h: 360; } .case:nth-child(1) { --x: 90; } .case:nth-child(2) { --x: 365; } .case:nth-child(3) { --x: 640; }
-  .lamp { --x: 935; --y: 345; --sx: 225; --sy: 335; } .ember { --x: 977; --y: 452; }
-  .tv { --x: 540; --y: 780; } .tvscreen { --x: 575; --y: 813; }
-  .drawer { --x: 510; --y: 1214; --w: 680; }
-  .figs { --fb: 1040; --fh: 150; } .fig:nth-child(1) { --x: 30; --w: 122; } .fig:nth-child(2) { --x: 155; --w: 106; } .fig:nth-child(3) { --x: 270; --w: 122; } .fig:nth-child(4) { --x: 390; --w: 112; }
-  .plant { --x: 40; --y: 1070; --w: 215; --h: 295; }
-  .cham.p0 { --x: 900; --y: 638; --w: 220; --h: 200; } .cham.p1 { --x: 290; --y: 1220; } .cham.p2 { --x: 700; --y: -2; --w: 84; --h: 76; }
-  .ivy-l, .ivy-r { height: calc(480 * var(--u)); }
-  .s-raven { --x: 600; --y: 660; --w: 135; --h: 135; } .s-eyes { --x: 360; --y: 740; } .s-alien { --x: 370; --y: 860; }
-  .todo { --x: 62; --y: 706; --w: 236; --h: 180; font-size: calc(20 * var(--u)); } .todo-tab { padding-top: .25em; } .todo ul { line-height: 1.12; }
-  .lampglow { background:
-    radial-gradient(circle calc(190 * var(--u)) at calc(1296 * var(--u)) calc(771 * var(--u)), #ffd696aa, #ffb0503a 46%, transparent 74%),
-    radial-gradient(circle calc(760 * var(--u)) at calc(1257 * var(--u)) calc(799 * var(--u)), #ffc87850, #ffa84620 45%, transparent 72%); }
-  .tvglow { background: radial-gradient(ellipse calc(620 * var(--u)) calc(430 * var(--u)) at calc(1150 * var(--u)) calc(1298 * var(--u)), color-mix(in srgb, var(--a) 40%, transparent), transparent 72%); }
-}
-/* windows close to square: the TV takes the middle of the floor, with the list and plant on one side and the notes on the other */
-@media (min-aspect-ratio: 9/10) and (max-aspect-ratio: 27/20) {
+/* windows close to square or taller: the TV takes the middle of the floor, with the list and plant on one side and the notes on the other */
+@media (min-aspect-ratio: 74/100) and (max-aspect-ratio: 27/20) {
   :root { --u: min(100vw / 1240, 100svh / 1180); --sw: 1320; --sh: 1180; --tvx: 434; --tvy: 711; }
   .sign { --x: 450; --y: 30; --w: 420; --h: 119; } .ropes { --x: 525; --w: 270; --h: 1438; }
   .p-games { --x: 170; --y: 494; --w: 980; --h: 66; }
@@ -339,6 +319,14 @@ img { display: block; user-select: none; -webkit-user-drag: none; }
     radial-gradient(circle calc(170 * var(--u)) at calc(1305 * var(--u)) calc(674 * var(--u)), #ffd696aa, #ffb0503a 46%, transparent 74%),
     radial-gradient(circle calc(700 * var(--u)) at calc(1272 * var(--u)) calc(700 * var(--u)), #ffc87850, #ffa84620 45%, transparent 72%); }
   .tvglow { background: radial-gradient(ellipse calc(500 * var(--u)) calc(350 * var(--u)) at calc(960 * var(--u)) calc(1180 * var(--u)), color-mix(in srgb, var(--a) 40%, transparent), transparent 72%); }
+}
+/* spare height goes between the floors of that room instead of piling up above the sign */
+@media (min-aspect-ratio: 74/100) and (max-aspect-ratio: 27/20) {
+  :root { --gap: max(0px, 100svh - 1180 * var(--u)); --lift: min(var(--gap) * .1, 40 * var(--u)); }
+  .sign, .ropes, .cham.p2 { margin-top: calc(var(--gap) * -.82); }
+  .p-games, .cases .case, .lamp, .ember, .s-alien { margin-top: calc(var(--gap) * -.55); } .lampglow { translate: 0 calc(var(--gap) * -.55); }
+  .todo, .s-eyes { margin-top: calc(var(--gap) * -.28); } .figs .fig { bottom: calc((var(--sh) - var(--fb)) * var(--u) + var(--gap) * .24); }
+  .tv, .tvscreen, .drawer, .plant, .cham.p0, .cham.p1, .s-raven { margin-top: calc(var(--lift) * -1); } .tvglow, .tvspill { translate: 0 calc(var(--lift) * -1); }
 }
 /* phone on its side: the whole room stays visible, the description gives up its space */
 @media (min-aspect-ratio: 1/1) and (max-height: 560px) { .card p { display: none; } .fig span { display: none; } }
