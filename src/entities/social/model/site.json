@@ -4,24 +4,24 @@
       "id": "facebook",
       "label": "Facebook",
       "link": "https://www.facebook.com/LizardsGames",
-      "img": "/room/note-facebook.svg"
+      "img": "/room/notes/note-facebook.svg"
     },
     {
       "id": "youtube",
       "label": "YouTube",
       "link": "https://www.youtube.com/channel/UC49m_Rts8Yljp1KCMRlBO5A",
-      "img": "/room/note-youtube.svg"
+      "img": "/room/notes/note-youtube.svg"
     },
     {
       "id": "gamejolt",
       "label": "Game Jolt",
       "link": "https://gamejolt.com/@LizardsGames",
-      "img": "/room/note-gamejolt.svg"
+      "img": "/room/notes/note-gamejolt.svg"
     },
     {
       "id": "mail",
       "label": "Email",
-      "img": "/room/note-mail.svg"
+      "img": "/room/notes/note-mail.svg"
     }
   ],
   "contactEmail": "contact@lizards.games"

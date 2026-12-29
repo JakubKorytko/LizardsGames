@@ -142,7 +142,7 @@ async function water(): Promise<void> {
   const x = m.x + m.w * 0.06;
   const y = m.b.top + m.h * 0.12;
   const can = document.createElement('img');
-  can.src = '/room/can.webp';
+  can.src = '/room/scene/can.webp';
   can.alt = '';
   can.className = 'can';
   can.style.cssText = `left:${x - cw * 0.08}px;top:${y - ch * 0.26}px;width:${cw}px`;

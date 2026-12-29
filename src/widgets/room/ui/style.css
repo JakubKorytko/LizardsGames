@@ -1,11 +1,11 @@
 @font-face {
   font-family: Pixel;
-  src: url(/room/PressStart2P-Regular.ttf);
+  src: url(/room/fonts/PressStart2P-Regular.ttf);
   font-display: swap;
 }
 @font-face {
   font-family: 'Patrick Hand';
-  src: url(/room/PatrickHand-Regular.ttf);
+  src: url(/room/fonts/PatrickHand-Regular.ttf);
   font-display: swap;
 }
 @property --a {
@@ -83,7 +83,8 @@ img {
 .room {
   position: absolute;
   inset: 0;
-  background: #0b0806 url(/room/wall-1920.webp) center bottom / cover no-repeat;
+  background: #0b0806 url(/room/scene/wall-1920.webp) center bottom / cover
+    no-repeat;
 }
 .room::after {
   content: '';
@@ -93,7 +94,7 @@ img {
 }
 @media (min-width: 2000px) {
   .room {
-    background-image: url(/room/wall-2560.webp);
+    background-image: url(/room/scene/wall-2560.webp);
   }
 }
 
@@ -692,7 +693,7 @@ img {
   margin: -84em;
   border-radius: 50%;
   border: 30em solid #d3eaff;
-  background: #fff url(/room/logo.png) center / 78% no-repeat;
+  background: #fff url(/room/brand/logo.png) center / 78% no-repeat;
   box-shadow:
     inset 0 0 0 1px #0003,
     0 6em 14em #0008;
@@ -1044,14 +1045,14 @@ img {
   background-color: #e59a2a;
 }
 .stickers i:nth-child(1).got {
-  background-image: url(/room/eyes.svg);
+  background-image: url(/room/secrets/eyes.svg);
 }
 .stickers i:nth-child(2).got {
-  background-image: url(/room/alien.webp);
+  background-image: url(/room/secrets/alien.webp);
 }
 .stickers i:nth-child(3).got {
   background-color: #f3ead3;
-  background-image: url(/room/raven-sticker.webp);
+  background-image: url(/room/secrets/raven-sticker.webp);
 }
 .stickers.full {
   cursor: pointer;
@@ -1463,7 +1464,7 @@ img {
   height: calc(168 * var(--cs));
   border-radius: 50%;
   border: calc(30 * var(--cs)) solid #d3eaff;
-  background: #fff url(/room/logo.png) center / 78% no-repeat;
+  background: #fff url(/room/brand/logo.png) center / 78% no-repeat;
   box-shadow:
     inset 0 0 0 1px #0003,
     0 6px 18px #0008;

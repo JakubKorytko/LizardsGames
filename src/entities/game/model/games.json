@@ -2,7 +2,7 @@
   {
     "id": "fnaf",
     "name": "FNAF Clicker",
-    "img": "/room/fnaf-clicker.webp",
+    "img": "/room/games/fnaf-clicker.webp",
     "gameJoltId": 659705,
     "link": "https://gamejolt.com/games/fnaf_clicker/659705",
     "desc": "Kill as many animatronics as possible with mouse clicks"
@@ -10,7 +10,7 @@
   {
     "id": "cow",
     "name": "Cow's Revenge",
-    "img": "/room/cows-revenge.webp",
+    "img": "/room/games/cows-revenge.webp",
     "gameJoltId": 638185,
     "link": "https://gamejolt.com/games/cows_revenge/638185",
     "desc": "After a UFO crash on Earth, the cow wants revenge and steals the spaceship"
@@ -18,7 +18,7 @@
   {
     "id": "dark",
     "name": "Chameleon",
-    "img": "/room/chameleon.webp",
+    "img": "/room/games/chameleon.webp",
     "gameJoltId": 665590,
     "link": "https://gamejolt.com/games/chameleon/665590",
     "desc": "Mark survived the apocalypse but besides survival he has serious mental problems"

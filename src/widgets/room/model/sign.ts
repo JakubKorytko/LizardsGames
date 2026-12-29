@@ -54,7 +54,7 @@ glyphs.src = getComputedStyle(root)
   .match(/data:[^"')]+/)![0];
 // the eye and pad buttons keep their own colours, which the tinted mask cannot carry
 const face = new Image();
-face.src = '/room/logo-face.png';
+face.src = '/room/brand/logo-face.png';
 
 const rgb = (hex: string) =>
   [1, 3, 5].map((i) => parseInt(hex.slice(i, i + 2), 16));

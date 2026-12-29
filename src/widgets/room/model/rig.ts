@@ -12,7 +12,7 @@ const ROOT = [335, 264];
 const GROUND = 300;
 
 const layer = (name: string) =>
-  `<image href="/room/${name}.webp" x="5" y="3" width="430" height="351"/>`;
+  `<image href="/room/chameleon/${name}.webp" x="5" y="3" width="430" height="351"/>`;
 const pupil = `<g class="pupil"><ellipse rx="13" ry="15" fill="#1c1013"/><circle cx="-4" cy="-6" r="4.5" fill="#fff"/></g>`;
 const lid = (fill: string) =>
   `<g class="eyelid"><circle r="33" fill="${fill}" stroke="#1c1013" stroke-width="3"/><path d="M-27,4 Q0,17 27,4" stroke="#1c1013" stroke-width="3.5" fill="none" stroke-linecap="round"/></g>`;

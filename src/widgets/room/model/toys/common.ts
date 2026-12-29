@@ -33,14 +33,14 @@ interface Text {
 const pic = (name: string) =>
   Object.assign(new Image(), { src: `/room/${name}` });
 const images = {
-  fnaf: pic('fnaf-clicker.webp'),
-  cow: pic('cows-revenge.webp'),
-  dark: pic('chameleon.webp'),
-  ufo: pic('ufo.webp'),
-  ra: pic('rock-a.webp'),
-  rb: pic('rock-b.webp'),
-  rc: pic('rock-c.webp'),
-  logo: pic('logo.png'),
+  fnaf: pic('games/fnaf-clicker.webp'),
+  cow: pic('games/cows-revenge.webp'),
+  dark: pic('games/chameleon.webp'),
+  ufo: pic('cow/ufo.webp'),
+  ra: pic('cow/rock-a.webp'),
+  rb: pic('cow/rock-b.webp'),
+  rc: pic('cow/rock-c.webp'),
+  logo: pic('brand/logo.png'),
 };
 
 const rnd = (a: number, b: number) => a + Math.random() * (b - a);
