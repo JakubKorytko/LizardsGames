@@ -20,6 +20,21 @@
 
   const loader = { on: true };
 
+  /* ---------- daily to do ---------- */
+  const todo = (() => {
+    const day = new Date().toDateString(), rows = $$('#todo li');
+    let s = null; try { s = JSON.parse(localStorage.getItem('lizards-todo')); } catch {}
+    if (s?.day !== day) s = { day, done: [] };
+    const paint = () => { rows.forEach((li) => li.classList.toggle('done', s.done.includes(li.dataset.t))); $('#todo-n').textContent = `${s.done.length}/${rows.length}`; };
+    $('#todo-tab').addEventListener('click', () => $('#todo-tab').setAttribute('aria-expanded', $('#todo').classList.toggle('open')));
+    paint();
+    return (id) => {
+      if (s.done.includes(id)) return;
+      s.done.push(id); try { localStorage.setItem('lizards-todo', JSON.stringify(s)); } catch {}
+      paint(); beep(880, 0.18, 'triangle', 0.08, 1320); if (s.done.length === rows.length) party(2600);
+    };
+  })();
+
   /* ---------- build ---------- */
   const RUNS = [[4, 258], [288, 340], [347, 378], [385, 445], [452, 506], [513, 567], [574, 628], [635, 688], [695, 762], [769, 824], [831, 925], [932, 987], [994, 1048]];
   const sign = $('#letters'), board = $('#board'), ropes = $('.ropes');
@@ -80,7 +95,7 @@
     const run = (ms, f) => new Promise((done) => { if (still) { f(1); return done(); } const t0 = performance.now(); const s = (t) => { const k = Math.max(0, Math.min(1, (t - t0) / ms)); f(k); k < 1 ? requestAnimationFrame(s) : done(); }; requestAnimationFrame(s); });
     beep(180, 0.12, 'sawtooth', 0.07, 900);
     await run(110, (k) => { if (!fly.auto) { target.x = fly.x; target.y = fly.y; } draw(k); });
-    fly.eaten = true; body.classList.add('eaten'); fly.el.classList.add('caught'); beep(240, 0.08, 'square', 0.06);
+    fly.eaten = true; todo('feed'); body.classList.add('eaten'); fly.el.classList.add('caught'); beep(240, 0.08, 'square', 0.06);
     await wait(90);
     await run(210, (k) => { const p = draw(1 - k); fly.el.style.transform = `translate(${p.x}px,${p.y}px) scale(${1 - k * 0.6})`; });
     fly.el.classList.remove('caught'); tongue.setAttribute('d', ''); tip.setAttribute('r', 0); body.classList.remove('eating'); body.classList.add('full'); rig.blink(true);
@@ -99,7 +114,7 @@
   /* ---------- firefly: it is the cursor, the torch and the loading bar ---------- */
   const fly = { el: $('#fly'), x: innerWidth * 0.5, y: innerHeight * 0.5, vx: 0, vy: 0, auto: true, goal: null, eaten: false, tilt: 0 };
   const ivies = $$('.ivy'), dusk = $('#nightfall');
-  const LAND = '.case, .fig, .lamp, .card a, .knob, .secret, .plant, #chamhit, .stickers.full';
+  const LAND = '.todo-tab, .case, .fig, .lamp, .card a, .knob, .secret, .plant, #chamhit, .stickers.full';
   if (fine && !still) body.classList.add('flycursor');
   addEventListener('pointermove', (e) => {
     if (body.classList.contains('loading')) return;
@@ -172,7 +187,7 @@
     baseSkin = ch === 3 ? 'gold' : g ? g.id : 'green'; wear();
     body.classList.toggle('playing', ch >= 0);
     cases.forEach((c, i) => { c.classList.toggle('playing', i === ch); c.classList.toggle('out', i === ch); c.setAttribute('aria-pressed', i === ch); c.setAttribute('aria-label', i === ch ? `${GAMES[i].name}: take the disc out` : `${GAMES[i].name}: put the disc in the TV`); });
-    if (g) label(g.name, g.desc, g.link); else if (ch === 3) label('Channel 0', 'Three stickers, one spare channel. This one lives only in this TV.'); else label('No disc in the TV', 'Pick a box from the shelf. The lamp has a switch, too.');
+    if (g) label(g.name, g.desc, g.link); else if (ch === 3) label('Channel 0', 'Three stickers, one spare channel. This one lives only in this TV.'); else label('No disc in the TV', 'Pick a box from the shelf.');
   }
   // The disc leaving the TV is a copy, so it can cross paths with the one going in.
   async function eject(i) {
@@ -208,7 +223,7 @@
       ], { duration: 1250 });
       c.classList.add('out'); setTimeout(() => c.classList.remove('active'), 560); await a.finished; beep(120, 0.15, 'square', 0.08, 70);
     }
-    loadingDisc = false; tune(i);
+    loadingDisc = false; tune(i); todo('play');
   }
   cases.forEach((c, i) => c.addEventListener('click', () => insert(i)));
   const cvPos = (e) => { const b = cv.getBoundingClientRect(); ptr.x = ((e.clientX - b.left) / b.width) * 640; ptr.y = ((e.clientY - b.top) / b.height) * 480; };
@@ -256,6 +271,7 @@
   cord(0);
   lamp.addEventListener('click', async () => {
     if (plugging) return;
+    if (!isNight()) todo('power');
     plugging = true;
     if (isNight()) { await pull(0, 260); setLamp(true); beep(900, 0.05, 'square', 0.08); }
     else { const out = pull(1, 420); await wait(still ? 0 : 90); setLamp(false); beep(500, 0.05, 'square', 0.08); await out; }
@@ -272,7 +288,7 @@
     const i = +s.dataset.secret, a = mid(s), z = mid(slots[i]), im = $('img', s).cloneNode(); im.className = 'toast'; im.style.cssText = `left:${a.b.left}px;top:${a.b.top}px;width:${a.w}px`; body.append(im); s.classList.add('found'); beep(520, 0.4, 'triangle', 0.1, 1040);
     const k = (z.w * 0.8) / a.w;
     if (!still) await im.animate([{ transform: 'none' }, { transform: 'scale(1.25) rotate(-8deg)', offset: 0.3 }, { transform: `translate(${z.x - a.x}px,${z.y - a.y}px) scale(${k}) rotate(350deg)` }], { duration: 950, easing: 'cubic-bezier(.5,0,.3,1)' }).finished;
-    im.remove(); slots[i].classList.add('got'); found++; $('#stickers').setAttribute('aria-label', `Stickers: ${found} of 3 found`);
+    im.remove(); slots[i].classList.add('got'); found++; $('#todo-s').textContent = `${found}/3`; if (found === 3) todo('secrets'); $('#stickers').setAttribute('aria-label', `Stickers: ${found} of 3 found`);
     if (found === 3) { unlocked = true; $('#stickers').classList.add('full'); $('#stickers').setAttribute('aria-label', 'Open channel 0'); party(2600); await wait(900); const old = channel; tune(3); void eject(old); }
   }));
   $('#stickers').addEventListener('click', () => { if (!unlocked || loadingDisc) return; const old = channel; tune(3); void eject(old); });
@@ -298,16 +314,16 @@
     return masks.get(v).getImageData(u * v.naturalWidth, w * v.naturalHeight, 1, 1).data[3] > 128;
   }
   addEventListener('click', (e) => {
-    if (loader.on || e.target.closest('button, a')) return;
+    if (loader.on || e.target.closest('button, a, .todo')) return;
     const v = ivies.find((i) => leafy(i, e.clientX, e.clientY)); if (!v) return;
-    beep(900, 0.18, 'triangle', 0.05, 320); if (still) return;
+    beep(900, 0.18, 'triangle', 0.05, 320); todo('ivy'); if (still) return;
     v.animate([{ transform: 'none' }, { transform: 'rotate(.8deg)' }, { transform: 'rotate(-.6deg)' }, { transform: 'none' }], { duration: 600, easing: 'ease-out' });
     for (let i = 0; i < 5; i++) shed(e.clientX, e.clientY, i);
   });
 
   let watering = false;
   $('#plant').addEventListener('click', async () => {
-    const plant = $('#plant'); if (watering) return; if (still) return beep(200, 0.2, 'sine', 0.06, 140);
+    const plant = $('#plant'); if (watering) return; todo('water'); if (still) return beep(200, 0.2, 'sine', 0.06, 140);
     watering = true;
     const m = mid(plant), cw = Math.max(46, m.w * 0.62), ch = cw * 0.715, x = m.x + m.w * 0.06, y = m.b.top + m.h * 0.12;
     const can = document.createElement('img'); can.src = '/room/can.webp'; can.alt = ''; can.className = 'can';

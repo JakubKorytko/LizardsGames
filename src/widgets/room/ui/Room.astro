@@ -38,6 +38,17 @@ const { contactEmail } = getSocial();
   <button class="o secret s-alien" data-secret="1" aria-label="Somebody is hiding here"><img src="/room/alien.webp" alt=""></button>
 
   <nav class="figs" id="figs" aria-label="Social links"></nav>
+  <div class="o todo" id="todo">
+    <button class="todo-tab" id="todo-tab" aria-expanded="false">To do <span id="todo-n">0/6</span></button>
+    <ul>
+      <li data-t="play">Put a game in the TV</li>
+      <li data-t="feed">Feed the chameleon</li>
+      <li data-t="water">Water the plant</li>
+      <li data-t="ivy">Shake the ivy</li>
+      <li data-t="power">Save some power</li>
+      <li data-t="secrets">Find the secrets <span id="todo-s">0/3</span></li>
+    </ul>
+  </div>
   <button class="o plant" id="plant" tabindex="-1" aria-hidden="true"><img src="/room/plant.webp" alt=""></button>
 
   <section class="o drawer" aria-label="Now playing">
