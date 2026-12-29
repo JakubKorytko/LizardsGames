@@ -79,7 +79,12 @@
     await run(210, (k) => { const p = draw(1 - k); fly.el.style.transform = `translate(${p.x}px,${p.y}px) scale(${1 - k * 0.6})`; });
     fly.el.classList.remove('caught'); tongue.setAttribute('d', ''); tip.setAttribute('r', 0); body.classList.remove('eating'); body.classList.add('full'); rig.blink(true);
     await wait(180); rig.blink(false); await wait(1500);
-    const e = mouthAt(); body.classList.remove('full', 'eaten'); fly.eaten = false; beep(90, 0.22, 'sawtooth', 0.09, 60);
+    const e = mouthAt(); body.classList.remove('full'); body.classList.add('eating'); beep(90, 0.22, 'sawtooth', 0.09, 60);
+
+    // the target is read each frame, so the firefly lands where the pointer is by then
+    if (!fly.auto) fly.el.classList.add('caught');
+    if (!fly.auto) await run(420, (k) => { const q = 1 - (1 - k) ** 3, x = e.x + (fly.x - e.x) * q, y = e.y + (fly.y - e.y) * q - Math.sin(k * Math.PI) * 90 * e.k; fly.el.style.transform = `translate(${x}px,${y}px) rotate(${k * 720}deg)`; });
+    fly.el.classList.remove('caught'); body.classList.remove('eating', 'eaten'); fly.eaten = false;
     if (fly.auto) { fly.x = e.x; fly.y = e.y; fly.vx = -300; fly.vy = -260; fly.goal = null; }
     lastMeal = performance.now(); busy = false;
   }
