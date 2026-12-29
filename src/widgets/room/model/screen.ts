@@ -5,6 +5,7 @@ import { $, body, replay, still } from './dom';
 import { beep } from './sound';
 import { gameToys, noDisc, secretToy } from './toys';
 import type { Pointer, Toy } from './toys';
+import { onViews, viewsOf } from './views';
 
 const SECRET = 3;
 
@@ -32,6 +33,13 @@ function label(name: string, desc: string, url?: string): void {
   link.hidden = !url;
   if (url) link.href = url;
   replay(card, 'flip');
+}
+
+function showViews(ch: number): void {
+  const count = viewsOf(gameAt(ch)?.id);
+  $('#card-views').textContent = count
+    ? `${count.toLocaleString('en-US')} views`
+    : '';
 }
 
 function toyFor(ch: number): Toy {
@@ -73,6 +81,7 @@ function tune(ch: number): void {
   body.classList.toggle('playing', ch >= 0);
   markCases(ch);
   describe(ch);
+  showViews(ch);
 }
 
 function drawStatic(): void {
@@ -108,6 +117,8 @@ const ARROWS: Partial<Record<string, [number, number]>> = {
   ArrowUp: [0, -40],
   ArrowDown: [0, 40],
 };
+
+onViews(() => showViews(channel));
 
 cv.addEventListener('pointermove', (e) => {
   ptr.on = true;

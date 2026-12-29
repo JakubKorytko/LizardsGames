@@ -6,7 +6,7 @@ interface Game {
   desc: string;
   disabled?: boolean;
   tba?: boolean;
-  playCountLink?: string;
+  gameJoltId?: number;
 }
 
 export type { Game };
