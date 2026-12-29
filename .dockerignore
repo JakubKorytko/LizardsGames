@@ -3,4 +3,3 @@ node_modules/
 Dockerfile
 *.md
 ecosystem.config.js
-.env.example
