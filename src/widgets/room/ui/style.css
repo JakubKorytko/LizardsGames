@@ -91,9 +91,9 @@ img { display: block; user-select: none; -webkit-user-drag: none; }
 .plant { z-index: 24; transform-origin: 50% 96%; cursor: inherit; }
 .wob { animation: wob .9s ease-out; }
 @keyframes wob { 20% { transform: rotate(4deg); } 45% { transform: rotate(-3deg); } 70% { transform: rotate(1.5deg); } }
-.ivy { --top: calc(var(--sh) * var(--u) - max(100svh, var(--sh) * var(--u))); position: absolute; z-index: 26; pointer-events: none; transform-origin: 50% 0; animation: sway 9s ease-in-out infinite alternate; }
-.ivy-l { left: calc(-110 * var(--u)); top: calc(var(--top) - 30 * var(--u)); height: calc(440 * var(--u)); }
-.ivy-r { right: calc(-18 * var(--u)); top: calc(var(--top) - 30 * var(--u)); height: calc(560 * var(--u)); animation-delay: -4s; }
+.ivy { --top: calc(var(--sh) * var(--u) - max(100svh, var(--sh) * var(--u))); --side: min(0px, (var(--sw) * var(--u) - 100vw) / 2); position: absolute; z-index: 26; pointer-events: none; transform-origin: 50% 0; animation: sway 9s ease-in-out infinite alternate; }
+.ivy-l { left: calc(-110 * var(--u)); top: calc(var(--top) - 30 * var(--u)); height: calc(440 * var(--u)); margin-left: var(--side); }
+.ivy-r { right: calc(-40 * var(--u)); top: calc(var(--top) - 30 * var(--u)); height: calc(560 * var(--u)); animation-delay: -4s; margin-right: var(--side); }
 @keyframes sway { from { rotate: -.7deg; } to { rotate: 1deg; } }
 
 /* game boxes: 1em = 1 design px of a 215x285 case */
