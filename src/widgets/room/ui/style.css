@@ -22,9 +22,9 @@ img { display: block; user-select: none; -webkit-user-drag: none; }
 .sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
 .plain { position: relative; z-index: 99; background: #000; }
 
-.room { position: absolute; inset: 0; background: #0b0806 url(/room/room-1920.webp) center bottom / cover no-repeat; }
+.room { position: absolute; inset: 0; background: #0b0806 url(/room/wall-1920.webp) center bottom / cover no-repeat; }
 .room::after { content: ""; position: absolute; inset: 0; background: radial-gradient(120% 90% at 55% 45%, transparent 45%, #0009); }
-@media (min-width: 2000px) { .room { background-image: url(/room/room-2560.webp); } }
+@media (min-width: 2000px) { .room { background-image: url(/room/wall-2560.webp); } }
 
 .stage { position: absolute; bottom: 0; left: 50%; width: calc(var(--sw) * var(--u)); height: calc(var(--sh) * var(--u)); margin-left: calc(var(--sw) * var(--u) / -2); }
 .o { position: absolute; left: calc(var(--x) * var(--u)); top: calc(var(--y) * var(--u)); width: calc(var(--w) * var(--u)); height: calc(var(--h) * var(--u)); }
@@ -82,9 +82,15 @@ img { display: block; user-select: none; -webkit-user-drag: none; }
 
 /* shelves and props */
 .plank { z-index: 8; background: url(/room/plank.webp) center / 100% 100%; filter: brightness(1.25) drop-shadow(0 calc(22 * var(--u)) calc(18 * var(--u)) #000c); }
-.lamp { z-index: 14; } .lamp img, .plant img, .secret img { width: 100%; height: 100%; object-fit: contain; object-position: bottom; pointer-events: none; }
+.lamp { z-index: 14; --sx: 196; --sy: 432; } .lamp img, .plant img, .secret img { width: 100%; height: 100%; object-fit: contain; object-position: bottom; pointer-events: none; }
 .lamp .off { position: absolute; inset: 0; opacity: 0; } .night .lamp .off { opacity: 1; } .night .lamp .on { opacity: 0; }
-.lamp:active { transform: translateY(calc(2 * var(--u))); }
+.lamp img { position: relative; }
+/* the socket spot is in lamp units, so the cord scales with the lamp */
+.cord { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; pointer-events: none; }
+.cord .wire-edge, .cord .wire { fill: none; stroke-linecap: round; } .cord .wire-edge { stroke: #120c0d; stroke-width: 11; } .cord .wire { stroke: #3a3436; stroke-width: 5; }
+.cord #socket, .cord #plug { pointer-events: auto; stroke: #170f10; stroke-width: 3.5; }
+.cord .plate { fill: #b7a98d; } .cord .well { fill: #8d806a; } .cord .hole { fill: #241c1a; stroke: none; }
+.cord #plug rect { fill: #3a3436; } .cord .pins { fill: none; stroke: #c9b37a; stroke-width: 4; }
 .ember { z-index: 60; border-radius: 50%; background: radial-gradient(#ff9a3cd0, #ff6a1040 45%, transparent 70%); opacity: 0; pointer-events: none; }
 .night:not(.loading) .ember { opacity: 1; animation: ember 2.6s ease-in-out infinite; }
 @keyframes ember { 50% { opacity: .35; } }
@@ -231,7 +237,7 @@ img { display: block; user-select: none; -webkit-user-drag: none; }
   .cases .case { --y: 106; --w: 91; --h: 121; } .case:nth-child(1) { --x: 20; } .case:nth-child(2) { --x: 115; } .case:nth-child(3) { --x: 210; }
   .case { --ry: -10deg; }
   .ttl { min-height: 62em; } .ttl b { font-size: 25em; line-height: 1; } .free { font-size: 17em; }
-  .lamp { --x: 306; --y: 113; --w: 77; --h: 115; } .ember { --x: 321; --y: 153; --w: 18; --h: 18; }
+  .lamp { --x: 306; --y: 113; --w: 77; --h: 115; --sx: 150; --sy: 372; z-index: 16; } .ember { --x: 321; --y: 153; --w: 18; --h: 18; }
   .lampglow { background: radial-gradient(circle calc(90 * var(--u)) at calc(630 * var(--u)) calc(464 * var(--u)), #ffd69688, #ffb05030 46%, transparent 74%), radial-gradient(circle calc(330 * var(--u)) at calc(600 * var(--u)) calc(480 * var(--u)), #ffc87850, #ffa84620 45%, transparent 72%); }
   .tvglow { background: radial-gradient(ellipse calc(270 * var(--u)) calc(220 * var(--u)) at calc(480 * var(--u)) calc(780 * var(--u)), color-mix(in srgb, var(--a) 40%, transparent), transparent 72%); }
   .tv { --x: 10; --y: 352; --w: 370; --h: 260; } .tvscreen { --x: 31; --y: 371; --w: 263; --h: 198; }
@@ -255,7 +261,7 @@ img { display: block; user-select: none; -webkit-user-drag: none; }
   .sign { --x: 100; --y: 6; --w: 190; --h: 54; } .ropes { --x: 120; --y: -1400; --w: 150; --h: 1410; }
   .p-games { --y: 177; --h: 20; }
   .cases .case { --y: 70; --w: 84; --h: 112; } .case:nth-child(1) { --x: 24; } .case:nth-child(2) { --x: 118; } .case:nth-child(3) { --x: 212; }
-  .lamp { --x: 306; --y: 76; --w: 72; --h: 108; } .ember { --x: 320; --y: 113; }
+  .lamp { --x: 306; --y: 76; --w: 72; --h: 108; --sx: 150; --sy: 372; } .ember { --x: 320; --y: 113; }
   .tv { --x: 22; --y: 268; --w: 346; --h: 243; } .tvscreen { --x: 41; --y: 286; --w: 246; --h: 185; }
   .drawer { --x: 14; --y: 513; --h: 90; }
   .cubby { --y: 603; --h: 97; }
@@ -270,7 +276,7 @@ img { display: block; user-select: none; -webkit-user-drag: none; }
   .sign { --x: 320; --y: 40; } .ropes { --x: 420; --h: 1448; }
   .p-games { --x: 60; --w: 1080; }
   .cases .case { --y: 274; --w: 268; --h: 360; } .case:nth-child(1) { --x: 90; } .case:nth-child(2) { --x: 365; } .case:nth-child(3) { --x: 640; }
-  .lamp { --x: 935; --y: 345; } .ember { --x: 977; --y: 452; }
+  .lamp { --x: 935; --y: 345; --sx: 225; --sy: 335; } .ember { --x: 977; --y: 452; }
   .tv { --x: 540; --y: 780; } .tvscreen { --x: 575; --y: 813; }
   .drawer { --x: 510; --y: 1214; --w: 680; }
   .p-social { --x: 20; --y: 1028; --w: 490; }
