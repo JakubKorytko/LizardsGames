@@ -10,7 +10,7 @@
 :root {
   --u: min(100vw / 1920, 100svh / 1080); --sw: 1920; --sh: 1080;
   --font: "Bahnschrift", "DIN Alternate", "Roboto Condensed", "Arial Narrow", system-ui, sans-serif;
-  --cream: #f3ead3; --ink: #1d1a14; --a: #7ddc5a; --tvx: 1134; --tvy: 428;
+  --cream: #f3ead3; --ink: #1d1a14; --a: #7ddc5a; --tvx: 1215; --tvy: 433;
 }
 * { box-sizing: border-box; }
 html { background: #060504; overflow-x: hidden; }
@@ -30,31 +30,31 @@ img { display: block; user-select: none; -webkit-user-drag: none; }
 .o { position: absolute; left: calc(var(--x) * var(--u)); top: calc(var(--y) * var(--u)); width: calc(var(--w) * var(--u)); height: calc(var(--h) * var(--u)); }
 
 /* layout table */
-.sign { --x: 380; --y: 92; --w: 480; --h: 136; }
-.ropes { --x: 440; --y: -400; --w: 360; --h: 500; }
-.p-games { --x: 168; --y: 566; --w: 880; --h: 46; }
-.lamp { --x: 862; --y: 296; --w: 184; --h: 276; }
-.ember { --x: 902; --y: 398; --w: 34; --h: 34; }
-.p-social { --x: 330; --y: 838; --w: 640; --h: 34; }
-.plant { --x: 40; --y: 640; --w: 290; --h: 398; }
-.drawer { --x: 1056; --y: 868; --w: 760; --h: 160; }
+.sign { --x: 370; --y: 84; --w: 560; --h: 159; }
+.ropes { --x: 470; --y: -400; --w: 360; --h: 492; }
+.p-games { --x: 100; --y: 620; --w: 1010; --h: 50; }
+.lamp { --x: 908; --y: 336; --w: 194; --h: 291; }
+.ember { --x: 950; --y: 443; --w: 36; --h: 36; }
+.p-social { --x: 320; --y: 900; --w: 830; --h: 38; }
+.plant { --x: 24; --y: 640; --w: 290; --h: 398; }
+.drawer { --x: 1150; --y: 834; --w: 692; --h: 150; }
 .cubby { display: none; }
-.tv { --x: 1096; --y: 392; --w: 680; --h: 478; }
-.tvscreen { --x: 1134; --y: 428; --w: 484; --h: 363; }
-.s-raven { --x: 862; --y: 36; --w: 250; --h: 250; }
-.s-eyes { --x: 500; --y: 930; --w: 170; --h: 53; }
-.s-alien { --x: 1752; --y: 560; --w: 120; --h: 124; }
+.tv { --x: 1180; --y: 400; --w: 620; --h: 436; }
+.tvscreen { --x: 1215; --y: 433; --w: 441; --h: 331; }
+.s-raven { --x: 1000; --y: 50; --w: 250; --h: 250; }
+.s-eyes { --x: 520; --y: 990; --w: 170; --h: 53; }
+.s-alien { --x: 1776; --y: 560; --w: 120; --h: 124; }
 .cham { --w: 330; --h: 300; }
-.cham.p0 { --x: 1128; --y: 172; }
-.cham.p1 { --x: 826; --y: 714; --w: 182; --h: 166; }
-.cham.p2 { --x: 650; --y: -8; --w: 146; --h: 133; }
+.cham.p0 { --x: 1209; --y: 199; --w: 301; --h: 274; }
+.cham.p1 { --x: 975; --y: 776; --w: 182; --h: 166; }
+.cham.p2 { --x: 720; --y: -16; --w: 146; --h: 133; }
 
 /* light */
 .lampglow, .tvglow { position: absolute; inset: calc(-300 * var(--u)); pointer-events: none; transition: opacity .5s; }
 .lampglow { background:
-  radial-gradient(circle calc(190 * var(--u)) at calc(1220 * var(--u)) calc(716 * var(--u)), #ffd696aa, #ffb0503a 46%, transparent 74%),
-  radial-gradient(circle calc(760 * var(--u)) at calc(1180 * var(--u)) calc(740 * var(--u)), #ffc87850, #ffa84620 45%, transparent 72%); }
-.tvglow { background: radial-gradient(ellipse calc(620 * var(--u)) calc(430 * var(--u)) at calc(1700 * var(--u)) calc(930 * var(--u)), color-mix(in srgb, var(--a) 40%, transparent), transparent 72%); opacity: .55; }
+  radial-gradient(circle calc(190 * var(--u)) at calc(1269 * var(--u)) calc(762 * var(--u)), #ffd696aa, #ffb0503a 46%, transparent 74%),
+  radial-gradient(circle calc(760 * var(--u)) at calc(1230 * var(--u)) calc(790 * var(--u)), #ffc87850, #ffa84620 45%, transparent 72%); }
+.tvglow { background: radial-gradient(ellipse calc(620 * var(--u)) calc(430 * var(--u)) at calc(1790 * var(--u)) calc(920 * var(--u)), color-mix(in srgb, var(--a) 40%, transparent), transparent 72%); opacity: .55; }
 .night .lampglow { opacity: 0; }
 .night .tvglow { opacity: 1; }
 /* One oversized sheet with a hole, moved by transform, so the torch costs no repaint. */
@@ -97,11 +97,11 @@ img { display: block; user-select: none; -webkit-user-drag: none; }
 @keyframes sway { from { rotate: -.7deg; } to { rotate: 1deg; } }
 
 /* game boxes: 1em = 1 design px of a 215x285 case */
-.cases .case { --y: 284; --w: 212; --h: 285; z-index: 12; perspective: 1100em; }
+.cases .case { --y: 290; --w: 248; --h: 333; z-index: 12; perspective: 1100em; }
 .case { font-size: calc(var(--w) * var(--u) / 215); line-height: 1.2; }
-.case:nth-child(1) { --x: 204; } .case:nth-child(2) { --x: 420; } .case:nth-child(3) { --x: 636; }
+.case:nth-child(1) { --x: 135; } .case:nth-child(2) { --x: 389; } .case:nth-child(3) { --x: 643; }
 .case.active { z-index: 40; }
-.box { position: absolute; inset: 0; transform-style: preserve-3d; transform: rotateY(-27deg); transition: transform .45s cubic-bezier(.2, 1.2, .4, 1); }
+.box { position: absolute; inset: 0; transform-style: preserve-3d; transform: rotateX(var(--rx, -10deg)) rotateY(var(--ry, -30deg)); transition: transform .45s cubic-bezier(.2, 1.2, .4, 1); }
 .case:hover .box, .case:focus-visible .box, .case.touch .box { transform: translateY(-12em) translateZ(50em) rotateY(-12deg) rotateX(2deg); }
 .case.playing .box { transform: translateZ(20em) rotateY(-4deg); }
 .case.active .box { transform: translateY(-46em) translateZ(190em) rotateY(18deg) rotateX(3deg); }
@@ -129,12 +129,12 @@ img { display: block; user-select: none; -webkit-user-drag: none; }
 
 /* social figures */
 .fig { position: absolute; left: calc(var(--x) * var(--u)); bottom: calc((var(--sh) - var(--fb)) * var(--u)); width: calc(var(--w) * var(--u)); z-index: 12; text-decoration: none; }
-.figs { --fb: 850; --fh: 150; }
+.figs { --fb: 912; --fh: 180; }
 .fig img { width: 100%; height: calc(var(--fh) * var(--u)); object-fit: contain; object-position: bottom; filter: drop-shadow(0 calc(5 * var(--u)) calc(5 * var(--u)) #0009); transform-origin: 50% 100%; transition: transform .3s cubic-bezier(.3, 1.7, .5, 1); }
 .fig:hover img, .fig:focus-visible img { transform: translateY(-9%) scale(1.04, 1.07); }
 .fig:active img { transform: scale(1.06, .9); }
 .fig span { position: absolute; left: 50%; top: 100%; translate: -50% calc(-1 * var(--u)); white-space: nowrap; font-size: max(11px, 15 * var(--u)); letter-spacing: .04em; color: #dcc9a2; text-shadow: 0 1px 2px #000; }
-.fig:nth-child(1) { --x: 346; --w: 122; } .fig:nth-child(2) { --x: 470; --w: 106; } .fig:nth-child(3) { --x: 578; --w: 122; } .fig:nth-child(4) { --x: 700; --w: 122; }
+.fig:nth-child(1) { --x: 350; --w: 146; } .fig:nth-child(2) { --x: 505; --w: 127; } .fig:nth-child(3) { --x: 645; --w: 146; } .fig:nth-child(4) { --x: 805; --w: 146; }
 
 /* TV: 1em = 1 design px of a 680x478 set */
 .tv { z-index: 16; font-size: calc(var(--w) * var(--u) / 680); border-radius: 26em; background: linear-gradient(#ffffff1c, transparent 12%, transparent 80%, #0007), url(/room/wood.webp) center / 130% 210%; box-shadow: 0 18em 36em #000b, inset 0 2em 2em #ffffff30, inset 0 0 0 3em #2a150b; }
@@ -218,11 +218,12 @@ img { display: block; user-select: none; -webkit-user-drag: none; }
 
 /* portrait has its own composition */
 @media (max-aspect-ratio: 1/1) {
-  :root { --u: min(100vw / 390, 100svh / 700); --sw: 390; --sh: 844; --tvx: 31; --tvy: 371; }
+  :root { --u: min(100vw / 390, 100svh / 844); --sw: 390; --sh: 844; --tvx: 31; --tvy: 371; }
   .tvspill { left: calc(-60 * var(--u)); width: calc(500 * var(--u)); top: calc(240 * var(--u)); height: calc(460 * var(--u)); }
   .sign { --x: 71; --y: 16; --w: 248; --h: 70; } .ropes { --x: 100; --y: -200; --w: 190; --h: 220; }
   .p-games { --x: 8; --y: 226; --w: 374; --h: 19; }
   .cases .case { --y: 106; --w: 91; --h: 121; } .case:nth-child(1) { --x: 20; } .case:nth-child(2) { --x: 115; } .case:nth-child(3) { --x: 210; }
+  .case { --ry: -10deg; }
   .ttl { min-height: 62em; } .ttl b { font-size: 25em; line-height: 1; } .free { font-size: 17em; }
   .lamp { --x: 306; --y: 113; --w: 77; --h: 115; } .ember { --x: 321; --y: 153; --w: 18; --h: 18; }
   .lampglow { background: radial-gradient(circle calc(90 * var(--u)) at calc(630 * var(--u)) calc(464 * var(--u)), #ffd69688, #ffb05030 46%, transparent 74%), radial-gradient(circle calc(330 * var(--u)) at calc(600 * var(--u)) calc(480 * var(--u)), #ffc87850, #ffa84620 45%, transparent 72%); }
@@ -236,13 +237,29 @@ img { display: block; user-select: none; -webkit-user-drag: none; }
   .figs { --fb: 809; --fh: 74; } .fig:nth-child(1) { --x: 36; --w: 76; } .fig:nth-child(2) { --x: 118; --w: 72; } .fig:nth-child(3) { --x: 196; --w: 76; } .fig:nth-child(4) { --x: 276; --w: 80; }
   .fig span { translate: -50% calc(1 * var(--u)); }
   .plant { --x: 298; --y: 262; --w: 74; --h: 94; z-index: 15; }
-  .cham { --w: 142; --h: 129; } .cham.p0 { --x: 42; --y: 258; } .cham.p1 { --x: 176; --y: 258; } .cham.p2 { --x: 222; --y: -30; --w: 66; --h: 60; }
+  .cham { --w: 142; --h: 129; } .cham.p0 { --x: 42; --y: 258; --w: 142; --h: 129; } .cham.p1 { --x: 176; --y: 258; } .cham.p2 { --x: 222; --y: -30; --w: 66; --h: 60; }
   .ivy-l { height: calc(300 * var(--u)); left: calc(-52 * var(--u)); top: calc(-24 * var(--u)); } .ivy-r { height: calc(290 * var(--u)); right: calc(-52 * var(--u)); top: calc(-24 * var(--u)); }
   .s-raven { --x: 196; --y: 250; --w: 98; --h: 98; } .s-eyes { --x: 200; --y: 734; --w: 74; --h: 24; } .s-alien { --x: 336; --y: 60; --w: 50; --h: 52; rotate: -14deg; }
   .fly svg { left: -16px; top: -16px; width: 32px; height: 32px; }
 }
-/* phone on its side: fill the width and scroll instead of shrinking everything */
-@media (min-aspect-ratio: 1/1) and (max-height: 560px) { :root { --u: calc(100vw / 1800); } .stage { left: 0; margin-left: calc(-60 * var(--u)); } }
+/* portrait with browser bars, and tablets: the same pieces packed into 390x700 */
+@media (min-aspect-ratio: 1/2) and (max-aspect-ratio: 1/1) {
+  :root { --u: min(100vw / 390, 100svh / 700); --sh: 700; --tvx: 41; --tvy: 286; }
+  .tvspill { top: calc(160 * var(--u)); height: calc(430 * var(--u)); }
+  .sign { --x: 100; --y: 6; --w: 190; --h: 54; } .ropes { --x: 120; --y: -200; --w: 150; --h: 210; }
+  .p-games { --y: 180; --h: 16; }
+  .cases .case { --y: 70; --w: 84; --h: 112; } .case:nth-child(1) { --x: 24; } .case:nth-child(2) { --x: 118; } .case:nth-child(3) { --x: 212; }
+  .lamp { --x: 306; --y: 76; --w: 72; --h: 108; } .ember { --x: 320; --y: 113; }
+  .tv { --x: 22; --y: 268; --w: 346; --h: 243; } .tvscreen { --x: 41; --y: 286; --w: 246; --h: 185; }
+  .drawer { --x: 14; --y: 513; --h: 90; }
+  .cubby { --y: 603; --h: 97; }
+  .figs { --fb: 678; --fh: 62; }
+  .plant { --x: 304; --y: 196; --w: 58; --h: 74; }
+  .cham { --w: 112; --h: 102; } .cham.p0 { --x: 44; --y: 193; --w: 112; --h: 102; } .cham.p1 { --x: 170; --y: 193; } .cham.p2 { --x: 232; --y: -20; }
+  .s-raven { --x: 190; --y: 196; --w: 74; --h: 74; } .s-eyes { --x: 200; --y: 610; } .s-alien { --x: 336; --y: 40; }
+}
+/* phone on its side: the whole room stays visible, the description gives up its space */
+@media (min-aspect-ratio: 1/1) and (max-height: 560px) { .card p { display: none; } }
 
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { animation: none !important; transition-duration: .01s !important; transition-delay: 0s !important; }
