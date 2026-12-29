@@ -183,8 +183,8 @@
     c.classList.remove('active', 'returning'); delete c.dataset.back;
   }
   async function insert(i) {
-    if (loadingDisc || cases[i].dataset.back) return; const old = channel; if (i === old) { tune(-1); return eject(old); }
-    void eject(old);
+    if (loadingDisc || cases.some((e) => e.dataset.back)) return; const old = channel; if (i === old) { tune(-1); return eject(old); }
+    if (old >= 0) { loadingDisc = true; tune(-1); await eject(old); await wait(180); }
     loadingDisc = true; const c = cases[i], disc = $('#disc'), slot = mid($('#slot'));
     if (!still) {
       c.classList.add('active'); beep(300, 0.1, 'square', 0.05, 500); await wait(750);
