@@ -101,6 +101,7 @@ img { display: block; user-select: none; -webkit-user-drag: none; }
 .case { font-size: calc(var(--w) * var(--u) / 215); line-height: 1.2; }
 .case:nth-child(1) { --x: 135; } .case:nth-child(2) { --x: 389; } .case:nth-child(3) { --x: 643; }
 .case.active { z-index: 40; }
+.case.active.returning { z-index: 41; }
 .box { position: absolute; inset: 0; transform-style: preserve-3d; transform: rotateX(var(--rx, -2deg)) rotateY(var(--ry, -24deg)); transform-origin: 50% 100%; transition: transform .45s cubic-bezier(.2, 1.2, .4, 1); }
 .case:hover .box, .case:focus-visible .box, .case.touch .box { transform: translateY(-12em) translateZ(50em) rotateY(-12deg) rotateX(2deg); }
 .case.playing .box { transform: translateZ(20em) rotateY(-4deg); }
@@ -112,6 +113,7 @@ img { display: block; user-select: none; -webkit-user-drag: none; }
 .box > .cd { left: 50%; top: 50%; width: 168em; height: 168em; margin: -84em; border-radius: 50%; border: 30em solid #d3eaff; background: #fff url(/room/disk-lizard.svg) center / 78% no-repeat; box-shadow: inset 0 0 0 1px #0003, 0 6em 14em #0008; transform: translateZ(-8em); }
 .case.out .box > .cd { visibility: hidden; }
 .spine { top: 0; left: 0; width: 28em; height: 100%; transform-origin: 0 50%; transform: translateZ(14em) rotateY(90deg); background: #256a2c; border-radius: 0; }
+.case.returning .lid { transition-duration: .28s; transition-delay: 0s; }
 .side { top: 0; right: 0; width: 28em; height: 100%; transform-origin: 100% 50%; transform: translateZ(14em) rotateY(-90deg); background: linear-gradient(90deg, #2d7a34 0 34%, #a7dcb4 35% 40%, #58a868 41% 58%, #a7dcb4 59% 64%, #1f5a27 65%); border-radius: 0; }
 .top { left: 0; top: 0; width: 100%; height: 28em; transform-origin: 50% 0; transform: translateZ(14em) rotateX(-90deg); background: #58a868; border-radius: 0; }
 .lid { inset: 0; transform-style: preserve-3d; transform-origin: 0 50%; transform: translateZ(14em); transition: transform .5s cubic-bezier(.22, 1, .36, 1); }

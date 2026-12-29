@@ -163,8 +163,28 @@
     cases.forEach((c, i) => { c.classList.toggle('playing', i === ch); c.classList.toggle('out', i === ch); c.setAttribute('aria-pressed', i === ch); c.setAttribute('aria-label', i === ch ? `${GAMES[i].name}: take the disc out` : `${GAMES[i].name}: put the disc in the TV`); });
     if (g) label(g.name, g.desc, g.link); else if (ch === 3) label('Channel 0', 'Three stickers, one spare channel. This one lives only in this TV.'); else label('No disc in the TV', 'Pick a box from the shelf. The lamp has a switch, too.');
   }
+  // The disc leaving the TV is a copy, so it can cross paths with the one going in.
+  async function eject(i) {
+    const c = cases[i];
+    if (still || !c || c.dataset.back) return;
+    c.dataset.back = '1'; c.classList.add('out', 'active', 'returning');
+    const disc = $('#disc').cloneNode(), slot = mid($('#slot'));
+    disc.removeAttribute('id'); $('#disc').after(disc);
+    const s = c.offsetWidth / 215, r = 84 * s, k = (slot.w * 0.92) / (168 * s);
+    disc.style.setProperty('--cs', s + 'px');
+    const at = (x, y, sx, sy) => `translate(${x - r}px,${y - r}px) scale(${sx},${sy})`;
+    const up = { x: slot.x, y: slot.y - r * 1.4 };
+    beep(500, 0.1, 'square', 0.05, 300);
+    await disc.animate([{ opacity: 1, transform: at(slot.x, slot.y, k, 0.05) }, { opacity: 1, transform: at(up.x, up.y, 1, 1) }], { duration: 280, easing: 'ease-out', fill: 'forwards' }).finished;
+    const f = mid($('.cd', c)), e = f.w / (168 * s);
+    await disc.animate([{ opacity: 1, transform: at(up.x, up.y, 1, 1) }, { opacity: 1, transform: at(f.x, f.y, e, e) }], { duration: 340, easing: 'ease-in-out', fill: 'forwards' }).finished;
+    if (channel !== i) c.classList.remove('out');
+    disc.remove(); await wait(120);
+    c.classList.remove('active', 'returning'); delete c.dataset.back;
+  }
   async function insert(i) {
-    if (loadingDisc) return; if (i === channel) return tune(-1);
+    if (loadingDisc || cases[i].dataset.back) return; const old = channel; if (i === old) { tune(-1); return eject(old); }
+    void eject(old);
     loadingDisc = true; const c = cases[i], disc = $('#disc'), slot = mid($('#slot'));
     if (!still) {
       c.classList.add('active'); beep(300, 0.1, 'square', 0.05, 500); await wait(750);
@@ -191,7 +211,7 @@
   });
   cv.addEventListener('blur', () => (ptr.on = false));
   let turn = 0;
-  $('#k-ch').addEventListener('click', (e) => { e.currentTarget.style.rotate = (turn += 72) + 'deg'; if (!loadingDisc) tune(channel + 1 > (unlocked ? 3 : 2) ? -1 : channel + 1); });
+  $('#k-ch').addEventListener('click', (e) => { e.currentTarget.style.rotate = (turn += 72) + 'deg'; if (loadingDisc) return; const old = channel, next = old + 1 > (unlocked ? 3 : 2) ? -1 : old + 1; tune(next); if (next < 0 || next > 2) void eject(old); });
   $('#k-snd').addEventListener('click', (e) => { sound = !sound; e.currentTarget.setAttribute('aria-pressed', sound); beep(700, 0.15); });
 
   /* ---------- lamp and the things in the dark ---------- */
@@ -210,9 +230,9 @@
     const k = (z.w * 0.8) / a.w;
     if (!still) await im.animate([{ transform: 'none' }, { transform: 'scale(1.25) rotate(-8deg)', offset: 0.3 }, { transform: `translate(${z.x - a.x}px,${z.y - a.y}px) scale(${k}) rotate(350deg)` }], { duration: 950, easing: 'cubic-bezier(.5,0,.3,1)' }).finished;
     im.remove(); slots[i].classList.add('got'); found++; $('#stickers').setAttribute('aria-label', `Stickers: ${found} of 3 found`);
-    if (found === 3) { unlocked = true; $('#stickers').classList.add('full'); $('#stickers').setAttribute('aria-label', 'Open channel 0'); party(2600); await wait(900); tune(3); }
+    if (found === 3) { unlocked = true; $('#stickers').classList.add('full'); $('#stickers').setAttribute('aria-label', 'Open channel 0'); party(2600); await wait(900); const old = channel; tune(3); void eject(old); }
   }));
-  $('#stickers').addEventListener('click', () => unlocked && tune(3));
+  $('#stickers').addEventListener('click', () => { if (!unlocked || loadingDisc) return; const old = channel; tune(3); void eject(old); });
 
   /* ---------- small touches ---------- */
   $$('.case, .fig').forEach((el) => {
