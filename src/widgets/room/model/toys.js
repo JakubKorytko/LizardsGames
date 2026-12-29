@@ -112,8 +112,8 @@
       c.lineWidth = 4; c.strokeStyle = '#ff5a4a';
       for (const h of hiding) if (h.got) { c.beginPath(); c.ellipse(ox + h.x * s, h.y * s, h.r * s, h.r * s * 0.9, 0, 0, TAU); c.stroke(); }
       osd(c, `FOUND ${found()}/3`, 28, 28);
-      if (won > 0) { osd(c, 'YOU SURVIVED', W / 2, H - 52, 22, 'center', '#ff8a7a'); if ((won -= dt) <= 0) hiding.forEach((h) => (h.got = 0)); }
-      else if (!found()) osd(c, 'FIND WHO HIDES', W / 2, H - 52, 18, 'center', '#c9bfc2');
+      if (won > 0) { osd(c, 'YOU SURVIVED', W / 2, H - 52, 22, 'center', '#ff8a7a'); if (!(won = Math.max(0, won - dt))) hiding.forEach((h) => (h.got = 0)); }
+      else if (!found()) osd(c, 'FIND ALL THE CHARACTERS', W / 2, H - 52, 18, 'center', '#c9bfc2');
     }, click(px, py) {
       // the view follows the torch, so the hit is measured where the view will settle
       const at = -(px / W) * (wide - W), h = !won && hiding.find((q) => !q.got && Math.hypot(at + q.x * s - px, q.y * s - py) < q.r * s);
