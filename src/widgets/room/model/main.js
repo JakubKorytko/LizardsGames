@@ -5,7 +5,7 @@
   const fine = matchMedia('(hover: hover) and (pointer: fine)').matches;
   const wait = (ms) => new Promise((r) => setTimeout(r, still ? Math.min(ms, 60) : ms));
   const mid = (el) => { const b = el.getBoundingClientRect(); return { x: b.left + b.width / 2, y: b.top + b.height / 2, w: b.width, h: b.height, b }; };
-  const portrait = () => matchMedia('(max-aspect-ratio: 1/1)').matches;
+  const portrait = () => matchMedia('(max-aspect-ratio: 74/100)').matches;
   const isNight = () => body.classList.contains('night');
 
   /* ---------- sound, off until asked for ---------- */
@@ -32,7 +32,7 @@
 
   const casesEl = $('#cases');
   casesEl.innerHTML = GAMES.map((g, i) => `<button class="o case" data-i="${i}" data-id="${g.id}" aria-pressed="false" aria-label="${g.name}: put the disc in the TV">
-    <span class="box"><span class="shadowbox"></span><span class="back"></span><span class="tray"></span><span class="cd"></span><span class="top"></span><span class="side"></span>
+    <span class="box"><span class="shadowbox"></span><span class="back"></span><span class="tray"></span><span class="cd"></span><span class="top"></span><span class="spine"></span><span class="side"></span>
     <span class="lid"><span class="front"><span class="hdr"></span><span class="art" style="background-image:url(${g.img})"><span class="free">${g.price}</span></span><span class="ttl"><b>${g.name}</b></span></span>
     <span class="inside" style="background-image:url(${g.img})"></span></span></span><span class="pip"></span></button>`).join('');
   const cases = $$('.case');
