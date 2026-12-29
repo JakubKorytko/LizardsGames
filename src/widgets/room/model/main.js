@@ -138,7 +138,7 @@
   function lookOnce() { const e = eyeAt(), s = cham.classList.contains('flipx') ? -1 : 1; rig.look((fly.x - e.x) * s, fly.y - e.y, 0); place(); }
   function place() {
     if (!fly.eaten) fly.el.style.transform = `translate(${fly.x}px,${fly.y}px) rotate(${fly.tilt}deg)`;
-    if (isNight()) dusk.style.transform = `translate(${fly.x}px,${fly.eaten ? -innerHeight * 0.4 : fly.y}px)`;
+    if (isNight() && !fly.eaten) dusk.style.transform = `translate(${fly.x}px,${fly.y}px)`;
   }
 
   /* ---------- sign ---------- */
