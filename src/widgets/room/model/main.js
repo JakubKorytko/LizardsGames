@@ -32,7 +32,7 @@
 
   const casesEl = $('#cases');
   casesEl.innerHTML = GAMES.map((g, i) => `<button class="o case" data-i="${i}" data-id="${g.id}" aria-pressed="false" aria-label="${g.name}: put the disc in the TV">
-    <span class="box"><span class="shadowbox"></span><span class="back"></span><span class="tray"></span><span class="top"></span><span class="side"></span>
+    <span class="box"><span class="shadowbox"></span><span class="back"></span><span class="tray"></span><span class="cd"></span><span class="top"></span><span class="side"></span>
     <span class="lid"><span class="front"><span class="hdr"></span><span class="art" style="background-image:url(${g.img})"><span class="free">${g.price}</span></span><span class="ttl"><b>${g.name}</b></span></span>
     <span class="inside" style="background-image:url(${g.img})"></span></span></span><span class="pip"></span></button>`).join('');
   const cases = $$('.case');
@@ -160,22 +160,22 @@
     const scr = $('#tvscreen'); scr.classList.remove('tuning'); void scr.offsetWidth; scr.classList.add('tuning'); blip = 0.28; beep(1400, 0.2, 'sawtooth', 0.04, 90);
     baseSkin = ch === 3 ? 'gold' : g ? g.id : 'green'; wear();
     body.classList.toggle('playing', ch >= 0);
-    cases.forEach((c, i) => { c.classList.toggle('playing', i === ch); c.setAttribute('aria-pressed', i === ch); c.setAttribute('aria-label', i === ch ? `${GAMES[i].name}: take the disc out` : `${GAMES[i].name}: put the disc in the TV`); });
+    cases.forEach((c, i) => { c.classList.toggle('playing', i === ch); c.classList.toggle('out', i === ch); c.setAttribute('aria-pressed', i === ch); c.setAttribute('aria-label', i === ch ? `${GAMES[i].name}: take the disc out` : `${GAMES[i].name}: put the disc in the TV`); });
     if (g) label(g.name, g.desc, g.link); else if (ch === 3) label('Channel 0', 'Three stickers, one spare channel. This one lives only in this TV.'); else label('No disc in the TV', 'Pick a box from the shelf. The lamp has a switch, too.');
   }
   async function insert(i) {
     if (loadingDisc) return; if (i === channel) return tune(-1);
     loadingDisc = true; const c = cases[i], disc = $('#disc'), slot = mid($('#slot'));
     if (!still) {
-      c.classList.add('active'); beep(300, 0.1, 'square', 0.05, 500); await wait(620);
-      const f = mid(c), s = f.w / 215; disc.style.setProperty('--cs', s + 'px'); const r = 84 * s, k = (slot.w * 0.92) / (168 * s);
+      c.classList.add('active'); beep(300, 0.1, 'square', 0.05, 500); await wait(750);
+      const f = mid($('.cd', c)), s = f.w / 168; disc.style.setProperty('--cs', s + 'px'); const r = 84 * s, k = (slot.w * 0.92) / (168 * s);
       const at = (x, y, sx, sy, rot) => `translate(${x - r}px,${y - r}px) scale(${sx},${sy}) rotate(${rot}deg)`;
-      const top = Math.max(r * 0.7, Math.min(f.y, slot.y) - f.h * 0.75);
+      const top = Math.max(r * 0.7, Math.min(f.y, slot.y) - f.h * 1.1);
       const a = disc.animate([
-        { opacity: 0, transform: at(f.x + f.w * 0.1, f.y - f.h * 0.15, 1, 1, 0) }, { opacity: 1, offset: 0.12, transform: at(f.x + f.w * 0.1, f.y - f.h * 0.2, 1.05, 1.05, 60) },
-        { opacity: 1, offset: 0.5, transform: at((f.x + slot.x) / 2, top, 1.1, 1.1, 420), easing: 'ease-in' }, { opacity: 1, offset: 0.85, transform: at(slot.x, slot.y - 6 * s, k, 0.12, 720) }, { opacity: 1, transform: at(slot.x, slot.y, k * 0.9, 0.01, 720) },
-      ], { duration: 1050, easing: 'ease-out' });
-      setTimeout(() => c.classList.remove('active'), 430); await a.finished; beep(120, 0.15, 'square', 0.08, 70);
+        { opacity: 1, transform: at(f.x, f.y, 1, 1, 0), easing: 'ease-in-out' }, { opacity: 1, offset: 0.24, transform: at(f.x, f.y - f.h * 0.45, 1.12, 1.12, 30), easing: 'ease-in' },
+        { opacity: 1, offset: 0.57, transform: at((f.x + slot.x) / 2, top, 1.1, 1.1, 420), easing: 'ease-in' }, { opacity: 1, offset: 0.87, transform: at(slot.x, slot.y - 6 * s, k, 0.12, 720) }, { opacity: 1, transform: at(slot.x, slot.y, k * 0.9, 0.01, 720) },
+      ], { duration: 1250 });
+      c.classList.add('out'); setTimeout(() => c.classList.remove('active'), 560); await a.finished; beep(120, 0.15, 'square', 0.08, 70);
     }
     loadingDisc = false; tune(i);
   }

@@ -32,7 +32,7 @@ img { display: block; user-select: none; -webkit-user-drag: none; }
 /* layout table */
 .sign { --x: 370; --y: 84; --w: 560; --h: 159; }
 .ropes { --x: 470; --y: -400; --w: 360; --h: 492; }
-.p-games { --x: 100; --y: 620; --w: 1010; --h: 50; }
+.p-games { --x: 100; --y: 618; --w: 1010; --h: 72; }
 .lamp { --x: 908; --y: 336; --w: 194; --h: 291; }
 .ember { --x: 950; --y: 443; --w: 36; --h: 36; }
 .p-social { --x: 320; --y: 900; --w: 830; --h: 38; }
@@ -97,18 +97,20 @@ img { display: block; user-select: none; -webkit-user-drag: none; }
 @keyframes sway { from { rotate: -.7deg; } to { rotate: 1deg; } }
 
 /* game boxes: 1em = 1 design px of a 215x285 case */
-.cases .case { --y: 290; --w: 248; --h: 333; z-index: 12; perspective: 1100em; }
+.cases .case { --y: 300; --w: 248; --h: 333; z-index: 12; perspective: 1100em; }
 .case { font-size: calc(var(--w) * var(--u) / 215); line-height: 1.2; }
 .case:nth-child(1) { --x: 135; } .case:nth-child(2) { --x: 389; } .case:nth-child(3) { --x: 643; }
 .case.active { z-index: 40; }
-.box { position: absolute; inset: 0; transform-style: preserve-3d; transform: rotateX(var(--rx, -10deg)) rotateY(var(--ry, -30deg)); transition: transform .45s cubic-bezier(.2, 1.2, .4, 1); }
+.box { position: absolute; inset: 0; transform-style: preserve-3d; transform: rotateX(var(--rx, -2deg)) rotateY(var(--ry, -24deg)); transform-origin: 50% 100%; transition: transform .45s cubic-bezier(.2, 1.2, .4, 1); }
 .case:hover .box, .case:focus-visible .box, .case.touch .box { transform: translateY(-12em) translateZ(50em) rotateY(-12deg) rotateX(2deg); }
 .case.playing .box { transform: translateZ(20em) rotateY(-4deg); }
-.case.active .box { transform: translateY(-46em) translateZ(190em) rotateY(18deg) rotateX(3deg); }
+.case.active .box { transform: translateY(-46em) translateZ(150em) rotateX(0deg) rotateY(0deg); }
 .box > * { position: absolute; border-radius: 3em; }
 .back { inset: 0; background: linear-gradient(135deg, #2f8c38, #1c5a24); transform: translateZ(-14em); }
 .tray { inset: 3em; background: linear-gradient(135deg, #2f8c38, #1f5424); transform: translateZ(-10em); }
 .tray::after { content: ""; position: absolute; left: 50%; top: 50%; width: 176em; height: 176em; margin: -88em; border-radius: 50%; background: radial-gradient(#111 0 7%, #2a6e30 8% 12%, #1f5424 13%); box-shadow: inset 0 0 0 3em #0006, inset 0 10em 18em #0005; }
+.box > .cd { left: 50%; top: 50%; width: 168em; height: 168em; margin: -84em; border-radius: 50%; border: 30em solid #d3eaff; background: #fff url(/room/disk-lizard.svg) center / 78% no-repeat; box-shadow: inset 0 0 0 1px #0003, 0 6em 14em #0008; transform: translateZ(-8em); }
+.case.out .box > .cd { visibility: hidden; }
 .side { top: 0; right: 0; width: 28em; height: 100%; transform-origin: 100% 50%; transform: translateZ(14em) rotateY(-90deg); background: linear-gradient(90deg, #2d7a34 0 34%, #a7dcb4 35% 40%, #58a868 41% 58%, #a7dcb4 59% 64%, #1f5a27 65%); border-radius: 0; }
 .top { left: 0; top: 0; width: 100%; height: 28em; transform-origin: 50% 0; transform: translateZ(14em) rotateX(-90deg); background: #58a868; border-radius: 0; }
 .lid { inset: 0; transform-style: preserve-3d; transform-origin: 0 50%; transform: translateZ(14em); transition: transform .5s cubic-bezier(.22, 1, .36, 1); }
@@ -221,7 +223,7 @@ img { display: block; user-select: none; -webkit-user-drag: none; }
   :root { --u: min(100vw / 390, 100svh / 844); --sw: 390; --sh: 844; --tvx: 31; --tvy: 371; }
   .tvspill { left: calc(-60 * var(--u)); width: calc(500 * var(--u)); top: calc(240 * var(--u)); height: calc(460 * var(--u)); }
   .sign { --x: 71; --y: 16; --w: 248; --h: 70; } .ropes { --x: 100; --y: -200; --w: 190; --h: 220; }
-  .p-games { --x: 8; --y: 226; --w: 374; --h: 19; }
+  .p-games { --x: 8; --y: 222; --w: 374; --h: 24; }
   .cases .case { --y: 106; --w: 91; --h: 121; } .case:nth-child(1) { --x: 20; } .case:nth-child(2) { --x: 115; } .case:nth-child(3) { --x: 210; }
   .case { --ry: -10deg; }
   .ttl { min-height: 62em; } .ttl b { font-size: 25em; line-height: 1; } .free { font-size: 17em; }
@@ -247,7 +249,7 @@ img { display: block; user-select: none; -webkit-user-drag: none; }
   :root { --u: min(100vw / 390, 100svh / 700); --sh: 700; --tvx: 41; --tvy: 286; }
   .tvspill { top: calc(160 * var(--u)); height: calc(430 * var(--u)); }
   .sign { --x: 100; --y: 6; --w: 190; --h: 54; } .ropes { --x: 120; --y: -200; --w: 150; --h: 210; }
-  .p-games { --y: 180; --h: 16; }
+  .p-games { --y: 177; --h: 20; }
   .cases .case { --y: 70; --w: 84; --h: 112; } .case:nth-child(1) { --x: 24; } .case:nth-child(2) { --x: 118; } .case:nth-child(3) { --x: 212; }
   .lamp { --x: 306; --y: 76; --w: 72; --h: 108; } .ember { --x: 320; --y: 113; }
   .tv { --x: 22; --y: 268; --w: 346; --h: 243; } .tvscreen { --x: 41; --y: 286; --w: 246; --h: 185; }
