@@ -2,7 +2,7 @@
 (() => {
   const W = 640, H = 480, TAU = Math.PI * 2;
   const pic = (n) => Object.assign(new Image(), { src: `/room/${n}` });
-  const I = { fnaf: pic('fnaf-clicker.webp'), cow: pic('cows-revenge.webp'), dark: pic('chameleon.webp'), ufo: pic('ufo.webp'), ra: pic('rock-a.webp'), rb: pic('rock-b.webp'), rc: pic('rock-c.webp'), logo: pic('disk-lizard.svg') };
+  const I = { fnaf: pic('fnaf-clicker.webp'), cow: pic('cows-revenge.webp'), dark: pic('chameleon.webp'), ufo: pic('ufo.webp'), ra: pic('rock-a.webp'), rb: pic('rock-b.webp'), rc: pic('rock-c.webp'), logo: pic('logo.png') };
   window.TOY_IMAGES = Object.values(I);
   const rnd = (a, b) => a + Math.random() * (b - a);
   const ok = (i) => i.complete && i.naturalWidth;

@@ -21,7 +21,7 @@
   const loader = { on: true };
 
   /* ---------- build ---------- */
-  const RUNS = [[8, 217], [259, 303], [316, 334], [346, 396], [405, 471], [482, 545], [557, 618], [628, 685], [696, 757], [764, 831], [841, 920], [936, 981], [990, 1048]];
+  const RUNS = [[4, 258], [288, 340], [347, 378], [385, 445], [452, 506], [513, 567], [574, 628], [635, 688], [695, 762], [769, 824], [831, 925], [932, 987], [994, 1048]];
   const sign = $('#letters'), board = $('#board'), ropes = $('.ropes');
   const letters = RUNS.map(() => ({ lift: 0, v: 0, lit: 0, c: [29, 26, 20], glow: 0, hold: 0 }));
   const pen = document.createElement('canvas'), ink = pen.getContext('2d'), tint = document.createElement('canvas').getContext('2d');
@@ -44,7 +44,7 @@
   let baseSkin = 'green', perch = 0, busy = false, lastMeal = -1e9, near = 0;
   function skin(name) {
     const k = SKINS[name] || SKINS.green;
-    for (const e of trio) { k.c.forEach((c, i) => e.style.setProperty(`--c${i + 1}`, c)); e.style.setProperty('--s', k.s); }
+    for (const e of trio) e.style.setProperty('--skin', k.f);
     body.style.setProperty('--a', k.a); accent = rgb(k.a); letters.forEach((l, i) => (l.hold = still ? 0 : (12 - i) * 0.045));
   }
   const wear = (name) => skin(name || baseSkin);
@@ -53,7 +53,7 @@
     return { x: b.left + b.width * f, y: b.top + b.height * fy, k: b.width / 440 };
   }
   // The svg keeps its ratio inside the box, so its drawing is shorter than the box on some perches.
-  const eyeAt = () => chamPoint(112 / 440, 140 / 400), mouthAt = () => chamPoint(48 / 440, 190 / 400);
+  const eyeAt = () => chamPoint(89 / 440, 133 / 400), mouthAt = () => chamPoint(20 / 440, 194 / 400);
 
   async function moveHouse(to) {
     if (busy) return; busy = true;
