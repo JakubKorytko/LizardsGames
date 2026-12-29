@@ -55,12 +55,18 @@
   // The svg keeps its ratio inside the box, so its drawing is shorter than the box on some perches.
   const eyeAt = () => chamPoint(89 / 440, 133 / 400), mouthAt = () => chamPoint(20 / 440, 194 / 400);
 
+  function settle() {
+    if (portrait() && perch > 1) perch = 0;
+    trio.forEach((e) => { e.classList.remove('p0', 'p1', 'p2'); e.classList.add('p' + perch); e.classList.toggle('flipx', perch === 1 && portrait()); });
+  }
+
   async function moveHouse(to) {
     if (busy) return; busy = true;
     body.classList.add('vanish'); rig.blink(false); beep(500, 0.5, 'sine', 0.08, 120);
     trio.forEach((e) => e.classList.add('gone')); await wait(1250);
-    const n = to ?? (perch + 1 + ((Math.random() * 2) | 0)) % 3; perch = n === perch ? (perch + 1) % 3 : n;
-    trio.forEach((e) => { e.classList.remove('p0', 'p1', 'p2'); e.classList.add('p' + perch); e.classList.toggle('flipx', perch === 1 && portrait()); });
+    // portrait has room on the TV only, so there the second spot is the same one, turned around
+    const spots = portrait() ? 2 : 3;
+    perch = (to ?? perch + 1 + ((Math.random() * (spots - 1)) | 0)) % spots; settle();
     await wait(700); trio.forEach((e) => e.classList.remove('gone')); await wait(700);
     body.classList.remove('vanish'); busy = false;
   }
@@ -258,7 +264,7 @@
   function measure() {
     dusk.style.setProperty('--fr', Math.max(105, Math.min(300, innerWidth * 0.13)) + 'px');
   }
-  addEventListener('resize', () => { measure(); sizeSign(); cord(pulled); });
+  addEventListener('resize', () => { measure(); sizeSign(); cord(pulled); settle(); });
 
   const slots = $$('#stickers i'); let found = 0;
   $$('.secret').forEach((s) => s.addEventListener('click', async () => {
