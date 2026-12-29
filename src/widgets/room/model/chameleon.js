@@ -19,6 +19,8 @@
     glow.innerHTML = `<svg viewBox="0 0 440 400">
       <g class="skin bio"><g class="tailg">${layer('cham-tail-glow')}</g></g>
       <g class="breath"><g class="skin bio">${layer('cham-body-glow')}</g>
+        <ellipse class="belly" cx="235" cy="220" rx="80" ry="65" fill="url(#full)"/>
+        <ellipse class="gape" cx="24" cy="194" rx="17" ry="9" fill="#0a0d08" stroke="#e9ffb0" stroke-width="3"/>
         <g transform="translate(${EYE})" class="nighteye"><circle r="30" fill="#e9ffb0"/>${pupil}${lid('#0a0d08')}</g>
       </g></svg>`;
 
