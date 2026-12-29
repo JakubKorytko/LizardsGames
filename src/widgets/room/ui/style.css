@@ -347,6 +347,8 @@ img { display: block; user-select: none; -webkit-user-drag: none; }
   .tv, .tvscreen, .drawer, .plant, .cham, .s-raven { margin-top: calc(var(--lift) * -1); } .tvglow, .tvspill { translate: 0 calc(var(--lift) * -1); }
   .figs .fig { bottom: calc((var(--sh) - var(--fb)) * var(--u) + var(--gap) * .12 + 4 * var(--u)); }
 }
+/* upright screens scale the wall to their height, so its floor is pushed out from under the notes */
+@media (max-aspect-ratio: 74/100) { .room { bottom: -10svh; } }
 /* phone on its side: the whole room stays visible, the description gives up its space */
 @media (min-aspect-ratio: 1/1) and (max-height: 560px) { .card p { display: none; } .fig span { display: none; } }
 /* small screens keep the list folded behind its title */
