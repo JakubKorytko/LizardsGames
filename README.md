@@ -1,6 +1,6 @@
 # LizardsGames Website
 
-Shelf site for LizardsGames. Astro renders the lounge and TypeScript runs the case and lamp.
+One-room site for LizardsGames. Astro renders the room and scripts run the chameleon, TV and lamp.
 
 ## Requirements
 
@@ -17,8 +17,6 @@ Shelf site for LizardsGames. Astro renders the lounge and TypeScript runs the ca
 - `npm run fmt` — oxfmt
 
 `PORT` sets the server port (default 3001 in dev, and whatever `run.sh` passes in Docker). `HOST` defaults to all interfaces.
-
-`PUBLIC_GFX_FULL_RES=true` in `.env` serves `gfx/full-res`. Leave it unset for the smaller `gfx` files. The choice is baked at build time, so set it before `npm run build` or `./run.sh`.
 
 ## Docker
 

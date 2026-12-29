@@ -1,0 +1,278 @@
+(() => {
+  const $ = (s, r = document) => r.querySelector(s), $$ = (s, r = document) => [...r.querySelectorAll(s)];
+  const body = document.body, root = document.documentElement;
+  const still = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const fine = matchMedia('(hover: hover) and (pointer: fine)').matches;
+  const wait = (ms) => new Promise((r) => setTimeout(r, still ? Math.min(ms, 60) : ms));
+  const mid = (el) => { const b = el.getBoundingClientRect(); return { x: b.left + b.width / 2, y: b.top + b.height / 2, w: b.width, h: b.height, b }; };
+  const portrait = () => matchMedia('(max-aspect-ratio: 1/1)').matches;
+  const isNight = () => body.classList.contains('night');
+
+  /* ---------- sound, off until asked for ---------- */
+  let ac = null, sound = false;
+  function beep(f, d = 0.12, type = 'triangle', vol = 0.12, to = f) {
+    if (!sound) return;
+    ac ||= new AudioContext();
+    const o = ac.createOscillator(), g = ac.createGain(), t = ac.currentTime;
+    o.type = type; o.frequency.setValueAtTime(f, t); o.frequency.exponentialRampToValueAtTime(to, t + d);
+    g.gain.setValueAtTime(vol, t); g.gain.exponentialRampToValueAtTime(0.0001, t + d); o.connect(g).connect(ac.destination); o.start(t); o.stop(t + d);
+  }
+
+  const loader = { on: true };
+
+  /* ---------- build ---------- */
+  const RUNS = [[8, 217], [259, 303], [316, 334], [346, 396], [405, 471], [482, 545], [557, 618], [628, 685], [696, 757], [764, 831], [841, 920], [936, 981], [990, 1048]];
+  const sign = $('#letters'), board = $('#board'), ropes = $('.ropes');
+  const letters = RUNS.map(() => ({ lift: 0, v: 0, lit: 0, c: [29, 26, 20], glow: 0, hold: 0 }));
+  const pen = document.createElement('canvas'), ink = pen.getContext('2d'), tint = document.createElement('canvas').getContext('2d');
+  sign.append(pen);
+  const glyphs = new Image(); glyphs.src = getComputedStyle(root).getPropertyValue('--brand').match(/data:[^"')]+/)[0];
+  const rgb = (h) => [1, 3, 5].map((i) => parseInt(h.slice(i, i + 2), 16)), blend = (p, q, k) => p.map((v, i) => v * k + q[i] * (1 - k));
+  let accent = rgb(SKINS.green.a), pw = 0, ph = 0;
+
+  const casesEl = $('#cases');
+  casesEl.innerHTML = GAMES.map((g, i) => `<button class="o case" data-i="${i}" data-id="${g.id}" aria-pressed="false" aria-label="${g.name}: put the disc in the TV">
+    <span class="box"><span class="shadowbox"></span><span class="back"></span><span class="tray"></span><span class="top"></span><span class="side"></span>
+    <span class="lid"><span class="front"><span class="hdr"></span><span class="art" style="background-image:url(${g.img})"><span class="free">${g.price}</span></span><span class="ttl"><b>${g.name}</b></span></span>
+    <span class="inside" style="background-image:url(${g.img})"></span></span></span><span class="pip"></span></button>`).join('');
+  const cases = $$('.case');
+  $('#figs').innerHTML = SOCIAL.map((s) => `<a class="fig" data-id="${s.id}" href="${s.link}" ${s.link.startsWith('http') ? 'target="_blank" rel="noopener noreferrer"' : ''}><img src="${s.img}" alt=""><span>${s.label}</span></a>`).join('');
+
+  /* ---------- chameleon ---------- */
+  const cham = $('#cham'), glow = $('#chamglow'), hit = $('#chamhit'), trio = [cham, glow, hit];
+  const rig = drawChameleon(cham, glow);
+  let baseSkin = 'green', perch = 0, busy = false, lastMeal = -1e9, near = 0;
+  function skin(name) {
+    const k = SKINS[name] || SKINS.green;
+    for (const e of trio) { k.c.forEach((c, i) => e.style.setProperty(`--c${i + 1}`, c)); e.style.setProperty('--s', k.s); }
+    body.style.setProperty('--a', k.a); accent = rgb(k.a); letters.forEach((l, i) => (l.hold = still ? 0 : (12 - i) * 0.045));
+  }
+  const wear = (name) => skin(name || baseSkin);
+  function chamPoint(fx, fy) {
+    const b = cham.getBoundingClientRect(), f = cham.classList.contains('flipx') ? 1 - fx : fx;
+    return { x: b.left + b.width * f, y: b.top + b.height * fy, k: b.width / 440 };
+  }
+  // The svg keeps its ratio inside the box, so its drawing is shorter than the box on some perches.
+  const eyeAt = () => chamPoint(112 / 440, 140 / 400), mouthAt = () => chamPoint(48 / 440, 190 / 400);
+
+  async function moveHouse(to) {
+    if (busy) return; busy = true;
+    body.classList.add('vanish'); rig.blink(false); beep(500, 0.5, 'sine', 0.08, 120);
+    trio.forEach((e) => e.classList.add('gone')); await wait(1250);
+    const n = to ?? (perch + 1 + ((Math.random() * 2) | 0)) % 3; perch = n === perch ? (perch + 1) % 3 : n;
+    trio.forEach((e) => { e.classList.remove('p0', 'p1', 'p2'); e.classList.add('p' + perch); e.classList.toggle('flipx', perch === 1 && portrait()); });
+    await wait(700); trio.forEach((e) => e.classList.remove('gone')); await wait(700);
+    body.classList.remove('vanish'); busy = false;
+  }
+
+  const tongue = $('#tg-line'), tip = $('#tg-tip');
+  async function snap() {
+    if (busy || fly.eaten) return; busy = true; lastMeal = performance.now();
+    const m = mouthAt(), target = { x: fly.x, y: fly.y }; body.classList.add('eating'); rig.blink(false);
+    const w = Math.max(5, 15 * m.k); tongue.setAttribute('stroke-width', w); tip.setAttribute('r', w * 0.95);
+    const draw = (k) => { const x = m.x + (target.x - m.x) * k, y = m.y + (target.y - m.y) * k, sag = Math.sin(k * 3) * 16 * m.k; tongue.setAttribute('d', `M${m.x},${m.y} Q${(m.x + x) / 2},${(m.y + y) / 2 + sag} ${x},${y}`); tip.setAttribute('cx', x); tip.setAttribute('cy', y); return { x, y }; };
+    const run = (ms, f) => new Promise((done) => { if (still) { f(1); return done(); } const t0 = performance.now(); const s = (t) => { const k = Math.max(0, Math.min(1, (t - t0) / ms)); f(k); k < 1 ? requestAnimationFrame(s) : done(); }; requestAnimationFrame(s); });
+    beep(180, 0.12, 'sawtooth', 0.07, 900);
+    await run(110, (k) => { if (!fly.auto) { target.x = fly.x; target.y = fly.y; } draw(k); });
+    fly.eaten = true; body.classList.add('eaten'); fly.el.classList.add('caught'); beep(240, 0.08, 'square', 0.06);
+    await wait(90);
+    await run(210, (k) => { const p = draw(1 - k); fly.el.style.transform = `translate(${p.x}px,${p.y}px) scale(${1 - k * 0.6})`; });
+    fly.el.classList.remove('caught'); tongue.setAttribute('d', ''); tip.setAttribute('r', 0); body.classList.remove('eating'); body.classList.add('full'); rig.blink(true);
+    await wait(180); rig.blink(false); await wait(1500);
+    const e = mouthAt(); body.classList.remove('full', 'eaten'); fly.eaten = false; beep(90, 0.22, 'sawtooth', 0.09, 60);
+    if (fly.auto) { fly.x = e.x; fly.y = e.y; fly.vx = -300; fly.vy = -260; fly.goal = null; }
+    lastMeal = performance.now(); busy = false;
+  }
+  hit.addEventListener('click', () => (performance.now() - lastMeal > 5000 ? snap() : moveHouse()));
+
+  /* ---------- firefly: it is the cursor, the torch and the loading bar ---------- */
+  const fly = { el: $('#fly'), x: innerWidth * 0.5, y: innerHeight * 0.5, vx: 0, vy: 0, auto: true, goal: null, eaten: false, tilt: 0 };
+  const ivies = $$('.ivy'), dusk = $('#nightfall');
+  const LAND = '.case, .fig, .lamp, .card a, .knob, .secret, .plant, #chamhit, .stickers.full';
+  if (fine && !still) body.classList.add('flycursor');
+  addEventListener('pointermove', (e) => {
+    if (body.classList.contains('loading')) return;
+    if (e.pointerType === 'mouse') { fly.auto = false; fly.vx = e.clientX - fly.x; fly.x = e.clientX; fly.y = e.clientY; if (!still) ivies.forEach((v) => (v.style.translate = `${(0.5 - e.clientX / innerWidth) * 9}px ${(0.5 - e.clientY / innerHeight) * 5}px`)); if (still) lookOnce(); }
+    else fly.goal = { x: e.clientX, y: e.clientY - 26, until: performance.now() + 5000 };
+    fly.el.classList.toggle('land', !!e.target.closest?.(LAND));
+  }, { passive: true });
+  addEventListener('pointerdown', (e) => { if (e.pointerType !== 'mouse') { fly.auto = true; fly.goal = { x: e.clientX, y: e.clientY - 10, until: performance.now() + 5000 }; } });
+  addEventListener('focusin', (e) => { if (!e.target.matches(':focus-visible')) return; const m = mid(e.target); fly.auto = true; fly.goal = { x: m.b.left + m.w * 0.8, y: m.b.top + m.h * 0.25, until: performance.now() + 20000 }; if (still) { fly.x = fly.goal.x; fly.y = fly.goal.y; lookOnce(); } });
+
+  function steer(dt, t) {
+    const now = performance.now();
+    if (fly.goal && now > fly.goal.until) fly.goal = null;
+    const spots = [$('#lamp'), cases[1], $('#tv'), sign, $('#figs a'), $('#plant')];
+    if (!fly.goal) { const m = mid(spots[(Math.random() * spots.length) | 0]); fly.goal = { x: m.x + (Math.random() - 0.5) * m.w * 1.3, y: m.y + (Math.random() - 0.5) * m.h, until: now + 2600 + Math.random() * 2600, loose: 1 }; }
+    const g = fly.goal, wob = g.loose ? 46 : 5, tx = g.x + Math.sin(t * 2.1) * wob, ty = g.y + Math.cos(t * 2.9) * wob, k = g.loose ? 5 : 34, d = g.loose ? 2.4 : 9;
+    fly.vx += ((tx - fly.x) * k - fly.vx * d) * dt; fly.vy += ((ty - fly.y) * k - fly.vy * d) * dt;
+    fly.x += fly.vx * dt; fly.y += fly.vy * dt;
+  }
+
+  function lookOnce() { const e = eyeAt(), s = cham.classList.contains('flipx') ? -1 : 1; rig.look((fly.x - e.x) * s, fly.y - e.y, 0); place(); }
+  function place() {
+    if (!fly.eaten) fly.el.style.transform = `translate(${fly.x}px,${fly.y}px) rotate(${fly.tilt}deg)`;
+    if (isNight()) dusk.style.transform = `translate(${fly.x}px,${fly.eaten ? -innerHeight * 0.4 : fly.y}px)`;
+  }
+
+  /* ---------- sign ---------- */
+  let swing = 0, swingV = 0, chord = 0, drawn = 0;
+  let penKey = '';
+  function signStep(dt, now) {
+    const night = isNight(), b = sign.getBoundingClientRect(), close = fly.y > b.top - 40 && fly.y < b.bottom + 40 && !fly.eaten;
+    if (close && !loader.on && fly.x > b.left && fly.x < b.right && !still) swingV += Math.max(-30, Math.min(30, fly.vx)) * 0.012;
+    swingV += (-swing * 14 - swingV * 1.1) * dt; swing += swingV * dt; swing = Math.max(-5, Math.min(5, swing));
+    if (Math.abs(swing - drawn) > 0.004) { drawn = swing; for (const el of [sign, board, ropes]) el.style.rotate = swing.toFixed(3) + 'deg'; }
+    let lit = 0, key = '';
+    letters.forEach((l, i) => {
+      const x = b.left + b.width * (0.02 + ((RUNS[i][0] + RUNS[i][1]) / 2112) * 0.96), d = Math.abs(fly.x - x) / (b.width * 0.075), on = close && d < 1;
+      if (!still) { l.v += (((on ? (1 - d) * 0.2 : 0) - l.lift) * 190 - l.v * 15) * dt; l.lift += l.v * dt; }
+      if (on && night && !loader.on) { if (now > l.lit) beep(262 * 2 ** ([0, 2, 4, 7, 9, 12, 14, 16, 19, 21, 24, 26, 28][i] / 12), 0.3, 'triangle', 0.07); l.lit = now + 7000; }
+      const shine = night && (now < l.lit || l.keep); if (shine) lit++;
+      const want = shine ? blend(accent, [242, 255, 196], 0.55) : night ? [23, 22, 19] : on ? blend(accent, [26, 42, 16], 0.62) : i ? [29, 26, 20] : blend(accent, [20, 32, 14], 0.42);
+      if (l.hold > 0 && !night) l.hold -= dt; else { const k = still ? 1 : Math.min(1, dt * (shine || on ? 16 : 6)); l.c = blend(want, l.c, k); l.glow += ((shine ? 1 : 0) - l.glow) * k; }
+      key += l.c.map(Math.round) + ',' + l.lift.toFixed(3) + ',' + l.glow.toFixed(2) + ';';
+    });
+    if (key !== penKey && glyphs.complete) { penKey = key; drawSign(); }
+    if (lit === 13 && !chord && !loader.on) { chord = 1; party(5000); setTimeout(() => (chord = 0), 12000); }
+  }
+  function sizeSign() { pw = Math.min(1500, Math.round(sign.offsetWidth * 2 * Math.min(2, devicePixelRatio))); ph = Math.round((pw * sign.offsetHeight) / sign.offsetWidth); pen.width = pw * 1.2; pen.height = ph * 1.8; penKey = ''; }
+  function drawSign() {
+    if (!pw) sizeSign(); ink.clearRect(0, 0, pen.width, pen.height); const k = (pw * 0.96) / 1056, gh = ph * 0.9, t = tint.canvas;
+    letters.forEach((l, i) => {
+      const [a, z] = RUNS[i], w = Math.ceil((z - a + 4) * k), h = Math.ceil(gh); t.width = w; t.height = h;
+      tint.drawImage(glyphs, a - 2, 0, z - a + 4, 299, 0, 0, w, h); tint.globalCompositeOperation = 'source-in'; tint.fillStyle = `rgb(${l.c.map(Math.round)})`; tint.fillRect(0, 0, w, h);
+      ink.shadowColor = `rgba(${accent},${l.glow})`; ink.shadowBlur = l.glow > 0.02 ? ph * 0.13 : 0;
+      ink.drawImage(t, pw * 0.12 + (a - 2) * k, ph * 0.45 - l.lift * ph);
+    });
+  }
+  function party(ms) { body.classList.add('party'); [523, 659, 784, 1047].forEach((f, i) => setTimeout(() => beep(f, 0.4), i * 110)); setTimeout(() => body.classList.remove('party'), ms); }
+
+  /* ---------- TV ---------- */
+  const cv = $('#screen'), ctx = cv.getContext('2d'), card = $('#card'), nameEl = $('#card-name'), descEl = $('#card-desc'), link = $('#card-link');
+  const noise = Object.assign(document.createElement('canvas'), { width: 160, height: 120 }), nctx = noise.getContext('2d');
+  const ptr = { on: false, x: 320, y: 240, still };
+  let toy = TOYS.idle(), channel = -1, loadingDisc = false, unlocked = false, blip = 0;
+  function label(n, d, url) { nameEl.textContent = n; descEl.textContent = d; link.hidden = !url; if (url) link.href = url; card.classList.remove('flip'); void card.offsetWidth; card.classList.add('flip'); }
+  function tune(ch) {
+    channel = ch; const g = GAMES[ch];
+    toy = ch === 3 ? TOYS.secret() : g ? TOYS[g.id]() : TOYS.idle();
+    const scr = $('#tvscreen'); scr.classList.remove('tuning'); void scr.offsetWidth; scr.classList.add('tuning'); blip = 0.28; beep(1400, 0.2, 'sawtooth', 0.04, 90);
+    baseSkin = ch === 3 ? 'gold' : g ? g.id : 'green'; wear();
+    body.classList.toggle('playing', ch >= 0);
+    cases.forEach((c, i) => { c.classList.toggle('playing', i === ch); c.setAttribute('aria-pressed', i === ch); c.setAttribute('aria-label', i === ch ? `${GAMES[i].name}: take the disc out` : `${GAMES[i].name}: put the disc in the TV`); });
+    if (g) label(g.name, g.desc, g.link); else if (ch === 3) label('Channel 0', 'Three stickers, one spare channel. This one lives only in this TV.'); else label('No disc in the TV', 'Pick a box from the shelf. The lamp has a switch, too.');
+  }
+  async function insert(i) {
+    if (loadingDisc) return; if (i === channel) return tune(-1);
+    loadingDisc = true; const c = cases[i], disc = $('#disc'), slot = mid($('#slot'));
+    if (!still) {
+      c.classList.add('active'); beep(300, 0.1, 'square', 0.05, 500); await wait(620);
+      const f = mid(c), s = f.w / 215; disc.style.setProperty('--cs', s + 'px'); const r = 84 * s, k = (slot.w * 0.92) / (168 * s);
+      const at = (x, y, sx, sy, rot) => `translate(${x - r}px,${y - r}px) scale(${sx},${sy}) rotate(${rot}deg)`;
+      const top = Math.max(r * 0.7, Math.min(f.y, slot.y) - f.h * 0.75);
+      const a = disc.animate([
+        { opacity: 0, transform: at(f.x + f.w * 0.1, f.y - f.h * 0.15, 1, 1, 0) }, { opacity: 1, offset: 0.12, transform: at(f.x + f.w * 0.1, f.y - f.h * 0.2, 1.05, 1.05, 60) },
+        { opacity: 1, offset: 0.5, transform: at((f.x + slot.x) / 2, top, 1.1, 1.1, 420), easing: 'ease-in' }, { opacity: 1, offset: 0.85, transform: at(slot.x, slot.y - 6 * s, k, 0.12, 720) }, { opacity: 1, transform: at(slot.x, slot.y, k * 0.9, 0.01, 720) },
+      ], { duration: 1050, easing: 'ease-out' });
+      setTimeout(() => c.classList.remove('active'), 430); await a.finished; beep(120, 0.15, 'square', 0.08, 70);
+    }
+    loadingDisc = false; tune(i);
+  }
+  cases.forEach((c, i) => c.addEventListener('click', () => insert(i)));
+  const cvPos = (e) => { const b = cv.getBoundingClientRect(); ptr.x = ((e.clientX - b.left) / b.width) * 640; ptr.y = ((e.clientY - b.top) / b.height) * 480; };
+  cv.addEventListener('pointermove', (e) => { ptr.on = true; cvPos(e); });
+  cv.addEventListener('pointerleave', () => (ptr.on = false));
+  cv.addEventListener('pointerdown', (e) => { cvPos(e); ptr.on = true; if (toy.click(ptr.x, ptr.y)) beep(660, 0.09, 'square', 0.05, 330); });
+  cv.addEventListener('keydown', (e) => {
+    const s = { ArrowLeft: [-40, 0], ArrowRight: [40, 0], ArrowUp: [0, -40], ArrowDown: [0, 40] }[e.key];
+    if (s) { e.preventDefault(); ptr.on = true; ptr.x = Math.max(0, Math.min(640, ptr.x + s[0])); ptr.y = Math.max(0, Math.min(480, ptr.y + s[1])); }
+    if (e.key === ' ' || e.key === 'Enter') { e.preventDefault(); (toy.key ? toy.key() : toy.click(ptr.x, ptr.y)); }
+  });
+  cv.addEventListener('blur', () => (ptr.on = false));
+  let turn = 0;
+  $('#k-ch').addEventListener('click', (e) => { e.currentTarget.style.rotate = (turn += 72) + 'deg'; if (!loadingDisc) tune(channel + 1 > (unlocked ? 3 : 2) ? -1 : channel + 1); });
+  $('#k-snd').addEventListener('click', (e) => { sound = !sound; e.currentTarget.setAttribute('aria-pressed', sound); beep(700, 0.15); });
+
+  /* ---------- lamp and the things in the dark ---------- */
+  const lamp = $('#lamp');
+  function setLamp(on) { body.classList.toggle('night', !on); lamp.setAttribute('aria-pressed', on); lamp.setAttribute('aria-label', on ? 'Turn lamp off' : 'Turn lamp on'); measure(); place(); }
+  lamp.addEventListener('click', () => { setLamp(isNight()); beep(isNight() ? 500 : 900, 0.05, 'square', 0.08); });
+  function measure() {
+    dusk.style.setProperty('--fr', Math.max(105, Math.min(300, innerWidth * 0.13)) + 'px');
+  }
+  addEventListener('resize', () => { measure(); sizeSign(); });
+
+  const slots = $$('#stickers i'); let found = 0;
+  $$('.secret').forEach((s) => s.addEventListener('click', async () => {
+    if (s.classList.contains('found')) return;
+    const i = +s.dataset.secret, a = mid(s), z = mid(slots[i]), im = $('img', s).cloneNode(); im.className = 'toast'; im.style.cssText = `left:${a.b.left}px;top:${a.b.top}px;width:${a.w}px`; body.append(im); s.classList.add('found'); beep(520, 0.4, 'triangle', 0.1, 1040);
+    const k = (z.w * 0.8) / a.w;
+    if (!still) await im.animate([{ transform: 'none' }, { transform: 'scale(1.25) rotate(-8deg)', offset: 0.3 }, { transform: `translate(${z.x - a.x}px,${z.y - a.y}px) scale(${k}) rotate(350deg)` }], { duration: 950, easing: 'cubic-bezier(.5,0,.3,1)' }).finished;
+    im.remove(); slots[i].classList.add('got'); found++; $('#stickers').setAttribute('aria-label', `Stickers: ${found} of 3 found`);
+    if (found === 3) { unlocked = true; $('#stickers').classList.add('full'); $('#stickers').setAttribute('aria-label', 'Open channel 0'); party(2600); await wait(900); tune(3); }
+  }));
+  $('#stickers').addEventListener('click', () => unlocked && tune(3));
+
+  /* ---------- small touches ---------- */
+  $$('.case, .fig').forEach((el) => {
+    const on = () => wear(el.dataset.id), off = () => wear();
+    el.addEventListener('pointerenter', on); el.addEventListener('pointerleave', off); el.addEventListener('focus', on); el.addEventListener('blur', off);
+  });
+  const re = (el, c) => { el.classList.remove(c); void el.offsetWidth; el.classList.add(c); };
+  $('#plant').addEventListener('click', () => {
+    re($('#plant'), 'wob'); beep(200, 0.2, 'sine', 0.06, 140); if (still) return; const m = mid($('#plant'));
+    for (let i = 0; i < 3; i++) { const l = document.createElement('i'); l.className = 'leaf'; l.style.left = m.x + (Math.random() - 0.5) * m.w * 0.6 + 'px'; l.style.top = m.b.top + m.h * 0.3 + 'px'; body.append(l); const d = (Math.random() - 0.5) * 160; l.animate([{ transform: 'none' }, { transform: `translate(${d}px,${m.h * 0.35}px) rotate(200deg)` }, { transform: `translate(${-d / 3}px,${m.h * 0.64}px) rotate(330deg)`, opacity: 1, offset: 0.9 }, { transform: `translate(${-d / 3}px,${m.h * 0.64}px) rotate(330deg)`, opacity: 0 }], { duration: 2000 + i * 350, easing: 'ease-in-out' }).finished.then(() => l.remove()); }
+  });
+
+    /* ---------- loop ---------- */
+  let last = performance.now(), blinkAt = 2;
+  function frame(now) {
+    const dt = Math.min(0.04, (now - last) / 1000), t = now / 1000; last = now;
+    if (fly.auto && !loader.on && !fly.eaten && !still) steer(dt, t);
+    fly.tilt += (Math.max(-28, Math.min(28, fly.auto ? fly.vx * 0.05 : fly.vx * 1.4)) - fly.tilt) * 0.12; if (!fly.auto) fly.vx *= 0.85;
+    if (still) fly.tilt = 0;
+    place(); signStep(dt, now);
+    if (!still) {
+      const e = eyeAt(), s = cham.classList.contains('flipx') ? -1 : 1, dx = fly.x - e.x, dy = fly.y - e.y, d = Math.hypot(dx, dy);
+      if (channel >= 0 && d > 620 * e.k * 1.4 && t % 9 < 5) { const q = mid(cv); rig.look((q.x - e.x) * s, q.y - e.y, t); } else rig.look(dx * s, dy, t);
+      rig.pose(t);
+      if (t > blinkAt && !busy) { rig.blink(true); setTimeout(() => rig.blink(false), 110); blinkAt = t + 2 + Math.random() * 4; }
+      const tease = !loader.on && d < 330 * e.k && d > 40 * e.k && now - lastMeal > 9000 && !busy && !fly.eaten && !document.querySelector('.case:hover, .fig:hover, .card a:hover, .knob:hover');
+      near = tease ? near + dt : 0; if (near > 1.3) { near = 0; snap(); }
+    }
+    if (blip > 0) { blip -= dt; const im = nctx.createImageData(160, 120), p = new Uint32Array(im.data.buffer); for (let i = 0; i < p.length; i++) { const v = (Math.random() * 190) | 0; p[i] = 0xff000000 | (v << 16) | (v << 8) | v; } nctx.putImageData(im, 0, 0); ctx.drawImage(noise, 0, 0, 640, 480); }
+    else toy.step(ctx, still && !ptr.on ? 0 : dt, ptr, still && !ptr.on ? 0 : t);
+    requestAnimationFrame(frame);
+  }
+
+  /* ---------- loading: the firefly lights one letter per loaded piece ---------- */
+  async function boot() {
+    tune(-1); wear(); measure(); body.classList.add('loading');
+    const pics = [...document.images, ...TOY_IMAGES]; let done = 0; pics.forEach((i) => (i.decode ? i.decode() : Promise.resolve()).catch(() => {}).then(() => done++));
+    const u = $('#stage').offsetWidth / +getComputedStyle(root).getPropertyValue('--sw'), w = sign.offsetWidth, h = sign.offsetHeight, target = Math.min(innerWidth * 0.8, 900), s = target / w;
+    const st = $('#stage').getBoundingClientRect(), ox = st.left + sign.offsetLeft + w / 2, oy = st.top + sign.offsetTop - 200 * u;
+    const set = (a, b, c) => [sign, board].forEach((e) => { e.style.setProperty('--lx', a + 'px'); e.style.setProperty('--ly', b + 'px'); e.style.setProperty('--ls', c); });
+    if (!still) {
+      set(innerWidth / 2 - ox, innerHeight * 0.46 - oy - s * (200 * u + h / 2), s);
+      let skip = false; const sk = () => (skip = true); addEventListener('pointerdown', sk, { once: true }); addEventListener('keydown', sk, { once: true });
+      const L = innerWidth / 2 - target / 2, t0 = performance.now(); let prog = -0.06;
+      await new Promise((res) => { let p = t0; (function go(now) {
+        const dt = Math.min(0.05, (now - p) / 1000); p = now; const cap = done / pics.length;
+        prog = Math.min(prog + dt * 0.72, cap >= 1 ? 1.06 : cap * 0.95);
+        fly.x = L + target * prog; fly.y = innerHeight * 0.46 + Math.sin(now / 130) * h * s * 0.16 - h * s * 0.1; fly.vx = 120;
+        letters.forEach((l, i) => { if (prog > RUNS[i][0] / 1056) l.keep = true; });
+        if (skip || prog >= 1.05 || now - t0 > 9000) res(); else requestAnimationFrame(go); })(t0); });
+      letters.forEach((l) => (l.keep = true)); await wait(skip ? 0 : 260);
+      const m = mid(lamp), a = { x: fly.x, y: fly.y }, b = { x: m.b.left + m.w * 0.3, y: m.b.top + m.h * 0.42 }, t1 = performance.now(), dur = skip ? 120 : 520;
+      await new Promise((res) => (function go(now) { const k = Math.max(0, Math.min(1, (now - t1) / dur)), e = k * k * (3 - 2 * k); fly.x = a.x + (b.x - a.x) * e; fly.y = a.y + (b.y - a.y) * e - Math.sin(k * 3.14) * 60; k < 1 ? requestAnimationFrame(go) : res(); })(t1));
+      body.classList.add('settle', 'reveal'); body.classList.remove('loading'); set(0, 0, 1);
+      for (const ms of [70, 90, 50]) { setLamp(!isNight()); await wait(ms); }
+    }
+    body.classList.remove('loading'); setLamp(true); letters.forEach((l) => (l.keep = false)); loader.on = false; fly.goal = null; fly.vx = fly.vy = 0;
+    if (still) { fly.x = innerWidth * 0.5; fly.y = innerHeight * 0.4; lookOnce(); }
+    await wait(1200); body.classList.remove('settle', 'reveal'); body.dataset.ready = '1';
+  }
+  window.lizards = { letters, snap, moveHouse, tune, setLamp, fly };
+  requestAnimationFrame(frame); boot();
+})();

@@ -18,7 +18,6 @@ export default defineConfig({
       alias: {
         '@app': `${source}/app`,
         '@entities': `${source}/entities`,
-        '@features': `${source}/features`,
         '@shared': `${source}/shared`,
         '@widgets': `${source}/widgets`,
       },

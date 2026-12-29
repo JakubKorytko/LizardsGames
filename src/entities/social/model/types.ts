@@ -1,4 +1,5 @@
 interface SocialLink {
+  id: string;
   label: string;
   img: string;
   link?: string;
