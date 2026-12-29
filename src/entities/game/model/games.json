@@ -2,7 +2,6 @@
   {
     "id": "fnaf",
     "name": "FNAF Clicker",
-    "price": "FREE",
     "img": "/room/fnaf-clicker.webp",
     "playCountLink": "http://localhost:3001/playcount/fnafclicker",
     "link": "https://gamejolt.com/games/fnaf_clicker/659705",
@@ -11,7 +10,6 @@
   {
     "id": "cow",
     "name": "Cow's Revenge",
-    "price": "FREE",
     "img": "/room/cows-revenge.webp",
     "playCountLink": "http://localhost:3001/playcount/cowsrevenge",
     "link": "https://gamejolt.com/games/cows_revenge/638185",
@@ -19,8 +17,7 @@
   },
   {
     "id": "dark",
-    "name": "Chameleon (Devlog)",
-    "price": "FREE",
+    "name": "Chameleon",
     "img": "/room/chameleon.webp",
     "playCountLink": "http://localhost:3001/playcount/chameleon",
     "link": "https://gamejolt.com/games/chameleon/665590",

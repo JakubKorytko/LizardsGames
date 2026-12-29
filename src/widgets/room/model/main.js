@@ -48,7 +48,7 @@
   const casesEl = $('#cases');
   casesEl.innerHTML = GAMES.map((g, i) => `<button class="o case" data-i="${i}" data-id="${g.id}" aria-pressed="false" aria-label="${g.name}: put the disc in the TV">
     <span class="box"><span class="shadowbox"></span><span class="back"></span><span class="tray"></span><span class="cd"></span><span class="top"></span><span class="spine"></span><span class="side"></span>
-    <span class="lid"><span class="front"><span class="hdr"></span><span class="art" style="background-image:url(${g.img})"><span class="free">${g.price}</span></span><span class="ttl"><b>${g.name}</b></span></span>
+    <span class="lid"><span class="front"><span class="hdr"></span><span class="art" style="background-image:url(${g.img})"></span><span class="ttl"><b>${g.name}</b></span></span>
     <span class="inside"><b>${g.name}</b><span>${g.desc}</span></span></span></span><span class="pip"></span></button>`).join('');
   const cases = $$('.case');
   $('#figs').innerHTML = SOCIAL.map((s) => `<a class="fig" data-id="${s.id}" href="${s.link}" ${s.link.startsWith('http') ? 'target="_blank" rel="noopener noreferrer"' : ''}><img src="${s.img}" alt=""><span>${s.label}</span></a>`).join('');
