@@ -34,7 +34,7 @@
   casesEl.innerHTML = GAMES.map((g, i) => `<button class="o case" data-i="${i}" data-id="${g.id}" aria-pressed="false" aria-label="${g.name}: put the disc in the TV">
     <span class="box"><span class="shadowbox"></span><span class="back"></span><span class="tray"></span><span class="cd"></span><span class="top"></span><span class="spine"></span><span class="side"></span>
     <span class="lid"><span class="front"><span class="hdr"></span><span class="art" style="background-image:url(${g.img})"><span class="free">${g.price}</span></span><span class="ttl"><b>${g.name}</b></span></span>
-    <span class="inside" style="background-image:url(${g.img})"></span></span></span><span class="pip"></span></button>`).join('');
+    <span class="inside"><b>${g.name}</b><span>${g.desc}</span></span></span></span><span class="pip"></span></button>`).join('');
   const cases = $$('.case');
   $('#figs').innerHTML = SOCIAL.map((s) => `<a class="fig" data-id="${s.id}" href="${s.link}" ${s.link.startsWith('http') ? 'target="_blank" rel="noopener noreferrer"' : ''}><img src="${s.img}" alt=""><span>${s.label}</span></a>`).join('');
 
@@ -149,12 +149,12 @@
   }
   function sizeSign() { pw = Math.min(1500, Math.round(sign.offsetWidth * 2 * Math.min(2, devicePixelRatio))); ph = Math.round((pw * sign.offsetHeight) / sign.offsetWidth); pen.width = pw * 1.2; pen.height = ph * 1.8; penKey = ''; }
   function drawSign() {
-    if (!pw) sizeSign(); ink.clearRect(0, 0, pen.width, pen.height); const k = (pw * 0.96) / 1056, gh = ph * 0.9, t = tint.canvas;
+    if (!pw) sizeSign(); ink.clearRect(0, 0, pen.width, pen.height); const k = (pw * 0.86) / 1056, gh = ph * 0.8, t = tint.canvas;
     letters.forEach((l, i) => {
       const [a, z] = RUNS[i], w = Math.ceil((z - a + 4) * k), h = Math.ceil(gh); t.width = w; t.height = h;
       tint.drawImage(glyphs, a - 2, 0, z - a + 4, 299, 0, 0, w, h); tint.globalCompositeOperation = 'source-in'; tint.fillStyle = `rgb(${l.c.map(Math.round)})`; tint.fillRect(0, 0, w, h);
       ink.shadowColor = `rgba(${accent},${l.glow})`; ink.shadowBlur = l.glow > 0.02 ? ph * 0.13 : 0;
-      ink.drawImage(t, pw * 0.12 + (a - 2) * k, ph * 0.45 - l.lift * ph);
+      ink.drawImage(t, pw * 0.17 + (a - 2) * k, ph * 0.5 - l.lift * ph);
     });
   }
   function party(ms) { body.classList.add('party'); [523, 659, 784, 1047].forEach((f, i) => setTimeout(() => beep(f, 0.4), i * 110)); setTimeout(() => body.classList.remove('party'), ms); }

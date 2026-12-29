@@ -87,22 +87,39 @@
 
   function dark() {
     const buf = document.createElement('canvas'); buf.width = W; buf.height = H; const b = buf.getContext('2d');
-    let x = 320, y = 240, pan = 0;
+    // who hides on the cover, in its own 1280x720 pixels
+    const hiding = [{ x: 228, y: 330, r: 110 }, { x: 1120, y: 500, r: 140 }, { x: 1135, y: 130, r: 110 }];
+    const wide = H * 16 / 9, s = wide / 1280;
+    let x = 320, y = 240, ox = -(wide - W) / 2, won = 0;
+    const found = () => hiding.filter((h) => h.got).length;
+    const hole = (cx, cy, r) => { const g = b.createRadialGradient(cx, cy, 10, cx, cy, r); g.addColorStop(0, '#000'); g.addColorStop(0.55, '#000d'); g.addColorStop(1, '#0000'); b.fillStyle = g; b.fillRect(cx - r, cy - r, r * 2, r * 2); };
     return { step(c, dt, p, t) {
       const tx = p.on ? p.x : 320 + Math.sin(t * 0.55) * 250, ty = p.on ? p.y : 235 + Math.sin(t * 0.9) * 110, k = Math.min(1, dt * 6);
-      x += (tx - x) * k; y += (ty - y) * k; pan = ((x / W) - 0.5) * 2;
-      const w = H * 16 / 9, ox = -(w - W) / 2 - pan * (w - W) / 2;
+      x += (tx - x) * k; y += (ty - y) * k; ox = -(x / W) * (wide - W);
       c.fillStyle = '#000'; c.fillRect(0, 0, W, H); if (!ok(I.dark)) return;
-      c.globalAlpha = 0.55; c.drawImage(I.dark, ox, 0, w, H); c.globalAlpha = 1;
-      b.globalCompositeOperation = 'source-over'; b.clearRect(0, 0, W, H); b.drawImage(I.dark, ox, 0, w, H);
-      // The cover is almost black; adding it to itself is what brings the hidden figures out.
-      b.globalCompositeOperation = 'lighter'; b.drawImage(buf, 0, 0); b.drawImage(buf, 0, 0);
-      const r = 150 + Math.sin(t * 13) * 3, g = b.createRadialGradient(x, y, 10, x, y, r); g.addColorStop(0, '#000'); g.addColorStop(0.55, '#000d'); g.addColorStop(1, '#0000');
-      b.globalCompositeOperation = 'destination-in'; b.fillStyle = g; b.fillRect(0, 0, W, H);
-      c.drawImage(buf, 0, 0);
-      const l = c.createRadialGradient(x, y, 0, x, y, r); l.addColorStop(0, '#ffe9a026'); l.addColorStop(1, '#ffe9a000'); c.fillStyle = l; c.fillRect(0, 0, W, H);
-      if (!p.on) osd(c, 'BRING A LIGHT', W / 2, H - 52, 18, 'center', '#c9bfc2');
-    }, click() { return true; } };
+      c.globalAlpha = 0.55; c.drawImage(I.dark, ox, 0, wide, H); c.globalAlpha = 1;
+
+      // the mask is the torch plus every spot already found
+      b.globalCompositeOperation = 'source-over'; b.clearRect(0, 0, W, H);
+      hole(x, y, 150 + Math.sin(t * 13) * 3); for (const h of hiding) if (h.got) hole(ox + h.x * s, h.y * s, h.r * s * 1.3);
+      if (won > 0) { b.fillStyle = '#000'; b.fillRect(0, 0, W, H); }
+
+      // the cover is almost black, adding it to itself is what brings the hidden figures out
+      b.globalCompositeOperation = 'source-in'; b.drawImage(I.dark, ox, 0, wide, H);
+      b.globalCompositeOperation = 'lighter'; b.drawImage(buf, 0, 0); b.drawImage(buf, 0, 0); c.drawImage(buf, 0, 0);
+      const l = c.createRadialGradient(x, y, 0, x, y, 150); l.addColorStop(0, '#ffe9a026'); l.addColorStop(1, '#ffe9a000'); c.fillStyle = l; c.fillRect(0, 0, W, H);
+
+      c.lineWidth = 4; c.strokeStyle = '#ff5a4a';
+      for (const h of hiding) if (h.got) { c.beginPath(); c.ellipse(ox + h.x * s, h.y * s, h.r * s, h.r * s * 0.9, 0, 0, TAU); c.stroke(); }
+      osd(c, `FOUND ${found()}/3`, 28, 28);
+      if (won > 0) { osd(c, 'YOU SURVIVED', W / 2, H - 52, 22, 'center', '#ff8a7a'); if ((won -= dt) <= 0) hiding.forEach((h) => (h.got = 0)); }
+      else if (!found()) osd(c, 'FIND WHO HIDES', W / 2, H - 52, 18, 'center', '#c9bfc2');
+    }, click(px, py) {
+      // the view follows the torch, so the hit is measured where the view will settle
+      const at = -(px / W) * (wide - W), h = !won && hiding.find((q) => !q.got && Math.hypot(at + q.x * s - px, q.y * s - py) < q.r * s);
+      if (!h) return false;
+      h.got = 1; if (found() === 3) won = 4; return true;
+    } };
   }
 
   function catcher() {
