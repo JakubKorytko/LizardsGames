@@ -35,7 +35,7 @@ img { display: block; user-select: none; -webkit-user-drag: none; }
 .drawer { --x: 1150; --y: 834; --w: 692; --h: 150; }
 .tv { --x: 1180; --y: 400; --w: 620; --h: 436; }
 .tvscreen { --x: 1215; --y: 433; --w: 441; --h: 331; }
-.s-raven { --x: 1000; --y: 50; --w: 250; --h: 250; }
+.s-raven { --x: 1540; --y: 195; --w: 230; --h: 230; }
 .s-eyes { --x: 520; --y: 990; --w: 170; --h: 53; }
 .s-alien { --x: 1776; --y: 560; --w: 120; --h: 124; }
 .cham { --w: 330; --h: 300; }
@@ -248,7 +248,7 @@ img { display: block; user-select: none; -webkit-user-drag: none; }
   .plant { --x: 244; --y: 262; --w: 74; --h: 94; z-index: 15; }
   .cham { --w: 142; --h: 129; } .cham.p0 { --x: 42; --y: 258; --w: 142; --h: 129; } .cham.p1 { --x: 42; --y: 258; --w: 142; --h: 129; }
   .ivy-l { height: calc(230 * var(--u)); left: calc(-74 * var(--u)); top: calc(var(--top) - 24 * var(--u)); } .ivy-r { height: calc(230 * var(--u)); right: calc(-46 * var(--u)); top: calc(var(--top) - 24 * var(--u)); }
-  .s-raven { --x: 164; --y: 250; --w: 98; --h: 98; } .s-eyes { --x: 200; --y: 734; --w: 74; --h: 24; } .s-alien { --x: 336; --y: 60; --w: 50; --h: 52; rotate: -14deg; }
+  .s-raven { --x: 180; --y: 296; --w: 64; --h: 64; } .s-eyes { --x: 200; --y: 734; --w: 74; --h: 24; } .s-alien { --x: 336; --y: 60; --w: 50; --h: 52; rotate: -14deg; }
   .fly svg { left: -16px; top: -16px; width: 32px; height: 32px; }
 }
 /* portrait with browser bars, and tablets: the same pieces packed into 390x700 */
@@ -264,7 +264,7 @@ img { display: block; user-select: none; -webkit-user-drag: none; }
   .figs { --fb: 664; --fh: 58; }
   .plant { --x: 270; --y: 196; --w: 58; --h: 74; }
   .cham { --w: 112; --h: 102; } .cham.p0 { --x: 44; --y: 193; --w: 112; --h: 102; } .cham.p1 { --x: 44; --y: 193; --w: 112; --h: 102; }
-  .s-raven { --x: 168; --y: 196; --w: 74; --h: 74; } .s-eyes { --x: 200; --y: 610; } .s-alien { --x: 336; --y: 40; }
+  .s-raven { --x: 180; --y: 207; --w: 68; --h: 68; } .s-eyes { --x: 200; --y: 610; } .s-alien { --x: 336; --y: 40; }
 }
 /* between wide and near-square: a narrower room, so the pieces stay large */
 @media (min-aspect-ratio: 7/6) and (max-aspect-ratio: 31/20) {
@@ -278,7 +278,7 @@ img { display: block; user-select: none; -webkit-user-drag: none; }
   .figs { --fb: 892; --fh: 134; } .fig:nth-child(1) { --x: 270; --w: 118; } .fig:nth-child(2) { --x: 394; --w: 104; } .fig:nth-child(3) { --x: 510; --w: 118; } .fig:nth-child(4) { --x: 640; --w: 112; }
   .plant { --x: 16; --y: 722; --w: 236; --h: 324; }
   .cham.p0 { --x: 905; --y: 313; --w: 280; --h: 255; } .cham.p1 { --x: 640; --y: 915; } .cham.p2 { --x: 500; --y: -6; --w: 120; --h: 109; }
-  .s-raven { --x: 950; --y: 50; --w: 230; --h: 230; } .s-eyes { --x: 340; --y: 985; } .s-alien { --x: 1310; --y: 330; }
+  .s-raven { --x: 1195; --y: 304; --w: 210; --h: 210; } .s-eyes { --x: 340; --y: 985; } .s-alien { --x: 770; --y: 260; }
   .lampglow { background:
     radial-gradient(circle calc(170 * var(--u)) at calc(1064 * var(--u)) calc(813 * var(--u)), #ffd696aa, #ffb0503a 46%, transparent 74%),
     radial-gradient(circle calc(680 * var(--u)) at calc(1032 * var(--u)) calc(836 * var(--u)), #ffc87850, #ffa84620 45%, transparent 72%); }
@@ -297,7 +297,7 @@ img { display: block; user-select: none; -webkit-user-drag: none; }
   .plant { --x: 40; --y: 1070; --w: 215; --h: 295; }
   .cham.p0 { --x: 900; --y: 638; --w: 220; --h: 200; } .cham.p1 { --x: 290; --y: 1220; } .cham.p2 { --x: 700; --y: -2; --w: 84; --h: 76; }
   .ivy-l, .ivy-r { height: calc(480 * var(--u)); }
-  .s-raven { --x: 900; --y: 20; --w: 220; --h: 220; } .s-eyes { --x: 210; --y: 760; } .s-alien { --x: 370; --y: 860; }
+  .s-raven { --x: 600; --y: 660; --w: 135; --h: 135; } .s-eyes { --x: 210; --y: 760; } .s-alien { --x: 370; --y: 860; }
   .lampglow { background:
     radial-gradient(circle calc(190 * var(--u)) at calc(1296 * var(--u)) calc(771 * var(--u)), #ffd696aa, #ffb0503a 46%, transparent 74%),
     radial-gradient(circle calc(760 * var(--u)) at calc(1257 * var(--u)) calc(799 * var(--u)), #ffc87850, #ffa84620 45%, transparent 72%); }
