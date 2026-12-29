@@ -36,7 +36,6 @@ img { display: block; user-select: none; -webkit-user-drag: none; }
 .tv { --x: 1180; --y: 400; --w: 620; --h: 436; }
 .tvscreen { --x: 1215; --y: 433; --w: 441; --h: 331; }
 .s-raven { --x: 1000; --y: 50; --w: 250; --h: 250; }
-.s-raven img { box-sizing: border-box; padding: 6%; background: #f3ead3; border: calc(4 * var(--u)) solid var(--line); rotate: -4deg; }
 .s-eyes { --x: 520; --y: 990; --w: 170; --h: 53; }
 .s-alien { --x: 1776; --y: 560; --w: 120; --h: 124; }
 .cham { --w: 330; --h: 300; }
@@ -116,7 +115,7 @@ img { display: block; user-select: none; -webkit-user-drag: none; }
 .case.out .box > .cd { visibility: hidden; }
 .spine { top: 0; left: 0; width: 28em; height: 100%; transform-origin: 0 50%; transform: translateZ(14em) rotateY(90deg); background: color-mix(in srgb, var(--case) 70%, #000); border-radius: 3em 0 0 3em; }
 .case.returning .lid { transition-duration: .28s; transition-delay: 0s; }
-.side { top: 0; right: 0; width: 28em; height: 100%; transform-origin: 100% 50%; transform: translateZ(14em) rotateY(-90deg); background: color-mix(in srgb, var(--case) 75%, #000); border-radius: 0 3em 3em 0; }
+.side { top: 0; right: 0; width: 28em; height: 100%; transform-origin: 100% 50%; transform: translateZ(14em) rotateY(-90deg); --seam: color-mix(in srgb, var(--case) 45%, #fff); background: linear-gradient(90deg, color-mix(in srgb, var(--case) 75%, #000) 0 40%, var(--seam) 41% 54%, color-mix(in srgb, var(--case) 55%, #000) 55%); border-radius: 0 3em 3em 0; }
 .top { left: 0; top: 0; width: 100%; height: 28em; transform-origin: 50% 0; transform: translateZ(14em) rotateX(-90deg); background: color-mix(in srgb, var(--case) 75%, #fff); border-radius: 3em 3em 0 0; }
 .lid { inset: 0; transform-style: preserve-3d; transform-origin: 0 50%; transform: translateZ(14em); transition: transform .5s cubic-bezier(.22, 1, .36, 1); }
 .case.active .lid { transform: translateZ(14em) rotateY(-122deg); transition-delay: .2s; }
@@ -125,9 +124,6 @@ img { display: block; user-select: none; -webkit-user-drag: none; }
 .inside b { font-size: 22em; font-weight: 400; line-height: 1.1; border-bottom: .12em solid; padding-bottom: .2em; } .inside span { font-size: 16em; line-height: 1.2; }
 .front { background: var(--case); }
 .front::after, .inside::after { content: ""; position: absolute; inset: 0; border: 3em solid var(--line); border-radius: inherit; pointer-events: none; }
-
-/* clear plastic lip around the three edges that open, the left one is the hinge */
-.front::before { content: ""; position: absolute; z-index: 2; inset: 0; border: solid #ffffff38; border-width: 7em 7em 7em 0; border-radius: inherit; box-shadow: inset 0 0 0 1.5em #ffffff66; pointer-events: none; }
 .hdr { height: 32em; background: color-mix(in srgb, var(--case) 85%, #fff) var(--brand) center / auto 74% no-repeat; }
 .art { flex: 1; position: relative; margin: 0 8em; border: 3em solid var(--line); background: #0a0808 center / cover no-repeat; }
 .case[data-id=dark] .art { background-size: 152% auto; background-position: 59% 50%; }
@@ -162,7 +158,7 @@ img { display: block; user-select: none; -webkit-user-drag: none; }
 .stickers i { width: 46em; height: 46em; border-radius: 50%; border: 2em dashed #5c5138aa; background: center / 78% no-repeat; }
 .stickers i:nth-child(3) { width: 58em; height: 58em; }
 .stickers i.got { border: 3em solid #fff; background-color: #1b1a20; box-shadow: 0 2em 5em #0008; rotate: -8deg; } .stickers i.got:nth-child(2) { rotate: 11deg; background-color: #e59a2a; } 
-.stickers i:nth-child(1).got { background-image: url(/room/eyes.svg); } .stickers i:nth-child(2).got { background-image: url(/room/alien.webp); } .stickers i:nth-child(3).got { background-color: #f3ead3; background-image: url(/room/raven.webp); }
+.stickers i:nth-child(1).got { background-image: url(/room/eyes.svg); } .stickers i:nth-child(2).got { background-image: url(/room/alien.webp); } .stickers i:nth-child(3).got { background-color: #f3ead3; background-image: url(/room/raven-sticker.webp); }
 .stickers.full { cursor: pointer; border-radius: 12em; box-shadow: 0 0 0 3em #fff8, 0 0 18em var(--a); }
 .slot { position: absolute; left: 165em; top: 409em; width: 220em; height: 11em; border-radius: 6em; background: var(--line); }
 .led { position: absolute; left: 236em; top: 0; width: 9em; height: 9em; border-radius: 50%; background: var(--a); box-shadow: 0 0 10em var(--a); }

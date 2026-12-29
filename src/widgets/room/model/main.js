@@ -222,7 +222,7 @@
   });
   cv.addEventListener('blur', () => (ptr.on = false));
   let turn = 0;
-  $('#k-ch').addEventListener('click', (e) => { if (loadingDisc || cases.some((c) => c.dataset.back)) return; e.currentTarget.style.rotate = (turn += 72) + 'deg'; const old = channel, next = old + 1 > (unlocked ? 3 : 2) ? -1 : old + 1; tune(next); void eject(old); });
+  $('#k-ch').addEventListener('click', (e) => { if (loadingDisc || cases.some((c) => c.dataset.back)) return; e.currentTarget.style.rotate = (turn += 72) + 'deg'; const old = channel, next = old + 1 > (unlocked ? 3 : 2) ? -1 : old + 1; if (next >= 0 && next < 3) return void insert(next); tune(next); void eject(old); });
   $('#k-snd').addEventListener('click', (e) => { sound = !sound; e.currentTarget.setAttribute('aria-pressed', sound); beep(700, 0.15); });
 
   /* ---------- lamp and the things in the dark ---------- */
