@@ -41,7 +41,7 @@ async function refresh(): Promise<void> {
   expiresAt = Date.now() + (answered.every(Boolean) ? HOUR : MINUTE);
 }
 
-// page views of each game, asked from Game Jolt at most once an hour
+// page views of each game, asked from Game Jolt again once the last answer expires
 async function getViews(): Promise<Record<string, number>> {
   if (Date.now() > expiresAt) {
     // requests arriving together share one round

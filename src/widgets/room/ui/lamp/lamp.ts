@@ -1,5 +1,5 @@
 import { $, $$, body } from '@widgets/room/lib/dom';
-import { wait } from '@widgets/room/lib/effects';
+import { animate, wait } from '@widgets/room/lib/effects';
 import { still } from '@widgets/room/lib/media';
 import { beep } from '@widgets/room/lib/sound';
 import { isNight } from '@widgets/room/model/state';
@@ -66,24 +66,12 @@ function drawCord(amount: number): void {
 const redrawCord = () => drawCord(pulled);
 
 function pull(to: number, ms: number): Promise<void> {
-  return new Promise((done) => {
-    if (still) {
-      drawCord(to);
-      done();
-      return;
-    }
-    const from = pulled;
-    const start = performance.now();
-    const step = (now: number) => {
-      const progress = Math.min(1, (now - start) / ms);
-      const left = progress - 1;
-      // goes a bit past the end and springs back
-      const eased = 1 + 2.2 * left ** 3 + 1.2 * left ** 2;
-      drawCord(from + (to - from) * eased);
-      if (progress < 1) requestAnimationFrame(step);
-      else done();
-    };
-    requestAnimationFrame(step);
+  const from = pulled;
+  return animate(ms, (progress) => {
+    const left = progress - 1;
+    // goes a bit past the end and springs back
+    const eased = 1 + 2.2 * left ** 3 + 1.2 * left ** 2;
+    drawCord(from + (to - from) * eased);
   });
 }
 

@@ -129,7 +129,10 @@
     var(--seam) 41% 54%,
     color-mix(in srgb, var(--case) 55%, #000) 55%
   );
-  border-radius: 0 3em 3em 0;
+  box-sizing: border-box;
+  border: solid var(--line);
+  border-width: 3em 0 3em 3em;
+  border-radius: 5em 0 0 5em;
 }
 .top {
   left: 0;
@@ -139,7 +142,9 @@
   transform-origin: 50% 0;
   transform: translateZ(14em) rotateX(-90deg);
   background: color-mix(in srgb, var(--case) 75%, #fff);
-  border-radius: 3em 3em 0 0;
+  box-sizing: border-box;
+  border: 3em solid var(--line);
+  border-radius: 5em;
 }
 .lid {
   inset: 0;
@@ -251,4 +256,12 @@
 }
 .case.playing .pip {
   opacity: 1;
+}
+.plank {
+  z-index: 8;
+  background: linear-gradient(#8a5c3c 0 30%, var(--line) 30% 36%, #5d3b29 36%);
+  border: calc(4 * var(--u)) solid var(--line);
+  border-radius: calc(5 * var(--u)) calc(8 * var(--u)) calc(6 * var(--u))
+    calc(4 * var(--u));
+  box-shadow: 0 calc(16 * var(--u)) 0 #0005;
 }

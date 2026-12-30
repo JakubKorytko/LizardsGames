@@ -1,6 +1,6 @@
 import { $, body } from '@widgets/room/lib/dom';
-import { wait } from '@widgets/room/lib/effects';
-import { portrait, still } from '@widgets/room/lib/media';
+import { animate, wait } from '@widgets/room/lib/effects';
+import { portrait } from '@widgets/room/lib/media';
 import { beep } from '@widgets/room/lib/sound';
 import { SKINS, green } from '@widgets/room/model/config';
 import { fly, place } from '@widgets/room/ui/firefly/firefly';
@@ -14,6 +14,8 @@ const glow = $('#chamglow');
 const hit = $('#chamhit');
 const trio = [cham, glow, hit];
 const rig = rigChameleon(cham, glow);
+// a poke this soon after a meal makes it move house instead of eating again
+const FULL_MS = 5000;
 
 const chameleon = { busy: false, lastMeal: -1e9, baseSkin: 'green' };
 let perch = 0;
@@ -83,25 +85,6 @@ async function moveHouse(to?: number): Promise<void> {
   await wait(700);
   body.classList.remove('vanish');
   chameleon.busy = false;
-}
-
-// frame gets the progress from 0 to 1
-function animate(ms: number, frame: (progress: number) => void): Promise<void> {
-  return new Promise((done) => {
-    if (still) {
-      frame(1);
-      done();
-      return;
-    }
-    const start = performance.now();
-    const step = (now: number) => {
-      const progress = Math.max(0, Math.min(1, (now - start) / ms));
-      frame(progress);
-      if (progress < 1) requestAnimationFrame(step);
-      else done();
-    };
-    requestAnimationFrame(step);
-  });
 }
 
 async function shootTongue(mouth: Spot, target: Spot): Promise<void> {
@@ -197,7 +180,8 @@ async function snap(): Promise<void> {
 
 function initChameleon(): void {
   hit.addEventListener('click', () => {
-    void (performance.now() - chameleon.lastMeal > 5000 ? snap() : moveHouse());
+    const hungry = performance.now() - chameleon.lastMeal > FULL_MS;
+    void (hungry ? snap() : moveHouse());
   });
 }
 

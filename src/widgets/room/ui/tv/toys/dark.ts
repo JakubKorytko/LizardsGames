@@ -91,7 +91,7 @@ function dark(): Toy {
   }
 
   function drawStatus(ctx: CanvasRenderingContext2D): void {
-    drawLabel(ctx, `FOUND ${found()}/3`, { x: 28, y: 28 });
+    drawLabel(ctx, `FOUND ${found()}/${hiding.length}`, { x: 28, y: 28 });
     const bottom = { x: WIDTH / 2, y: HEIGHT - 52, align: 'center' as const };
     if (winTime > 0) {
       const won = { ...bottom, size: 22, color: '#ff8a7a' };
@@ -157,7 +157,7 @@ function dark(): Toy {
       );
       if (!spot) return false;
       spot.seen = true;
-      if (found() === 3) winTime = WIN_SECONDS;
+      if (found() === hiding.length) winTime = WIN_SECONDS;
       return true;
     },
   };

@@ -5,6 +5,25 @@ import { still } from './media';
 const wait = (ms: number) =>
   new Promise<void>((done) => setTimeout(done, still ? Math.min(ms, 60) : ms));
 
+// frame gets the progress from 0 to 1, with reduced motion only the end of it
+function animate(ms: number, frame: (progress: number) => void): Promise<void> {
+  return new Promise((done) => {
+    if (still) {
+      frame(1);
+      done();
+      return;
+    }
+    const start = performance.now();
+    const step = (now: number) => {
+      const progress = Math.max(0, Math.min(1, (now - start) / ms));
+      frame(progress);
+      if (progress < 1) requestAnimationFrame(step);
+      else done();
+    };
+    requestAnimationFrame(step);
+  });
+}
+
 // the middle and the size of an element on screen
 function boxOf(el: Element) {
   const box = el.getBoundingClientRect();
@@ -34,4 +53,4 @@ function addParticle(className: string, x: number, y: number): HTMLElement {
   return el;
 }
 
-export { wait, boxOf, restartAnimation, addParticle };
+export { wait, animate, boxOf, restartAnimation, addParticle };

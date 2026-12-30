@@ -1,0 +1,171 @@
+/* between wide and near-square: a narrower room, so the pieces stay large */
+@media (min-aspect-ratio: 27/20) and (max-aspect-ratio: 31/20) {
+  :root {
+    --u: min(100vw / 1440, 100svh / 1080);
+    --sw: 1440;
+    --tvx: 915;
+    --tvy: 528;
+  }
+  .sign {
+    --x: 150;
+    --y: 66;
+    --w: 600;
+    --h: 170;
+  }
+  .ropes {
+    --x: 257;
+    --w: 386;
+    --h: 1474;
+  }
+  .p-games {
+    --x: 30;
+    --y: 624;
+    --w: 850;
+    --h: 66;
+  }
+  .cases .case {
+    --y: 322;
+    --w: 220;
+    --h: 318;
+  }
+  .case:nth-child(1) {
+    --x: 46;
+  }
+  .case:nth-child(2) {
+    --x: 272;
+  }
+  .case:nth-child(3) {
+    --x: 498;
+  }
+  .lamp {
+    --x: 714;
+    --y: 400;
+    --w: 160;
+    --h: 240;
+    --sx: 168;
+    --sy: 400;
+  }
+  .ember {
+    --x: 749;
+    --y: 489;
+    --w: 30;
+    --h: 30;
+  }
+  .tv {
+    --x: 885;
+    --y: 500;
+    --w: 530;
+    --h: 373;
+  }
+  .tvscreen {
+    --x: 915;
+    --y: 528;
+    --w: 377;
+    --h: 283;
+  }
+  .drawer {
+    --x: 866;
+    --y: 871;
+    --w: 564;
+    --h: 128;
+  }
+  .card {
+    width: 95%;
+    padding: 0 0.8em;
+    gap: 0.8em;
+  }
+  .card h2 {
+    font-size: 1.4em;
+  }
+  .card p {
+    font-size: max(12px, 0.95em);
+  }
+  .figs {
+    --fb: 892;
+    --fh: 134;
+  }
+  .fig:nth-child(1) {
+    --x: 270;
+    --w: 118;
+  }
+  .fig:nth-child(2) {
+    --x: 394;
+    --w: 104;
+  }
+  .fig:nth-child(3) {
+    --x: 510;
+    --w: 118;
+  }
+  .fig:nth-child(4) {
+    --x: 640;
+    --w: 112;
+  }
+  .plant {
+    --x: 16;
+    --y: 722;
+    --w: 236;
+    --h: 324;
+  }
+  .cham.p0 {
+    --x: 905;
+    --y: 313;
+    --w: 280;
+    --h: 255;
+  }
+  .cham.p1 {
+    --x: 640;
+    --y: 915;
+  }
+  .cham.p2 {
+    --x: 500;
+    --y: -6;
+    --w: 120;
+    --h: 109;
+  }
+  .s-raven {
+    --x: 1195;
+    --y: 304;
+    --w: 210;
+    --h: 210;
+  }
+  .s-eyes {
+    --x: 340;
+    --y: 985;
+  }
+  .s-alien {
+    --x: 30;
+    --y: 200;
+  }
+  .todo {
+    --x: 774;
+    --y: 90;
+    --w: 228;
+    --h: 244;
+    font-size: calc(22 * var(--u));
+  }
+  .lampglow {
+    background:
+      radial-gradient(
+        circle calc(170 * var(--u)) at calc(1064 * var(--u))
+          calc(813 * var(--u)),
+        #ffd696aa,
+        #ffb0503a 46%,
+        transparent 74%
+      ),
+      radial-gradient(
+        circle calc(680 * var(--u)) at calc(1032 * var(--u))
+          calc(836 * var(--u)),
+        #ffc87850,
+        #ffa84620 45%,
+        transparent 72%
+      );
+  }
+  .tvglow {
+    background: radial-gradient(
+      ellipse calc(530 * var(--u)) calc(370 * var(--u)) at calc(1450 * var(--u))
+        calc(986 * var(--u)),
+      color-mix(in srgb, var(--accent) 40%, transparent),
+      transparent 72%
+    );
+  }
+}

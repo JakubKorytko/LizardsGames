@@ -1,5 +1,5 @@
 import { $, body, root } from '@widgets/room/lib/dom';
-import { boxOf, wait } from '@widgets/room/lib/effects';
+import { animate, boxOf, wait } from '@widgets/room/lib/effects';
 import { still } from '@widgets/room/lib/media';
 import state, { isNight } from '@widgets/room/model/state';
 import { lookOnce, wear } from '@widgets/room/ui/chameleon/chameleon';
@@ -7,7 +7,7 @@ import { fly } from '@widgets/room/ui/firefly/firefly';
 import { lamp, setLamp, sizeFlyLight } from '@widgets/room/ui/lamp/lamp';
 import { board, letters, sign } from '@widgets/room/ui/sign/sign';
 import { BRAND_WIDTH, LETTER_BOUNDS } from '@widgets/room/ui/sign/sign-paint';
-import { tune } from '@widgets/room/ui/tv/screen';
+import { NO_DISC, tune } from '@widgets/room/ui/tv/screen';
 import { toyImages } from '@widgets/room/ui/tv/toys';
 
 interface Point {
@@ -105,18 +105,11 @@ async function spell(progress: Progress, scale: number): Promise<boolean> {
 // eased flight along a slight arc
 function glide(to: Point, duration: number): Promise<void> {
   const from = { x: fly.x, y: fly.y };
-  const start = performance.now();
-  return new Promise((done) => {
-    const step = (now: number) => {
-      const progress = Math.max(0, Math.min(1, (now - start) / duration));
-      const eased = progress * progress * (3 - 2 * progress);
-      const arc = Math.sin(progress * 3.14) * 60;
-      fly.x = from.x + (to.x - from.x) * eased;
-      fly.y = from.y + (to.y - from.y) * eased - arc;
-      if (progress < 1) requestAnimationFrame(step);
-      else done();
-    };
-    step(start);
+  return animate(duration, (progress) => {
+    const eased = progress * progress * (3 - 2 * progress);
+    const arc = Math.sin(progress * 3.14) * 60;
+    fly.x = from.x + (to.x - from.x) * eased;
+    fly.y = from.y + (to.y - from.y) * eased - arc;
   });
 }
 
@@ -145,7 +138,7 @@ async function intro(progress: Progress): Promise<void> {
 }
 
 async function boot(): Promise<void> {
-  tune(-1);
+  tune(NO_DISC);
   wear();
   sizeFlyLight();
   body.classList.add('loading');

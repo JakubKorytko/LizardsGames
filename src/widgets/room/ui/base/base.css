@@ -113,3 +113,22 @@ img {
   width: calc(var(--w) * var(--u));
   height: calc(var(--h) * var(--u));
 }
+@keyframes hue {
+  to {
+    filter: hue-rotate(360deg);
+  }
+}
+@keyframes ember {
+  50% {
+    opacity: 0.35;
+  }
+}
+.lamp img,
+.plant img,
+.secret img {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  object-position: bottom;
+  pointer-events: none;
+}

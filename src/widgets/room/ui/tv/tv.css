@@ -87,13 +87,13 @@
 .stickers {
   margin-top: auto;
   margin-bottom: 12em;
-  width: 108em;
+  width: 98em;
   height: 124em;
   display: flex;
   flex-wrap: wrap;
   justify-content: center;
   align-content: center;
-  gap: 6em;
+  gap: 4em;
   cursor: inherit;
 }
 .stickers i {
@@ -206,6 +206,10 @@
   }
 }
 .disc {
+  position: absolute;
+  left: 0;
+  top: 0;
+  pointer-events: none;
   z-index: 78;
   width: calc(168 * var(--cs));
   height: calc(168 * var(--cs));

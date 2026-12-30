@@ -13,20 +13,21 @@ import {
 } from '@widgets/room/ui/chameleon/chameleon';
 import initColors from '@widgets/room/ui/chameleon/colors';
 import { fly, place, steer } from '@widgets/room/ui/firefly/firefly';
-import { initPointer } from '@widgets/room/ui/firefly/pointer';
+import initPointer from '@widgets/room/ui/firefly/pointer';
 import {
   initLamp,
   redrawCord,
   setLamp,
   sizeFlyLight,
 } from '@widgets/room/ui/lamp/lamp';
-import initIvy from '@widgets/room/ui/plants/ivy';
+import { initIvy } from '@widgets/room/ui/plants/ivy';
 import initPlant from '@widgets/room/ui/plants/plant';
 import initSecrets from '@widgets/room/ui/secrets/secrets';
 import { letters, signStep, resizeSign } from '@widgets/room/ui/sign/sign';
 import { initTodo } from '@widgets/room/ui/todo/todo';
 import { initDisc } from '@widgets/room/ui/tv/disc';
 import {
+  NO_DISC,
   currentChannel,
   initScreen,
   screenStep,
@@ -39,6 +40,13 @@ const MAX_FPS = 75;
 // seconds the firefly has to stay close before the chameleon strikes
 const TEASE_SECONDS = 1.3;
 const MEAL_PAUSE_MS = 9000;
+// distances are in chameleon drawing units, they scale with it
+const STRIKE_RANGE = { from: 40, to: 330 };
+// with a disc in, a firefly this far loses the chameleon to the TV for a while
+const BORED_RANGE = 870;
+// out of every TV_CYCLE seconds it watches the TV for TV_SPELL
+const TV_CYCLE = 9;
+const TV_SPELL = 5;
 // while one of these is pointed at, the chameleon leaves the firefly alone
 const BUSY_SPOTS = '.case:hover, .fig:hover, .card a:hover, .knob:hover';
 
@@ -55,19 +63,18 @@ function lean(): void {
   if (still) fly.tilt = 0;
 }
 
-function watchFly(time: number): { distance: number; reach: number } {
+function watchFly(time: number): { distance: number; scale: number } {
   const eye = eyeAt();
   const side = facing();
   const dx = fly.x - eye.x;
   const dy = fly.y - eye.y;
   const distance = Math.hypot(dx, dy);
-  // with a disc in, a firefly far away loses the chameleon to the TV for a while
-  const farAway = distance > 620 * eye.scale * 1.4;
-  if (currentChannel() >= 0 && farAway && time % 9 < 5) {
+  const farAway = distance > BORED_RANGE * eye.scale;
+  if (currentChannel() !== NO_DISC && farAway && time % TV_CYCLE < TV_SPELL) {
     const tv = boxOf(tvCanvas);
     rig.look((tv.x - eye.x) * side, tv.y - eye.y);
   } else rig.look(dx * side, dy);
-  return { distance, reach: eye.scale };
+  return { distance, scale: eye.scale };
 }
 
 function blinkSometimes(time: number): void {
@@ -77,11 +84,11 @@ function blinkSometimes(time: number): void {
   blinkAt = time + 2 + Math.random() * 4;
 }
 
-function isTeasing(now: number, distance: number, reach: number): boolean {
+function isTeasing(now: number, distance: number, scale: number): boolean {
   return (
     !state.loading &&
-    distance < 330 * reach &&
-    distance > 40 * reach &&
+    distance < STRIKE_RANGE.to * scale &&
+    distance > STRIKE_RANGE.from * scale &&
     now - chameleon.lastMeal > MEAL_PAUSE_MS &&
     !chameleon.busy &&
     !fly.eaten &&
@@ -91,10 +98,10 @@ function isTeasing(now: number, distance: number, reach: number): boolean {
 
 function live(now: number, dt: number): void {
   const time = now / 1000;
-  const { distance, reach } = watchFly(time);
+  const { distance, scale } = watchFly(time);
   rig.pose(time);
   blinkSometimes(time);
-  teasing = isTeasing(now, distance, reach) ? teasing + dt : 0;
+  teasing = isTeasing(now, distance, scale) ? teasing + dt : 0;
   if (teasing <= TEASE_SECONDS) return;
   teasing = 0;
   void snap();

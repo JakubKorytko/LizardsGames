@@ -5,7 +5,7 @@ import { beep, toggleSound } from '@widgets/room/lib/sound';
 import state from '@widgets/room/model/state';
 import cases from '@widgets/room/ui/cases/cases';
 import todo from '@widgets/room/ui/todo/todo';
-import { SECRET, currentChannel, tune } from './screen';
+import { NO_DISC, SECRET, currentChannel, tune } from './screen';
 
 interface Spot {
   x: number;
@@ -35,10 +35,8 @@ function discAt(radius: number, to: Spot, { scaleX, scaleY, rotate }: Pose) {
 
 // The disc leaving the TV is a copy, so it can cross paths with the one going in.
 async function eject(index: number): Promise<void> {
-  // eject also gets called for an empty TV
-  const gameCase: HTMLButtonElement | undefined = cases.find(
-    (_, i) => i === index,
-  );
+  // no case for an empty TV
+  const gameCase = cases[index];
   if (still || !gameCase || gameCase.dataset.back) return;
   gameCase.dataset.back = '1';
   gameCase.classList.add('out', 'active', 'returning');
@@ -149,13 +147,13 @@ async function insert(index: number): Promise<void> {
   }
   const old = currentChannel();
   if (index === old) {
-    tune(-1);
+    tune(NO_DISC);
     await eject(old);
     return;
   }
   if (old >= 0) {
     inserting = true;
-    tune(-1);
+    tune(NO_DISC);
     await eject(old);
     await wait(180);
   }
@@ -186,7 +184,7 @@ function initDisc(): void {
     channelKnob.style.rotate = `${knobAngle}deg`;
     const old = currentChannel();
     const next =
-      old + 1 > (state.unlocked ? SECRET : SECRET - 1) ? -1 : old + 1;
+      old + 1 > (state.unlocked ? SECRET : SECRET - 1) ? NO_DISC : old + 1;
     if (next >= 0 && next < SECRET) {
       void insert(next);
       return;

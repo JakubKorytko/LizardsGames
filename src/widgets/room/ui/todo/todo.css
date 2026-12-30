@@ -65,17 +65,3 @@
 .todo li.done::before {
   background: #4c7a2e;
 }
-.letters {
-  z-index: 10;
-  pointer-events: none;
-}
-.night .letters {
-  z-index: 60;
-}
-.letters canvas {
-  position: absolute;
-  left: -10%;
-  top: -40%;
-  width: 120%;
-  height: 180%;
-}

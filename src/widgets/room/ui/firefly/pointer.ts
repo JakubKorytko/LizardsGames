@@ -1,10 +1,10 @@
-import { $$, body } from '@widgets/room/lib/dom';
+import { body } from '@widgets/room/lib/dom';
 import { boxOf } from '@widgets/room/lib/effects';
 import { fine, still } from '@widgets/room/lib/media';
 import { lookOnce } from '@widgets/room/ui/chameleon/chameleon';
+import { parallax } from '@widgets/room/ui/plants/ivy';
 import { fly } from './firefly';
 
-const ivies = $$<HTMLImageElement>('.ivy');
 // where the firefly perches
 const LANDING_SPOTS = [
   '.case',
@@ -18,13 +18,6 @@ const LANDING_SPOTS = [
   '.secret',
   '#chamhit',
 ].join(', ');
-
-function parallax(e: PointerEvent): void {
-  const x = (0.5 - e.clientX / innerWidth) * 9;
-  const y = (0.5 - e.clientY / innerHeight) * 5;
-  ivies.forEach((ivy) => (ivy.style.translate = `${x}px ${y}px`));
-  lookOnce();
-}
 
 function initPointer(): void {
   if (fine && !still) body.classList.add('flycursor');
@@ -40,7 +33,10 @@ function initPointer(): void {
           x: e.clientX,
           y: e.clientY,
         });
-        if (!still) parallax(e);
+        if (!still) {
+          parallax(e);
+          lookOnce();
+        }
       } else {
         fly.goal = {
           x: e.clientX,
@@ -82,4 +78,4 @@ function initPointer(): void {
   });
 }
 
-export { ivies, initPointer };
+export default initPointer;

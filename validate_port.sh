@@ -14,7 +14,7 @@ validate_port() {
   fi
 
   if [ "$port" -lt 3000 ] || [ "$port" -gt 4000 ]; then
-    echo "Error: port must be in the range 3000–4000."
+    echo "Error: port must be in the range 3000-4000."
     return 1
   fi
 

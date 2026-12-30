@@ -9,6 +9,8 @@ import { HEIGHT, WIDTH, gameToys, noDisc, secretToy } from './toys';
 import type { Pointer, Toy } from './toys';
 import { onViews, viewsOf } from './views';
 
+// the channel shown with an empty TV
+const NO_DISC = -1;
 // the channel after the last game
 const SECRET = GAMES.length;
 
@@ -27,7 +29,7 @@ const noise = Object.assign(document.createElement('canvas'), {
 const noiseCtx = noise.getContext('2d')!;
 const aim: Pointer = { on: false, x: 320, y: 240, still };
 let toy: Toy = noDisc();
-let channel = -1;
+let channel = NO_DISC;
 let staticLeft = 0;
 
 const currentChannel = () => channel;
@@ -89,7 +91,7 @@ function tune(channelNumber: number): void {
   chameleon.baseSkin =
     channelNumber === SECRET ? 'gold' : (gameAt(channelNumber)?.id ?? 'green');
   wear();
-  body.classList.toggle('playing', channelNumber >= 0);
+  body.classList.toggle('playing', channelNumber !== NO_DISC);
   markCases(channelNumber);
   describe(channelNumber);
   showViews(channelNumber);
@@ -164,4 +166,12 @@ function initScreen(): void {
   tvCanvas.addEventListener('blur', () => (aim.on = false));
 }
 
-export { SECRET, tvCanvas, initScreen, tune, currentChannel, screenStep };
+export {
+  NO_DISC,
+  SECRET,
+  tvCanvas,
+  initScreen,
+  tune,
+  currentChannel,
+  screenStep,
+};

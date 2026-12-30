@@ -1,10 +1,11 @@
+import { $$ } from '@widgets/room/lib/dom';
 import { addParticle } from '@widgets/room/lib/effects';
 import { still } from '@widgets/room/lib/media';
 import { beep } from '@widgets/room/lib/sound';
 import state from '@widgets/room/model/state';
-import { ivies } from '@widgets/room/ui/firefly/pointer';
 import todo from '@widgets/room/ui/todo/todo';
 
+const ivies = $$<HTMLImageElement>('.ivy');
 const LEAVES_PER_SHAKE = 5;
 // below this alpha the ivy drawing counts as a gap between leaves
 const SOLID_ALPHA = 128;
@@ -92,6 +93,13 @@ function onLeafClick(e: MouseEvent): void {
   for (let i = 0; i < LEAVES_PER_SHAKE; i++) dropLeaf(e.clientX, e.clientY, i);
 }
 
+// the vines shift a little against the pointer, which gives the room depth
+function parallax(e: PointerEvent): void {
+  const x = (0.5 - e.clientX / innerWidth) * 9;
+  const y = (0.5 - e.clientY / innerHeight) * 5;
+  ivies.forEach((ivy) => (ivy.style.translate = `${x}px ${y}px`));
+}
+
 const initIvy = () => addEventListener('click', onLeafClick);
 
-export default initIvy;
+export { initIvy, parallax };

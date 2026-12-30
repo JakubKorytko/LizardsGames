@@ -1,73 +1,74 @@
-/* between wide and near-square: a narrower room, so the pieces stay large */
-@media (min-aspect-ratio: 27/20) and (max-aspect-ratio: 31/20) {
+/* windows close to square or taller: the TV takes the middle of the floor, with the list and plant on one side and the notes on the other */
+@media (min-aspect-ratio: 74/100) and (max-aspect-ratio: 27/20) {
   :root {
-    --u: min(100vw / 1440, 100svh / 1080);
-    --sw: 1440;
-    --tvx: 915;
-    --tvy: 528;
+    --u: min(100vw / 1240, 100svh / 1180);
+    --sw: 1320;
+    --sh: 1180;
+    --tvx: 434;
+    --tvy: 711;
   }
   .sign {
-    --x: 150;
-    --y: 66;
-    --w: 600;
-    --h: 170;
+    --x: 450;
+    --y: 30;
+    --w: 420;
+    --h: 119;
   }
   .ropes {
-    --x: 257;
-    --w: 386;
-    --h: 1474;
+    --x: 525;
+    --w: 270;
+    --h: 1438;
   }
   .p-games {
-    --x: 30;
-    --y: 624;
-    --w: 850;
+    --x: 170;
+    --y: 494;
+    --w: 980;
     --h: 66;
   }
   .cases .case {
-    --y: 322;
-    --w: 220;
-    --h: 318;
+    --y: 190;
+    --w: 226;
+    --h: 320;
   }
   .case:nth-child(1) {
-    --x: 46;
+    --x: 210;
   }
   .case:nth-child(2) {
-    --x: 272;
+    --x: 452;
   }
   .case:nth-child(3) {
-    --x: 498;
+    --x: 694;
   }
   .lamp {
-    --x: 714;
-    --y: 400;
+    --x: 955;
+    --y: 270;
     --w: 160;
     --h: 240;
-    --sx: 168;
-    --sy: 400;
+    --sx: 215;
+    --sy: 410;
   }
   .ember {
-    --x: 749;
-    --y: 489;
+    --x: 990;
+    --y: 359;
     --w: 30;
     --h: 30;
   }
   .tv {
-    --x: 885;
-    --y: 500;
-    --w: 530;
-    --h: 373;
+    --x: 405;
+    --y: 684;
+    --w: 510;
+    --h: 358;
   }
   .tvscreen {
-    --x: 915;
-    --y: 528;
-    --w: 377;
-    --h: 283;
+    --x: 434;
+    --y: 711;
+    --w: 363;
+    --h: 271;
   }
   .drawer {
-    --x: 866;
-    --y: 871;
-    --w: 564;
-    --h: 128;
+    --x: 388;
+    --y: 1040;
+    --w: 544;
+    --h: 130;
   }
   .card {
     width: 95%;
@@ -80,81 +81,90 @@
   .card p {
     font-size: max(12px, 0.95em);
   }
-  .figs {
-    --fb: 892;
-    --fh: 134;
-  }
-  .fig:nth-child(1) {
-    --x: 270;
-    --w: 118;
-  }
-  .fig:nth-child(2) {
-    --x: 394;
-    --w: 104;
-  }
-  .fig:nth-child(3) {
-    --x: 510;
-    --w: 118;
-  }
-  .fig:nth-child(4) {
-    --x: 640;
-    --w: 112;
+  .todo {
+    --x: 84;
+    --y: 626;
+    --w: 256;
+    --h: 242;
+    font-size: calc(22 * var(--u));
   }
   .plant {
-    --x: 16;
-    --y: 722;
-    --w: 236;
-    --h: 324;
+    --x: 60;
+    --y: 884;
+    --w: 216;
+    --h: 296;
+  }
+  .figs {
+    --fh: 120;
+  }
+  .figs .fig {
+    --fb: 838;
+  }
+  .figs .fig:nth-child(n + 3) {
+    --fb: 1006;
+  }
+  .figs .fig:nth-child(1) {
+    --x: 955;
+    --w: 124;
+  }
+  .figs .fig:nth-child(2) {
+    --x: 1110;
+    --w: 112;
+  }
+  .figs .fig:nth-child(3) {
+    --x: 955;
+    --w: 124;
+  }
+  .figs .fig:nth-child(4) {
+    --x: 1105;
+    --w: 122;
   }
   .cham.p0 {
-    --x: 905;
-    --y: 313;
-    --w: 280;
-    --h: 255;
+    --x: 672;
+    --y: 559;
+    --w: 190;
+    --h: 173;
   }
   .cham.p1 {
-    --x: 640;
-    --y: 915;
+    --x: 212;
+    --y: 1030;
   }
   .cham.p2 {
-    --x: 500;
+    --x: 700;
     --y: -6;
-    --w: 120;
-    --h: 109;
+    --w: 84;
+    --h: 76;
+  }
+  .ivy-l,
+  .ivy-r {
+    height: calc(640 * var(--u));
   }
   .s-raven {
-    --x: 1195;
-    --y: 304;
-    --w: 210;
-    --h: 210;
+    --x: 452;
+    --y: 590;
+    --w: 140;
+    --h: 140;
   }
   .s-eyes {
-    --x: 340;
-    --y: 985;
+    --x: 960;
+    --y: 640;
   }
   .s-alien {
-    --x: 30;
-    --y: 200;
-  }
-  .todo {
-    --x: 774;
-    --y: 90;
-    --w: 228;
-    --h: 244;
-    font-size: calc(22 * var(--u));
+    --x: 1080;
+    --y: 120;
   }
   .lampglow {
     background:
       radial-gradient(
-        circle calc(170 * var(--u)) at calc(1064 * var(--u))
-          calc(813 * var(--u)),
+        circle calc(170 * var(--u)) at calc(1305 * var(--u))
+          calc(674 * var(--u)),
         #ffd696aa,
         #ffb0503a 46%,
         transparent 74%
       ),
       radial-gradient(
-        circle calc(680 * var(--u)) at calc(1032 * var(--u))
-          calc(836 * var(--u)),
+        circle calc(700 * var(--u)) at calc(1272 * var(--u))
+          calc(700 * var(--u)),
         #ffc87850,
         #ffa84620 45%,
         transparent 72%
@@ -162,10 +172,52 @@
   }
   .tvglow {
     background: radial-gradient(
-      ellipse calc(530 * var(--u)) calc(370 * var(--u)) at calc(1450 * var(--u))
-        calc(986 * var(--u)),
+      ellipse calc(500 * var(--u)) calc(350 * var(--u)) at calc(960 * var(--u))
+        calc(1180 * var(--u)),
       color-mix(in srgb, var(--accent) 40%, transparent),
       transparent 72%
     );
+  }
+}
+/* spare height goes between the floors of that room instead of piling up above the sign */
+@media (min-aspect-ratio: 74/100) and (max-aspect-ratio: 27/20) {
+  :root {
+    --gap: max(0px, 100svh - 1180 * var(--u));
+    --lift: min(var(--gap) * 0.1, 40 * var(--u));
+  }
+  .sign,
+  .ropes,
+  .cham.p2 {
+    margin-top: calc(var(--gap) * -0.82);
+  }
+  .p-games,
+  .cases .case,
+  .lamp,
+  .ember,
+  .s-alien {
+    margin-top: calc(var(--gap) * -0.55);
+  }
+  .lampglow {
+    translate: 0 calc(var(--gap) * -0.55);
+  }
+  .todo,
+  .s-eyes {
+    margin-top: calc(var(--gap) * -0.28);
+  }
+  .figs .fig {
+    bottom: calc((var(--sh) - var(--fb)) * var(--u) + var(--gap) * 0.24);
+  }
+  .tv,
+  .tvscreen,
+  .drawer,
+  .plant,
+  .cham.p0,
+  .cham.p1,
+  .s-raven {
+    margin-top: calc(var(--lift) * -1);
+  }
+  .tvglow,
+  .tvspill {
+    translate: 0 calc(var(--lift) * -1);
   }
 }

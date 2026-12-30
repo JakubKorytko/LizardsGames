@@ -16,8 +16,8 @@
 @import './firefly/firefly.css';
 @import './layout/portrait.css';
 @import './layout/portrait-short.css';
+@import './layout/compact-landscape.css';
 @import './layout/near-square.css';
-@import './layout/square.css';
 @import './layout/tall-window.css';
 @import './layout/tall-phone.css';
 @import './layout/small-screens.css';

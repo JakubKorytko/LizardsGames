@@ -75,11 +75,19 @@
 .party .cham {
   animation: hue 1.2s linear infinite;
 }
-.party .letters {
-  animation: hue 1.2s linear infinite;
+.tongue {
+  position: absolute;
+  left: 0;
+  top: 0;
+  pointer-events: none;
+  z-index: 79;
+  width: 100vw;
+  height: 100vh;
 }
-@keyframes hue {
-  to {
-    filter: hue-rotate(360deg);
-  }
+.tongue path {
+  stroke: #f0708e;
+  stroke-linecap: round;
+}
+.tongue circle {
+  fill: #ff5f84;
 }

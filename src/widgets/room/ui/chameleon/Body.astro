@@ -31,7 +31,7 @@ const picture = { x: 5, y: 3, width: 430, height: 351 };
     <g class={skin}><image href={`/room/chameleon/cham-body${suffix}.webp`} {...picture} /></g>
     <ellipse class="belly" cx="235" cy="220" rx="80" ry="65" fill="url(#full)" />
     <ellipse class="gape" cx="24" cy="194" rx="17" ry="9" fill={glow ? '#0a0d08' : '#5a0f1c'} stroke={glow ? '#e9ffb0' : '#1c1013'} stroke-width="3" />
-    <g transform={`translate(${EYE.join(',')})`} class={glow ? 'nighteye' : undefined}>
+    <g transform={`translate(${EYE.join(',')})`}>
       {glow && <circle r="30" fill="#e9ffb0" />}
       <g class="pupil">
         <ellipse rx="13" ry="15" fill="#1c1013" />

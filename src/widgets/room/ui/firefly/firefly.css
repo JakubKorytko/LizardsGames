@@ -1,17 +1,16 @@
 /* firefly */
-.fly,
-.tongue,
-.disc {
+.fly {
   position: absolute;
   left: 0;
   top: 0;
   pointer-events: none;
-}
-.fly {
   z-index: 80;
   width: 0;
   height: 0;
-  --k: 1;
+}
+/* hidden until the script has placed it, or it flashes in the corner */
+.fly:not([style]) {
+  visibility: hidden;
 }
 .fly svg {
   position: absolute;
@@ -75,18 +74,6 @@
 }
 .eaten .fly.caught {
   display: block;
-}
-.tongue {
-  z-index: 79;
-  width: 100vw;
-  height: 100vh;
-}
-.tongue path {
-  stroke: #f0708e;
-  stroke-linecap: round;
-}
-.tongue circle {
-  fill: #ff5f84;
 }
 @media (min-width: 2000px) {
   .fly svg {

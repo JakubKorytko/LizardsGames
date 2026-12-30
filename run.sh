@@ -1,5 +1,8 @@
 #!/bin/bash
 
+# the paths below are relative to the repository
+cd "$(dirname "$0")" || exit 1
+
 source ./validate_port.sh
 validate_port "$1" || exit 1
 
