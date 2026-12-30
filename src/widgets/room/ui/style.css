@@ -634,8 +634,7 @@ img {
   transition: transform 0.45s cubic-bezier(0.2, 1.2, 0.4, 1);
 }
 .case:hover .box,
-.case:focus-visible .box,
-.case.touch .box {
+.case:focus-visible .box {
   transform: translateY(-12em) translateZ(50em) rotateY(-12deg) rotateX(2deg);
 }
 .case.playing .box {
@@ -1002,7 +1001,6 @@ img {
   rotate: 40deg;
 }
 .lbl {
-  margin: 9em 0 14em;
   font:
     9em/1 Pixel,
     monospace;
@@ -1287,7 +1285,6 @@ img {
 .cham .eyelid {
   transform: scaleY(0);
   transition: transform 0.09s;
-  will-change: auto;
 }
 .gape {
   transform-origin: 24px 194px;
@@ -1621,9 +1618,6 @@ img {
     --w: 362;
     --h: 106;
     font-size: calc(14 * var(--u));
-    background-size:
-      100%,
-      160% 190%;
   }
   .card {
     width: 96%;
@@ -2107,7 +2101,7 @@ img {
     --x: 388;
     --y: 1040;
     --w: 544;
-    --h: 112;
+    --h: 130;
   }
   .card {
     width: 95%;
@@ -2454,6 +2448,59 @@ img {
   }
 }
 
+/* low windows: the card keeps the title and a compact button */
+@media (min-aspect-ratio: 1/1) and (max-height: 640px) {
+  .card {
+    gap: 0.5em;
+    padding: 0 0.6em;
+  }
+  .card p {
+    display: none;
+  }
+  .card h2 {
+    font-size: max(12px, 1.25em);
+  }
+  .card a {
+    max-width: 8em;
+    padding: 0.4em 0.6em;
+    font-size: 12px;
+    line-height: 1.1;
+    text-align: center;
+  }
+}
+@media (max-width: 340px) and (max-aspect-ratio: 74/100) {
+  .card p {
+    font-size: 11px;
+  }
+  .card h2 small {
+    display: none;
+  }
+}
+/* near square the list hangs on the left, so it unfolds to the right */
+@media (min-aspect-ratio: 1/1) and (max-aspect-ratio: 27/20) and (max-height: 560px) {
+  .todo.open ul {
+    right: auto;
+    left: calc(-4 * var(--u));
+  }
+}
+/* the folded list has room to grow */
+@media (max-aspect-ratio: 74/100),
+  (min-aspect-ratio: 1/1) and (max-height: 560px) {
+  .todo li {
+    font-size: max(12px, 1em);
+  }
+}
+/* a finger needs more than the drawing */
+.knob,
+.todo-tab {
+  position: relative;
+}
+.knob::after,
+.todo-tab::after {
+  content: '';
+  position: absolute;
+  inset: -10px;
+}
 @media (prefers-reduced-motion: reduce) {
   *,
   *::before,
