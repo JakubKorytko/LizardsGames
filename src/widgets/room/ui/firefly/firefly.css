@@ -1,0 +1,98 @@
+/* firefly */
+.fly,
+.tongue,
+.disc {
+  position: absolute;
+  left: 0;
+  top: 0;
+  pointer-events: none;
+}
+.fly {
+  z-index: 80;
+  width: 0;
+  height: 0;
+  --k: 1;
+}
+.fly svg {
+  position: absolute;
+  left: -9px;
+  top: -7px;
+  width: 38px;
+  height: 38px;
+  overflow: visible;
+}
+.halo {
+  position: absolute;
+  left: -90px;
+  top: -90px;
+  width: 200px;
+  height: 200px;
+  border-radius: 50%;
+  background: radial-gradient(#eaff8a66, #d6f25a22 34%, transparent 66%);
+  transition: scale 0.3s;
+}
+.night .halo {
+  scale: 1.7;
+}
+.fly.land .halo {
+  scale: 1.45;
+}
+.night .fly.land .halo {
+  scale: 2;
+}
+.fly .tail {
+  fill: #eaff7a;
+  animation: ember 1.7s ease-in-out infinite;
+}
+.wings ellipse {
+  fill: #ffffff9a;
+  transform-box: fill-box;
+  animation: flap 0.09s linear infinite alternate;
+}
+.wings ellipse:first-child {
+  transform-origin: 100% 50%;
+}
+.wings ellipse:last-child {
+  transform-origin: 0 50%;
+}
+@keyframes flap {
+  from {
+    transform: scaleY(1) rotate(14deg);
+  }
+  to {
+    transform: scaleY(0.45) rotate(-14deg);
+  }
+}
+.fly.land .wings ellipse {
+  animation-play-state: paused;
+}
+.flycursor:not(.eaten),
+.flycursor:not(.eaten) * {
+  cursor: none !important;
+}
+.eaten .fly {
+  display: none;
+}
+.eaten .fly.caught {
+  display: block;
+}
+.tongue {
+  z-index: 79;
+  width: 100vw;
+  height: 100vh;
+}
+.tongue path {
+  stroke: #f0708e;
+  stroke-linecap: round;
+}
+.tongue circle {
+  fill: #ff5f84;
+}
+@media (min-width: 2000px) {
+  .fly svg {
+    width: 50px;
+    height: 50px;
+    left: -12px;
+    top: -9px;
+  }
+}

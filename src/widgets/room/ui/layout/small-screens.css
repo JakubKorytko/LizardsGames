@@ -1,0 +1,88 @@
+/* phone on its side: the whole room stays visible, the description gives up its space */
+@media (min-aspect-ratio: 1/1) and (max-height: 560px) {
+  .card p {
+    display: none;
+  }
+  .fig span {
+    display: none;
+  }
+}
+/* small screens keep the list folded behind its title */
+@media (max-aspect-ratio: 74/100),
+  (min-aspect-ratio: 1/1) and (max-height: 560px) {
+  .todo {
+    height: auto;
+  }
+  .todo::before {
+    display: none;
+  }
+  .todo-tab {
+    pointer-events: auto;
+    padding: 0.35em 0;
+    font-size: 1em;
+  }
+  .todo ul {
+    display: none;
+  }
+  .todo.open {
+    z-index: 45;
+  }
+  .todo.open ul {
+    display: block;
+    position: absolute;
+    right: calc(-4 * var(--u));
+    top: 100%;
+    padding: 0.4em 0.8em 0.5em;
+    background: #efe2c4;
+    border: calc(3 * var(--u)) solid var(--line);
+    border-radius: 0.4em;
+  }
+}
+@media (min-aspect-ratio: 1/1) and (max-height: 560px) {
+  .todo {
+    font-size: calc(34 * var(--u));
+  }
+}
+
+/* low windows: the card keeps the title and a compact button */
+@media (min-aspect-ratio: 1/1) and (max-height: 640px) {
+  .card {
+    gap: 0.5em;
+    padding: 0 0.6em;
+  }
+  .card p {
+    display: none;
+  }
+  .card h2 {
+    font-size: max(12px, 1.25em);
+  }
+  .card a {
+    max-width: 8em;
+    padding: 0.4em 0.6em;
+    font-size: 12px;
+    line-height: 1.1;
+    text-align: center;
+  }
+}
+@media (max-width: 340px) and (max-aspect-ratio: 74/100) {
+  .card p {
+    font-size: 11px;
+  }
+  .card h2 small {
+    display: none;
+  }
+}
+/* near square the list hangs on the left, so it unfolds to the right */
+@media (min-aspect-ratio: 1/1) and (max-aspect-ratio: 27/20) and (max-height: 560px) {
+  .todo.open ul {
+    right: auto;
+    left: calc(-4 * var(--u));
+  }
+}
+/* the folded list has room to grow */
+@media (max-aspect-ratio: 74/100),
+  (min-aspect-ratio: 1/1) and (max-height: 560px) {
+  .todo li {
+    font-size: max(12px, 1em);
+  }
+}

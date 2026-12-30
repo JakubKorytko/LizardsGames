@@ -1,0 +1,17 @@
+---
+import { getGames } from "@entities/game";
+
+const games = getGames();
+---
+
+<div class="o plank p-games" aria-hidden="true"></div>
+<main class="cases" id="cases" aria-label="Games">
+  {
+    games.map((game, i) => (
+      <button class="o case" data-i={i} data-id={game.id} aria-pressed="false" aria-label={`${game.name}: put the disc in the TV`}>
+        <span class="box"><span class="shadowbox"></span><span class="back"></span><span class="tray"></span><span class="cd"></span><span class="top"></span><span class="spine"></span><span class="side"></span>
+        <span class="lid"><span class="front"><span class="hdr"></span><span class="art" style={`background-image:url(${game.img})`}></span><span class="ttl"><b>{game.name}</b></span></span>
+        <span class="inside"><b>{game.name}</b><span>{game.desc}</span></span></span></span><span class="pip"></span></button>
+    ))
+  }
+</main>

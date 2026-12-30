@@ -1,0 +1,51 @@
+---
+import Eyelid from './Eyelid.astro';
+import { EYE, VIEW } from './rig';
+
+interface Props {
+  // the line-only drawing that shows in the dark
+  glow?: boolean;
+}
+
+const { glow = false } = Astro.props;
+const suffix = glow ? '-glow' : '';
+const skin = glow ? 'skin bio' : 'skin';
+const picture = { x: 5, y: 3, width: 430, height: 351 };
+---
+
+<svg viewBox={`0 0 ${VIEW.join(' ')}`}>
+  {
+    !glow && (
+      <defs>
+        <radialGradient id="full">
+          <stop offset=".2" stop-color="#f6ff9a" />
+          <stop offset="1" stop-color="#f6ff9a" stop-opacity="0" />
+        </radialGradient>
+      </defs>
+    )
+  }
+  <g class={skin}>
+    <g class="tailg"><image href={`/room/chameleon/cham-tail${suffix}.webp`} {...picture} /></g>
+  </g>
+  <g class="breath">
+    <g class={skin}><image href={`/room/chameleon/cham-body${suffix}.webp`} {...picture} /></g>
+    <ellipse class="belly" cx="235" cy="220" rx="80" ry="65" fill="url(#full)" />
+    <ellipse class="gape" cx="24" cy="194" rx="17" ry="9" fill={glow ? '#0a0d08' : '#5a0f1c'} stroke={glow ? '#e9ffb0' : '#1c1013'} stroke-width="3" />
+    <g transform={`translate(${EYE.join(',')})`} class={glow ? 'nighteye' : undefined}>
+      {glow && <circle r="30" fill="#e9ffb0" />}
+      <g class="pupil">
+        <ellipse rx="13" ry="15" fill="#1c1013" />
+        <circle cx="-4" cy="-6" r="4.5" fill="#fff" />
+      </g>
+      {
+        glow ? (
+          <Eyelid fill="#0a0d08" />
+        ) : (
+          <g class="skin">
+            <Eyelid fill="#78a84c" />
+          </g>
+        )
+      }
+    </g>
+  </g>
+</svg>

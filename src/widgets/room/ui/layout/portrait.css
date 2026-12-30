@@ -1,0 +1,237 @@
+/* portrait has its own composition */
+@media (max-aspect-ratio: 74/100) {
+  :root {
+    --u: min(100vw / 390, 100svh / 844);
+    --sw: 390;
+    --sh: 844;
+    --tvx: 31;
+    --tvy: 371;
+  }
+  .tvspill {
+    left: calc(-60 * var(--u));
+    width: calc(500 * var(--u));
+    top: calc(240 * var(--u));
+    height: calc(460 * var(--u));
+  }
+  .sign {
+    --x: 71;
+    --y: 16;
+    --w: 248;
+    --h: 70;
+  }
+  .ropes {
+    --x: 100;
+    --y: -1400;
+    --w: 190;
+    --h: 1420;
+  }
+  .p-games {
+    --x: 8;
+    --y: 222;
+    --w: 374;
+    --h: 24;
+  }
+  .cases .case {
+    --y: 106;
+    --w: 91;
+    --h: 121;
+  }
+  .case:nth-child(1) {
+    --x: 20;
+  }
+  .case:nth-child(2) {
+    --x: 115;
+  }
+  .case:nth-child(3) {
+    --x: 210;
+  }
+  .case {
+    --ry: -10deg;
+  }
+  .ttl {
+    min-height: 62em;
+  }
+  .ttl b {
+    font-size: 25em;
+    line-height: 1;
+  }
+  .lamp {
+    --x: 306;
+    --y: 113;
+    --w: 77;
+    --h: 115;
+    --sx: 150;
+    --sy: 372;
+    z-index: 16;
+  }
+  .ember {
+    --x: 321;
+    --y: 153;
+    --w: 18;
+    --h: 18;
+  }
+  .lampglow {
+    background:
+      radial-gradient(
+        circle calc(90 * var(--u)) at calc(630 * var(--u)) calc(464 * var(--u)),
+        #ffd69688,
+        #ffb05030 46%,
+        transparent 74%
+      ),
+      radial-gradient(
+        circle calc(330 * var(--u)) at calc(600 * var(--u)) calc(480 * var(--u)),
+        #ffc87850,
+        #ffa84620 45%,
+        transparent 72%
+      );
+  }
+  .tvglow {
+    background: radial-gradient(
+      ellipse calc(270 * var(--u)) calc(220 * var(--u)) at calc(480 * var(--u))
+        calc(780 * var(--u)),
+      color-mix(in srgb, var(--accent) 40%, transparent),
+      transparent 72%
+    );
+  }
+  .tv {
+    --x: 10;
+    --y: 352;
+    --w: 370;
+    --h: 260;
+  }
+  .tvscreen {
+    --x: 31;
+    --y: 371;
+    --w: 263;
+    --h: 198;
+  }
+  .drawer {
+    --x: 14;
+    --y: 614;
+    --w: 362;
+    --h: 106;
+    font-size: calc(14 * var(--u));
+  }
+  .card {
+    width: 96%;
+    height: 94%;
+    padding: 0 0.8em;
+    gap: 0.7em;
+    border-width: calc(4 * var(--u));
+  }
+  .card h2 {
+    font-size: 1.25em;
+  }
+  .card p {
+    line-height: 1.18;
+  }
+  .card a {
+    padding: 0.8em 0.55em 0.7em;
+    max-width: 6em;
+    text-align: center;
+    line-height: 1.1;
+  }
+  .drawer::before,
+  .drawer::after {
+    display: none;
+  }
+  .board::before,
+  .board::after {
+    display: none;
+  }
+  .figs {
+    --fb: 799;
+    --fh: 72;
+  }
+  .fig:nth-child(2) {
+    translate: 0 calc(4 * var(--u));
+  }
+  .fig:nth-child(3) {
+    translate: 0 calc(-6 * var(--u));
+  }
+  .fig:nth-child(1) {
+    --x: 36;
+    --w: 76;
+  }
+  .fig:nth-child(2) {
+    --x: 118;
+    --w: 72;
+  }
+  .fig:nth-child(3) {
+    --x: 196;
+    --w: 76;
+  }
+  .fig:nth-child(4) {
+    --x: 276;
+    --w: 80;
+  }
+  .fig span {
+    translate: -50% calc(1 * var(--u));
+  }
+  .plant {
+    --x: 240;
+    --y: 238;
+    --w: 96;
+    --h: 124;
+    z-index: 15;
+  }
+  .cham {
+    --w: 142;
+    --h: 129;
+  }
+  .cham.p0 {
+    --x: 42;
+    --y: 258;
+    --w: 142;
+    --h: 129;
+  }
+  .cham.p1 {
+    --x: 42;
+    --y: 258;
+    --w: 142;
+    --h: 129;
+  }
+  .ivy-l {
+    height: calc(230 * var(--u));
+    left: calc(-74 * var(--u));
+    top: calc(var(--top) - 24 * var(--u));
+  }
+  .ivy-r {
+    height: calc(230 * var(--u));
+    right: calc(-46 * var(--u));
+    top: calc(var(--top) - 24 * var(--u));
+  }
+  .s-raven {
+    --x: 180;
+    --y: 296;
+    --w: 64;
+    --h: 64;
+  }
+  .s-eyes {
+    --x: 14;
+    --y: 34;
+    --w: 50;
+    --h: 17;
+  }
+  .s-alien {
+    --x: 336;
+    --y: 60;
+    --w: 50;
+    --h: 52;
+    rotate: -14deg;
+  }
+  .todo {
+    --x: 318;
+    --y: 34;
+    --w: 66;
+    --h: 34;
+    font-size: calc(14 * var(--u));
+    z-index: 45;
+  }
+  .fly svg {
+    left: -16px;
+    top: -16px;
+    width: 32px;
+    height: 32px;
+  }
+}

@@ -1,0 +1,99 @@
+/* shelves and props */
+.plank {
+  z-index: 8;
+  background: linear-gradient(#8a5c3c 0 30%, var(--line) 30% 36%, #5d3b29 36%);
+  border: calc(4 * var(--u)) solid var(--line);
+  border-radius: calc(5 * var(--u)) calc(8 * var(--u)) calc(6 * var(--u))
+    calc(4 * var(--u));
+  box-shadow: 0 calc(16 * var(--u)) 0 #0005;
+}
+.lamp {
+  z-index: 14;
+  --sx: 196;
+  --sy: 432;
+}
+.lamp img,
+.plant img,
+.secret img {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  object-position: bottom;
+  pointer-events: none;
+}
+.lamp .off {
+  position: absolute;
+  inset: 0;
+  opacity: 0;
+}
+.night .lamp .off {
+  opacity: 1;
+}
+.night .lamp .on {
+  opacity: 0;
+}
+.lamp img {
+  position: relative;
+}
+/* the socket spot is in lamp units, so the cord scales with the lamp */
+.cord {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+  pointer-events: none;
+}
+.cord .wire-edge,
+.cord .wire {
+  fill: none;
+  stroke-linecap: round;
+}
+.cord .wire-edge {
+  stroke: #120c0d;
+  stroke-width: 11;
+}
+.cord .wire {
+  stroke: #3a3436;
+  stroke-width: 5;
+}
+.cord #socket,
+.cord #plug {
+  pointer-events: auto;
+  stroke: #170f10;
+  stroke-width: 3.5;
+}
+.cord .plate {
+  fill: #b7a98d;
+}
+.cord .well {
+  fill: #8d806a;
+}
+.cord .hole {
+  fill: #241c1a;
+  stroke: none;
+}
+.cord #plug rect {
+  fill: #3a3436;
+}
+.cord .pins {
+  fill: none;
+  stroke: #c9b37a;
+  stroke-width: 4;
+}
+.ember {
+  z-index: 60;
+  border-radius: 50%;
+  background: radial-gradient(#ff9a3cd0, #ff6a1040 45%, transparent 70%);
+  opacity: 0;
+  pointer-events: none;
+}
+.night:not(.loading) .ember {
+  opacity: 1;
+  animation: ember 2.6s ease-in-out infinite;
+}
+@keyframes ember {
+  50% {
+    opacity: 0.35;
+  }
+}

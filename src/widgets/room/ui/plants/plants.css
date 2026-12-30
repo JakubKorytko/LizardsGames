@@ -1,0 +1,74 @@
+.plant {
+  z-index: 24;
+  transform-origin: 50% 96%;
+  cursor: inherit;
+}
+.wob {
+  animation: wob 0.9s ease-out;
+}
+@keyframes wob {
+  20% {
+    transform: rotate(4deg);
+  }
+  45% {
+    transform: rotate(-3deg);
+  }
+  70% {
+    transform: rotate(1.5deg);
+  }
+}
+.ivy {
+  --top: calc(var(--sh) * var(--u) - max(100svh, var(--sh) * var(--u)));
+  --side: min(0px, (var(--sw) * var(--u) - 100vw) / 2);
+  position: absolute;
+  z-index: 26;
+  pointer-events: none;
+  transform-origin: 50% 0;
+  animation: sway 9s ease-in-out infinite alternate;
+}
+.ivy-l {
+  left: calc(-150 * var(--u));
+  top: calc(var(--top) - 30 * var(--u));
+  height: calc(500 * var(--u));
+  margin-left: var(--side);
+}
+.ivy-r {
+  right: calc(-50 * var(--u));
+  top: calc(var(--top) - 30 * var(--u));
+  height: calc(500 * var(--u));
+  animation-delay: -4s;
+  margin-right: var(--side);
+}
+@keyframes sway {
+  from {
+    rotate: -0.7deg;
+  }
+  to {
+    rotate: 1deg;
+  }
+}
+.leaf {
+  position: fixed;
+  z-index: 70;
+  width: max(16px, 1.3vmax);
+  height: max(16px, 1.3vmax);
+  border: 1.5px solid #1c1013;
+  border-radius: 0 80% 0 80%;
+  background: #7fa84c;
+  pointer-events: none;
+}
+.can {
+  position: fixed;
+  z-index: 70;
+  transform-origin: 8% 26%;
+  pointer-events: none;
+}
+.drop {
+  position: fixed;
+  z-index: 70;
+  width: 5px;
+  height: 9px;
+  border-radius: 50% 50% 50% 50% / 65% 65% 35% 35%;
+  background: #9fd4f2;
+  pointer-events: none;
+}

@@ -1,0 +1,118 @@
+/* portrait with browser bars, and tablets: the same pieces packed into 390x700 */
+@media (min-aspect-ratio: 1/2) and (max-aspect-ratio: 74/100) {
+  :root {
+    --u: min(100vw / 390, 100svh / 700);
+    --sh: 700;
+    --tvx: 41;
+    --tvy: 286;
+  }
+  .tvspill {
+    top: calc(160 * var(--u));
+    height: calc(430 * var(--u));
+  }
+  .sign {
+    --x: 100;
+    --y: 6;
+    --w: 190;
+    --h: 54;
+  }
+  .ropes {
+    --x: 120;
+    --y: -1400;
+    --w: 150;
+    --h: 1410;
+  }
+  .p-games {
+    --y: 177;
+    --h: 20;
+  }
+  .cases .case {
+    --y: 70;
+    --w: 84;
+    --h: 112;
+  }
+  .case:nth-child(1) {
+    --x: 24;
+  }
+  .case:nth-child(2) {
+    --x: 118;
+  }
+  .case:nth-child(3) {
+    --x: 212;
+  }
+  .lamp {
+    --x: 306;
+    --y: 76;
+    --w: 72;
+    --h: 108;
+    --sx: 150;
+    --sy: 372;
+  }
+  .ember {
+    --x: 320;
+    --y: 113;
+  }
+  .tv {
+    --x: 22;
+    --y: 268;
+    --w: 346;
+    --h: 243;
+  }
+  .tvscreen {
+    --x: 41;
+    --y: 286;
+    --w: 246;
+    --h: 185;
+  }
+  .drawer {
+    --x: 14;
+    --y: 511;
+    --h: 94;
+  }
+  .figs {
+    --fb: 664;
+    --fh: 58;
+  }
+  .plant {
+    --x: 262;
+    --y: 180;
+    --w: 70;
+    --h: 90;
+  }
+  .cham {
+    --w: 112;
+    --h: 102;
+  }
+  .cham.p0 {
+    --x: 44;
+    --y: 193;
+    --w: 112;
+    --h: 102;
+  }
+  .cham.p1 {
+    --x: 44;
+    --y: 193;
+    --w: 112;
+    --h: 102;
+  }
+  .s-raven {
+    --x: 180;
+    --y: 207;
+    --w: 68;
+    --h: 68;
+  }
+  .s-eyes {
+    --x: 24;
+    --y: 26;
+  }
+  .s-alien {
+    --x: 336;
+    --y: 40;
+  }
+  .todo {
+    --x: 316;
+    --y: 8;
+    --w: 68;
+    --h: 34;
+  }
+}

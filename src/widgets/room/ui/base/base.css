@@ -1,0 +1,115 @@
+@font-face {
+  font-family: Pixel;
+  src: url(/room/fonts/PressStart2P-Regular.ttf);
+  font-display: swap;
+}
+@font-face {
+  font-family: 'Patrick Hand';
+  src: url(/room/fonts/PatrickHand-Regular.ttf);
+  font-display: swap;
+}
+@property --accent {
+  syntax: '<color>';
+  inherits: true;
+  initial-value: #7ddc5a;
+}
+
+/* All positions below are design pixels: 1920x1080 landscape, 390x844 portrait. --u scales them. */
+:root {
+  --u: min(100vw / 1920, 100svh / 1080);
+  --sw: 1920;
+  --sh: 1080;
+  --font: 'Patrick Hand', system-ui, sans-serif;
+  --cream: #f3ead3;
+  --ink: #1d1a14;
+  --accent: #7ddc5a;
+  --line: #1c1013;
+  --tvx: 1215;
+  --tvy: 433;
+}
+* {
+  box-sizing: border-box;
+}
+html {
+  background: #060504;
+  overflow-x: hidden;
+}
+body {
+  margin: 0;
+  min-height: max(100svh, var(--sh) * var(--u));
+  position: relative;
+  overflow: clip;
+  color: var(--cream);
+  font-family: var(--font);
+  transition: --accent 0.8s;
+  -webkit-tap-highlight-color: transparent;
+}
+button {
+  appearance: none;
+  border: 0;
+  padding: 0;
+  margin: 0;
+  background: none;
+  color: inherit;
+  font: inherit;
+  cursor: pointer;
+}
+img {
+  display: block;
+  user-select: none;
+  -webkit-user-drag: none;
+}
+:focus {
+  outline: none;
+}
+:focus-visible {
+  outline: max(2px, 3 * var(--u)) solid var(--accent);
+  outline-offset: calc(5 * var(--u));
+  border-radius: calc(8 * var(--u));
+}
+.sr {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+}
+.plain {
+  position: relative;
+  z-index: 99;
+  background: #000;
+}
+
+.room {
+  position: absolute;
+  inset: 0;
+  background: #0b0806 url(/room/scene/wall-1920.webp) center bottom / cover
+    no-repeat;
+}
+.room::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(120% 90% at 55% 45%, transparent 45%, #0009);
+}
+@media (min-width: 2000px) {
+  .room {
+    background-image: url(/room/scene/wall-2560.webp);
+  }
+}
+
+.stage {
+  position: absolute;
+  bottom: 0;
+  left: 50%;
+  width: calc(var(--sw) * var(--u));
+  height: calc(var(--sh) * var(--u));
+  margin-left: calc(var(--sw) * var(--u) / -2);
+}
+.o {
+  position: absolute;
+  left: calc(var(--x) * var(--u));
+  top: calc(var(--y) * var(--u));
+  width: calc(var(--w) * var(--u));
+  height: calc(var(--h) * var(--u));
+}

@@ -1,0 +1,254 @@
+/* game boxes: 1em = 1 design px of a 215x285 case */
+.cases .case {
+  --y: 300;
+  --w: 248;
+  --h: 333;
+  z-index: 12;
+  perspective: 1100em;
+}
+.case {
+  font-size: calc(var(--w) * var(--u) / 215);
+  line-height: 1.2;
+}
+.case:nth-child(1) {
+  --x: 135;
+}
+.case:nth-child(2) {
+  --x: 389;
+}
+.case:nth-child(3) {
+  --x: 643;
+}
+.case.active {
+  z-index: 40;
+}
+.case.active.returning {
+  z-index: 41;
+}
+.box {
+  position: absolute;
+  inset: 0;
+  transform-style: preserve-3d;
+  transform: rotateX(var(--rx, -2deg)) rotateY(var(--ry, -24deg));
+  transform-origin: 50% 100%;
+  transition: transform 0.45s cubic-bezier(0.2, 1.2, 0.4, 1);
+}
+.case:hover .box,
+.case:focus-visible .box {
+  transform: translateY(-12em) translateZ(50em) rotateY(-12deg) rotateX(2deg);
+}
+.case.playing .box {
+  transform: translateZ(20em) rotateY(-4deg);
+}
+.case.active .box {
+  transform: translateY(-46em) translateZ(150em) rotateX(0deg) rotateY(0deg);
+}
+.case[data-id='fnaf'] {
+  --case: #8c3b2a;
+}
+.case[data-id='cow'] {
+  --case: #c9752a;
+}
+.case[data-id='dark'] {
+  --case: #4a3f63;
+}
+.box > * {
+  position: absolute;
+  border-radius: 3em;
+}
+.back {
+  inset: 0;
+  background: color-mix(in srgb, var(--case) 70%, #000);
+  transform: translateZ(-14em);
+}
+.tray {
+  inset: 3em;
+  background: linear-gradient(
+    135deg,
+    var(--case),
+    color-mix(in srgb, var(--case) 65%, #000)
+  );
+  transform: translateZ(-10em);
+}
+.tray::after {
+  content: '';
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  width: 176em;
+  height: 176em;
+  margin: -88em;
+  border-radius: 50%;
+  background: radial-gradient(#111 0 7%, #0006 8% 12%, #0003 13%);
+  box-shadow:
+    inset 0 0 0 3em #0006,
+    inset 0 10em 18em #0005;
+}
+.box > .cd {
+  left: 50%;
+  top: 50%;
+  width: 168em;
+  height: 168em;
+  margin: -84em;
+  border-radius: 50%;
+  border: 30em solid #d3eaff;
+  background: #fff url(/room/brand/logo.png) center / 78% no-repeat;
+  box-shadow:
+    inset 0 0 0 1px #0003,
+    0 6em 14em #0008;
+  transform: translateZ(-8em);
+}
+.case.out .box > .cd {
+  visibility: hidden;
+}
+.spine {
+  top: 0;
+  left: 0;
+  width: 28em;
+  height: 100%;
+  transform-origin: 0 50%;
+  transform: translateZ(14em) rotateY(90deg);
+  background: color-mix(in srgb, var(--case) 70%, #000);
+  border-radius: 3em 0 0 3em;
+}
+.case.returning .lid {
+  transition-duration: 0.28s;
+  transition-delay: 0s;
+}
+.side {
+  top: 0;
+  right: 0;
+  width: 28em;
+  height: 100%;
+  transform-origin: 100% 50%;
+  transform: translateZ(14em) rotateY(-90deg);
+  --seam: color-mix(in srgb, var(--case) 45%, #fff);
+  background: linear-gradient(
+    90deg,
+    color-mix(in srgb, var(--case) 75%, #000) 0 40%,
+    var(--seam) 41% 54%,
+    color-mix(in srgb, var(--case) 55%, #000) 55%
+  );
+  border-radius: 0 3em 3em 0;
+}
+.top {
+  left: 0;
+  top: 0;
+  width: 100%;
+  height: 28em;
+  transform-origin: 50% 0;
+  transform: translateZ(14em) rotateX(-90deg);
+  background: color-mix(in srgb, var(--case) 75%, #fff);
+  border-radius: 3em 3em 0 0;
+}
+.lid {
+  inset: 0;
+  transform-style: preserve-3d;
+  transform-origin: 0 50%;
+  transform: translateZ(14em);
+  transition: transform 0.5s cubic-bezier(0.22, 1, 0.36, 1);
+}
+.case.active .lid {
+  transform: translateZ(14em) rotateY(-122deg);
+  transition-delay: 0.2s;
+}
+.front,
+.inside {
+  position: absolute;
+  inset: 0;
+  backface-visibility: hidden;
+  overflow: hidden;
+  border-radius: 3em;
+  display: flex;
+  flex-direction: column;
+}
+.inside {
+  transform: rotateY(180deg);
+  box-sizing: border-box;
+  align-items: center;
+  justify-content: center;
+  gap: 12em;
+  padding: 16em;
+  text-align: center;
+  background: #efe2c4;
+  color: #2a1c1f;
+  box-shadow: inset 0 0 0 7em var(--case);
+}
+.inside b {
+  font-size: 22em;
+  font-weight: 400;
+  line-height: 1.1;
+  border-bottom: 0.12em solid;
+  padding-bottom: 0.2em;
+}
+.inside span {
+  font-size: 16em;
+  line-height: 1.2;
+}
+.front {
+  background: var(--case);
+}
+.front::after,
+.inside::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  border: 3em solid var(--line);
+  border-radius: inherit;
+  pointer-events: none;
+}
+.hdr {
+  height: 32em;
+  background: color-mix(in srgb, var(--case) 85%, #fff) var(--brand) center /
+    auto 74% no-repeat;
+}
+.art {
+  flex: 1;
+  position: relative;
+  margin: 0 8em;
+  border: 3em solid var(--line);
+  background: #0a0808 center / cover no-repeat;
+}
+.case[data-id='dark'] .art {
+  background-size: 152% auto;
+  background-position: 59% 50%;
+}
+
+.ttl {
+  min-height: 38em;
+  padding: 0 10em;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  color: #fff;
+}
+.ttl b {
+  font-size: 23em;
+  font-weight: 400;
+}
+.shadowbox {
+  left: -4%;
+  right: -10%;
+  bottom: -5em;
+  height: 12em;
+  border-radius: 50% !important;
+  background: #000b;
+  filter: blur(5em);
+}
+.pip {
+  position: absolute;
+  left: 50%;
+  bottom: -26em;
+  width: 46em;
+  height: 5em;
+  margin-left: -23em;
+  border-radius: 3em;
+  background: var(--accent);
+  box-shadow: 0 0 12em var(--accent);
+  opacity: 0;
+  transition: opacity 0.3s;
+}
+.case.playing .pip {
+  opacity: 1;
+}

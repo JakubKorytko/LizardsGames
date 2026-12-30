@@ -1,0 +1,17 @@
+---
+import { getSocial } from "@entities/social";
+
+const { links, contactEmail } = getSocial();
+---
+
+<nav class="figs" id="figs" aria-label="Social links">
+  {
+    links.map((social) => {
+      const href = social.link ?? `mailto:${contactEmail}`;
+      const external = href.startsWith('http');
+      return (
+        <a class="fig" data-id={social.id} href={href} target={external ? '_blank' : undefined} rel={external ? 'noopener noreferrer' : undefined}><img src={social.img} alt="" /><span>{social.label}</span></a>
+      );
+    })
+  }
+</nav>

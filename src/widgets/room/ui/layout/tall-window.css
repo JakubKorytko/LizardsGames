@@ -1,0 +1,100 @@
+/* tall windows: notes in a row above a bigger TV, with the list and plant down the left side */
+@media (min-aspect-ratio: 74/100) and (max-aspect-ratio: 83/100) {
+  :root {
+    --u: min(100vw / 1150, 100svh / 1180);
+    --tvx: 505;
+    --tvy: 587;
+  }
+  .tv {
+    --x: 465;
+    --y: 550;
+    --w: 700;
+    --h: 492;
+  }
+  .tvscreen {
+    --x: 505;
+    --y: 587;
+    --w: 498;
+    --h: 372;
+  }
+  .drawer {
+    --x: 445;
+    --y: 1040;
+    --w: 740;
+  }
+  .lamp {
+    --sy: 345;
+  }
+  .tvglow {
+    translate: calc(155 * var(--u)) calc(var(--lift) * -1);
+  }
+  .todo {
+    --x: 134;
+    --w: 228;
+    font-size: calc(20 * var(--u));
+  }
+  .plant {
+    --x: 140;
+    --y: 902;
+    --w: 204;
+    --h: 278;
+  }
+  .cham.p0 {
+    --x: 990;
+    --y: 442;
+    --w: 170;
+    --h: 155;
+  }
+  .cham.p1 {
+    --x: 268;
+  }
+  .s-raven {
+    --x: 373;
+    --y: 700;
+  }
+  .s-eyes {
+    --x: 135;
+    --y: 565;
+  }
+  .sign,
+  .ropes,
+  .cham.p2 {
+    margin-top: calc(var(--gap) * -0.96);
+  }
+  .p-games,
+  .cases .case,
+  .lamp,
+  .ember,
+  .s-alien {
+    margin-top: calc(var(--gap) * -0.94);
+  }
+  .lampglow {
+    translate: 0 calc(var(--gap) * -0.94);
+  }
+  .figs {
+    --fh: 100;
+  }
+  .figs .fig,
+  .figs .fig:nth-child(n + 3) {
+    --fb: 585;
+    bottom: calc(
+      (var(--sh) - var(--fb)) * var(--u) + var(--gap) * 0.47 + var(--lift) * 0.5
+    );
+  }
+  .figs .fig:nth-child(1) {
+    --x: 485;
+    --w: 102;
+  }
+  .figs .fig:nth-child(2) {
+    --x: 600;
+    --w: 92;
+  }
+  .figs .fig:nth-child(3) {
+    --x: 705;
+    --w: 102;
+  }
+  .figs .fig:nth-child(4) {
+    --x: 820;
+    --w: 100;
+  }
+}

@@ -1,0 +1,12 @@
+---
+interface Props {
+  fill: string;
+}
+
+const { fill } = Astro.props;
+---
+
+<g class="eyelid">
+  <circle r="33" fill={fill} stroke="#1c1013" stroke-width="3" />
+  <path d="M-27,4 Q0,17 27,4" stroke="#1c1013" stroke-width="3.5" fill="none" stroke-linecap="round" />
+</g>

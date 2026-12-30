@@ -1,0 +1,48 @@
+/* phones taller than the room: spare height spreads between the floors, and the notes stand clear of the floor edge */
+@media (max-aspect-ratio: 74/100) {
+  :root {
+    --gap: max(0px, 100svh - var(--sh) * var(--u));
+    --lift: calc(10 * var(--u) + var(--gap) * 0.22);
+  }
+  .sign,
+  .ropes {
+    margin-top: calc(var(--gap) * -0.88);
+  }
+  .todo,
+  .s-alien,
+  .s-eyes {
+    margin-top: calc(var(--gap) * -0.92);
+  }
+  .p-games,
+  .cases .case,
+  .lamp,
+  .ember {
+    margin-top: calc(var(--gap) * -0.55);
+  }
+  .lampglow {
+    translate: 0 calc(var(--gap) * -0.55);
+  }
+  .tv,
+  .tvscreen,
+  .drawer,
+  .plant,
+  .cham,
+  .s-raven {
+    margin-top: calc(var(--lift) * -1);
+  }
+  .tvglow,
+  .tvspill {
+    translate: 0 calc(var(--lift) * -1);
+  }
+  .figs .fig {
+    bottom: calc(
+      (var(--sh) - var(--fb)) * var(--u) + var(--gap) * 0.12 + 4 * var(--u)
+    );
+  }
+}
+/* upright screens scale the wall to their height, so its floor is pushed out from under the notes */
+@media (max-aspect-ratio: 74/100) {
+  .room {
+    bottom: -10svh;
+  }
+}

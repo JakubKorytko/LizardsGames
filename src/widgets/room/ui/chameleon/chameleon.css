@@ -1,0 +1,85 @@
+/* chameleon */
+.cham {
+  z-index: 22;
+  pointer-events: none;
+  transition: opacity 0.7s;
+}
+.cham .skin {
+  filter: var(--skin);
+  transition: filter 0.7s;
+}
+.cham svg {
+  display: block;
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+}
+.cham.hit {
+  z-index: 23;
+  pointer-events: auto;
+  clip-path: ellipse(46% 40% at 46% 44%);
+}
+.cham.hit:focus-visible {
+  clip-path: none;
+}
+.cham.glow {
+  z-index: 60;
+  opacity: 0;
+  visibility: hidden;
+  transition:
+    opacity 0.5s,
+    visibility 0.5s;
+}
+.night .cham.glow {
+  opacity: 1;
+  visibility: visible;
+}
+.cham.flipx {
+  scale: -1 1;
+}
+.cham.gone {
+  opacity: 0;
+}
+.cham.glow.gone {
+  opacity: 0;
+  transition: opacity 0.35s 0.75s;
+}
+.vanish .cham.glow {
+  visibility: visible;
+}
+.vanish .cham.glow:not(.gone) {
+  opacity: 1;
+}
+.loading .cham.glow .bio {
+  opacity: 0;
+}
+.cham .eyelid {
+  transform: scaleY(0);
+  transition: transform 0.09s;
+}
+.gape {
+  transform-origin: 24px 194px;
+  transform: scale(0);
+  transition: transform 0.08s;
+}
+.eating .gape {
+  transform: scale(1);
+}
+.belly {
+  opacity: 0;
+  transition: opacity 0.5s;
+}
+.full .belly {
+  opacity: 0.9;
+}
+.party .cham {
+  animation: hue 1.2s linear infinite;
+}
+.party .letters {
+  animation: hue 1.2s linear infinite;
+}
+@keyframes hue {
+  to {
+    filter: hue-rotate(360deg);
+  }
+}

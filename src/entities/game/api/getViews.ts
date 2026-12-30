@@ -1,7 +1,7 @@
 import getGames from '@entities/game/api/getGames';
 import type { Game } from '@entities/game/model/types';
+import { GAME_JOLT_OVERVIEW } from '@shared/config/links';
 
-const OVERVIEW = 'https://gamejolt.com/site-api/web/discover/games/overview';
 const MINUTE = 60 * 1000;
 const HOUR = 60 * MINUTE;
 
@@ -9,17 +9,23 @@ const views: Record<string, number> = {};
 let expiresAt = 0;
 let pending: Promise<void> | null = null;
 
+interface Overview {
+  payload?: { profileCount?: unknown };
+}
+
+function profileCount(json: unknown): number | undefined {
+  const count = (json as Overview | null)?.payload?.profileCount;
+  return typeof count === 'number' ? count : undefined;
+}
+
 // false when Game Jolt did not give a number
 async function ask({ id, gameJoltId }: Game): Promise<boolean> {
   if (!gameJoltId) return true;
   try {
-    const response = await fetch(`${OVERVIEW}/${gameJoltId}`, {
+    const response = await fetch(`${GAME_JOLT_OVERVIEW}/${gameJoltId}`, {
       signal: AbortSignal.timeout(4000),
     });
-    const json = (await response.json()) as {
-      payload?: { profileCount?: number };
-    };
-    const count = json.payload?.profileCount;
+    const count = profileCount(await response.json());
     if (!count) return false;
     views[id] = count;
     return true;

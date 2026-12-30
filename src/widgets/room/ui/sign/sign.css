@@ -1,0 +1,49 @@
+/* sign */
+.ropes {
+  background:
+    linear-gradient(#b29c76 0 0) 0 0 / calc(4 * var(--u)) 100% no-repeat,
+    linear-gradient(#b29c76 0 0) 100% 0 / calc(4 * var(--u)) 100% no-repeat;
+  filter: drop-shadow(1px 0 0 var(--line)) drop-shadow(-1px 0 0 var(--line));
+}
+.sign {
+  transform-origin: 50% calc(-200 * var(--u));
+  transform: translate(var(--lx, 0px), var(--ly, 0px)) scale(var(--ls, 1));
+}
+.ropes {
+  transform-origin: 50% calc(100% - 200 * var(--u));
+}
+.settle .sign {
+  transition: transform 1s cubic-bezier(0.3, 1.25, 0.5, 1);
+}
+.board {
+  background: #dcc7a0;
+  border: calc(5 * var(--u)) solid var(--line);
+  border-radius: calc(12 * var(--u)) calc(7 * var(--u)) calc(14 * var(--u))
+    calc(9 * var(--u));
+  box-shadow:
+    inset 0 calc(-12 * var(--u)) 0 #bfa57c,
+    calc(10 * var(--u)) calc(14 * var(--u)) 0 #0005;
+  transition: opacity 0.6s;
+}
+.board::before,
+.board::after {
+  content: '';
+  position: absolute;
+  top: calc(8 * var(--u));
+  width: calc(13 * var(--u));
+  aspect-ratio: 1;
+  border-radius: 50%;
+  background: #8d806a;
+  border: calc(3 * var(--u)) solid var(--line);
+}
+.board::before {
+  left: calc(12 * var(--u));
+}
+.board::after {
+  right: calc(12 * var(--u));
+}
+.loading .board,
+.loading .ropes,
+.loading .todo {
+  opacity: 0;
+}

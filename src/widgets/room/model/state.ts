@@ -5,4 +5,7 @@ const state = {
   unlocked: false,
 };
 
+const isNight = () => document.body.classList.contains('night');
+
+export { isNight };
 export default state;
