@@ -77,7 +77,9 @@ Copyright (c) 2026 Jakub Korytko.
 
 Source-available under the [PolyForm Noncommercial License 1.0.0](LICENSE): noncommercial use, changes and redistribution are allowed. Commercial use needs separate written permission: contact@lizards.games.
 
-The license does not cover material that is not mine:
+The LizardsGames name, logo, characters, game art and other graphics are not covered by the license. All rights reserved.
+
+It also does not cover material that is not mine:
 
 - Five Nights at Freddy's and its characters belong to Scott Cawthon. FNAF Clicker is a fan game.
 - The fonts Patrick Hand and Press Start 2P are under the SIL Open Font License, see [`public/room/fonts/`](public/room/fonts/).
