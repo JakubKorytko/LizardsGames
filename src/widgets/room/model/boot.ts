@@ -4,7 +4,7 @@ import { fly } from './fly';
 import { lamp, measure, setLamp } from './lamp';
 import { tune } from './screen';
 import { RUNS, board, letters, sign } from './sign';
-import { state } from './state';
+import state from './state';
 import { toyImages } from './toys';
 
 type Point = { x: number; y: number };
@@ -135,4 +135,4 @@ async function boot(): Promise<void> {
   body.dataset.ready = '1';
 }
 
-export { boot };
+export default boot;

@@ -3,5 +3,8 @@
   "printWidth": 80,
   "tabWidth": 2,
   "singleQuote": true,
-  "ignorePatterns": ["dist", "public", "src/shared/content"]
+  "ignorePatterns": ["dist", "public"],
+  "sortImports": {
+    "newlinesBetween": false
+  }
 }

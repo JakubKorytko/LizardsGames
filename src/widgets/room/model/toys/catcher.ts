@@ -127,4 +127,4 @@ function catcher(): Toy {
   };
 }
 
-export { catcher };
+export default catcher;

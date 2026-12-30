@@ -1,4 +1,4 @@
-import { cases } from './build';
+import cases from './build';
 import { chameleon, wear } from './cham';
 import { GAMES, gameAt } from './config';
 import { $, body, replay, still } from './dom';

@@ -1,7 +1,7 @@
 import { $, $$, body, isNight, still, wait } from './dom';
 import { place } from './fly';
 import { beep } from './sound';
-import { todo } from './todo';
+import todo from './todo';
 
 const lamp = $('#lamp');
 const plug = $<SVGGElement>('#plug');

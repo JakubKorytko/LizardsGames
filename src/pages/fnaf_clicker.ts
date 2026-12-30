@@ -1,4 +1,4 @@
-import { redirectTo } from '@shared/api/redirect';
+import redirectTo from '@shared/api/redirect';
 
 export const prerender = false;
 

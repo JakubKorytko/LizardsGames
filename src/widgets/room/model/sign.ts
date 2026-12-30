@@ -2,7 +2,7 @@ import { green } from './config';
 import { $, isNight, root, still } from './dom';
 import { fly } from './fly';
 import { beep, party } from './sound';
-import { state } from './state';
+import state from './state';
 
 interface Letter {
   lift: number;

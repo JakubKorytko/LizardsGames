@@ -1,9 +1,9 @@
 // Small TV toys built from the cover art. They are not the games, only a taste of each one.
-import { catcher } from './catcher';
-import { cow } from './cow';
-import { dark } from './dark';
-import { fnaf } from './fnaf';
-import { noDisc } from './idle';
+import catcher from './catcher';
+import cow from './cow';
+import dark from './dark';
+import fnaf from './fnaf';
+import noDisc from './idle';
 
 // keyed by game id
 const gameToys: Record<string, () => ReturnType<typeof noDisc>> = {

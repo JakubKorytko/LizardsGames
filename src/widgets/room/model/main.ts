@@ -1,13 +1,13 @@
 import './secrets';
 import './touches';
-import { boot } from './boot';
+import boot from './boot';
 import { chameleon, eyeAt, facing, moveHouse, rig, settle, snap } from './cham';
 import { mid, still } from './dom';
 import { fly, place, steer } from './fly';
 import { measure, redrawCord, setLamp } from './lamp';
 import { currentChannel, cv, screenStep, tune } from './screen';
 import { letters, signStep, sizeSign } from './sign';
-import { state } from './state';
+import state from './state';
 
 let last = performance.now();
 let blinkAt = 2;

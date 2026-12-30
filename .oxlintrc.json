@@ -7,15 +7,14 @@
   "options": {
     "typeAware": true
   },
-  "ignorePatterns": [
-    "dist",
-    "node_modules",
-    "public",
-    ".astro",
-    "src/shared/content"
-  ],
+  "ignorePatterns": ["dist", "node_modules", "public", ".astro"],
   "rules": {
-    "max-lines": ["warn", { "max": 250 }],
+    "max-lines": [
+      "warn",
+      {
+        "max": 250
+      }
+    ],
     "max-params": "error",
     "eqeqeq": ["error", "always"],
     "no-nested-ternary": "error",
@@ -34,25 +33,39 @@
     "typescript/no-unnecessary-condition": "error",
     "typescript/consistent-type-imports": [
       "error",
-      { "prefer": "type-imports", "fixStyle": "separate-type-imports" }
+      {
+        "prefer": "type-imports",
+        "fixStyle": "separate-type-imports"
+      }
     ],
     "typescript/consistent-type-exports": [
       "error",
-      { "fixMixedExportsWithInlineTypeSpecifier": false }
+      {
+        "fixMixedExportsWithInlineTypeSpecifier": false
+      }
     ],
     "import/no-duplicates": "error",
     "import/no-cycle": "error",
     "import/newline-after-import": "error",
     "import/no-relative-parent-imports": "error",
     "import/exports-last": "error",
-    "import/group-exports": "error"
+    "import/group-exports": "error",
+    "import/prefer-default-export": "error",
+    "max-depth": ["error", 3]
   },
   "overrides": [
     {
-      "files": ["astro.config.ts", "src/pages/**/*.ts", "src/**/index.ts"],
+      "files": [
+        "astro.config.ts",
+        "src/pages/**/*.ts",
+        "src/**/index.ts",
+        "src/widgets/room/index.ts",
+        "src/**/*.astro"
+      ],
       "rules": {
         "import/exports-last": "off",
-        "import/group-exports": "off"
+        "import/group-exports": "off",
+        "import/prefer-default-export": "off"
       }
     }
   ],

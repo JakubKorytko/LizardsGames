@@ -1,9 +1,9 @@
 import { wear } from './cham';
 import { $, $$, fleck, mid, replay, still, wait } from './dom';
-import { ivies } from './pointer';
+import ivies from './pointer';
 import { beep } from './sound';
-import { state } from './state';
-import { todo } from './todo';
+import state from './state';
+import todo from './todo';
 
 $$('.case, .fig').forEach((el) => {
   const on = () => wear(el.dataset.id);

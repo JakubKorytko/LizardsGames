@@ -1,4 +1,4 @@
-import { getGames } from '@entities/game/api/getGames';
+import getGames from '@entities/game/api/getGames';
 
 const OVERVIEW = 'https://gamejolt.com/site-api/web/discover/games/overview';
 const HOUR = 60 * 60 * 1000;
@@ -35,4 +35,4 @@ async function getViews(): Promise<Record<string, number>> {
   return views;
 }
 
-export { getViews };
+export default getViews;

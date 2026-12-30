@@ -1,8 +1,8 @@
 import { isLoading, showSecret } from './disc';
 import { $, $$, body, mid, still, wait } from './dom';
 import { beep, party } from './sound';
-import { state } from './state';
-import { todo } from './todo';
+import state from './state';
+import todo from './todo';
 
 const slots = $$('#stickers i');
 const stickers = $('#stickers');

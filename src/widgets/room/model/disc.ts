@@ -1,9 +1,9 @@
-import { cases } from './build';
+import cases from './build';
 import { $, mid, still, wait } from './dom';
 import { SECRET, currentChannel, tune } from './screen';
 import { beep, toggleSound } from './sound';
-import { state } from './state';
-import { todo } from './todo';
+import state from './state';
+import todo from './todo';
 
 interface Spot {
   x: number;

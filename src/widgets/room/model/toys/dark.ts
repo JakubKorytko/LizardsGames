@@ -114,4 +114,4 @@ function dark(): Toy {
   };
 }
 
-export { dark };
+export default dark;

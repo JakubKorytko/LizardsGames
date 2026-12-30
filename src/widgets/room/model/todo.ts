@@ -48,4 +48,4 @@ function todo(id: string): void {
   if (list.done.length === rows.length) party(2600);
 }
 
-export { todo };
+export default todo;

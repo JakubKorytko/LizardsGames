@@ -66,4 +66,4 @@ addEventListener('focusin', (e) => {
   lookOnce();
 });
 
-export { ivies };
+export default ivies;

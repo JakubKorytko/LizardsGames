@@ -20,4 +20,4 @@ $('#figs').innerHTML = SOCIAL.map((s) => {
 
 const cases = $$<HTMLButtonElement>('.case');
 
-export { cases };
+export default cases;

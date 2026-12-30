@@ -129,4 +129,4 @@ function fnaf(): Toy {
   };
 }
 
-export { fnaf };
+export default fnaf;

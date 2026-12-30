@@ -4,7 +4,7 @@ import { fly, place } from './fly';
 import { drawChameleon } from './rig';
 import { tintSign } from './sign';
 import { beep } from './sound';
-import { todo } from './todo';
+import todo from './todo';
 
 const cham = $('#cham');
 const glow = $('#chamglow');

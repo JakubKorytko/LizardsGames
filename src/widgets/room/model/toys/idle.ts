@@ -67,4 +67,4 @@ function noDisc(): Toy {
   };
 }
 
-export { noDisc };
+export default noDisc;

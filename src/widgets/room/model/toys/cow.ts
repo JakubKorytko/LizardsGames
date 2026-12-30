@@ -163,4 +163,4 @@ function cow(): Toy {
   };
 }
 
-export { cow };
+export default cow;

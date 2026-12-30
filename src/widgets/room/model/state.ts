@@ -5,4 +5,4 @@ const state = {
   unlocked: false,
 };
 
-export { state };
+export default state;

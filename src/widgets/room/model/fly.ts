@@ -1,4 +1,4 @@
-import { cases } from './build';
+import cases from './build';
 import { $, isNight, mid } from './dom';
 
 interface Goal {
