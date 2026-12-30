@@ -1,6 +1,9 @@
 <div align="center">
 
-<img src="public/room/brand/logo.png" alt="LizardsGames logo" width="96" />
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="docs/logo-dark.png" />
+  <img src="public/room/brand/logo.png" alt="LizardsGames logo" width="96" />
+</picture>
 
 # LizardsGames
 
