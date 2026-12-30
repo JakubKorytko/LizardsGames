@@ -25,7 +25,7 @@
 
 - **Game shelf**: put a box in the TV to read about the game, open it on Game Jolt and try a small toy based on it
 - **Game Jolt views**: asked from Game Jolt by the server and kept for an hour, a failed round is retried after a minute
-- **Chameleon**: watches the firefly cursor, catches it, moves around and takes the color of what you point at
+- **Chameleon**: watches the firefly cursor, catches it (click to feed), moves house after every third meal and takes the color of what you point at
 - **Lamp**: turn it off to light up the sign and play it with the firefly
 - **To do list and secrets**: six small tasks and three hidden stickers that open one more channel
 

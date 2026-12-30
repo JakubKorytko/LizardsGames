@@ -14,11 +14,12 @@ const glow = $('#chamglow');
 const hit = $('#chamhit');
 const trio = [cham, glow, hit];
 const rig = rigChameleon(cham, glow);
-// a poke this soon after a meal makes it move house instead of eating again
-const FULL_MS = 5000;
+// it moves house once it has eaten this many times
+const MEALS_PER_MOVE = 3;
 
 const chameleon = { busy: false, lastMeal: -1e9, baseSkin: 'green' };
 let perch = 0;
+let meals = 0;
 
 function skin(name: string): void {
   const colors = SKINS[name] ?? green;
@@ -163,7 +164,6 @@ async function spitOut(): Promise<void> {
 async function snap(): Promise<void> {
   if (chameleon.busy || fly.eaten) return;
   chameleon.busy = true;
-  chameleon.lastMeal = performance.now();
   body.classList.add('eating');
   rig.blink(false);
   await catchFly();
@@ -176,13 +176,16 @@ async function snap(): Promise<void> {
   await spitOut();
   chameleon.lastMeal = performance.now();
   chameleon.busy = false;
+
+  meals++;
+  if (meals % MEALS_PER_MOVE) return;
+  // a moment to see the firefly get away before it leaves
+  await wait(600);
+  await moveHouse();
 }
 
 function initChameleon(): void {
-  hit.addEventListener('click', () => {
-    const hungry = performance.now() - chameleon.lastMeal > FULL_MS;
-    void (hungry ? snap() : moveHouse());
-  });
+  hit.addEventListener('click', () => void snap());
 }
 
 export {
