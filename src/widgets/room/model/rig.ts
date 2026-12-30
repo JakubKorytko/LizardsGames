@@ -7,7 +7,9 @@ interface Rig {
 }
 
 // eye and tail root are spots in the drawing, in viewBox units
-const EYE = [89, 133];
+const VIEW = [440, 400] as const;
+const EYE = [89, 133] as const;
+const MOUTH = [20, 194] as const;
 const ROOT = [335, 264];
 const GROUND = 300;
 
@@ -73,5 +75,4 @@ function drawChameleon(body: HTMLElement, glow: HTMLElement): Rig {
   return { pose, look, blink };
 }
 
-export { drawChameleon };
-export type { Rig };
+export { drawChameleon, VIEW, EYE, MOUTH };

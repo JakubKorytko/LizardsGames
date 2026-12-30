@@ -57,6 +57,7 @@
     {
       "files": [
         "astro.config.ts",
+
         "src/pages/**/*.ts",
         "src/**/index.ts",
         "src/widgets/room/index.ts",

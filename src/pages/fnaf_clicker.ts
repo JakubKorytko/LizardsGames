@@ -1,7 +1,7 @@
-import redirectTo from '@shared/api/redirect';
+import { redirectToGame } from '@entities/game';
 
 export const prerender = false;
 
 export function GET(): Response {
-  return redirectTo('https://gamejolt.com/games/fnaf_clicker/659705');
+  return redirectToGame('fnaf');
 }

@@ -4,8 +4,6 @@ interface Game {
   img: string;
   link?: string;
   desc: string;
-  disabled?: boolean;
-  tba?: boolean;
   gameJoltId?: number;
 }
 

@@ -3,11 +3,12 @@ import { chameleon, wear } from './cham';
 import { GAMES, gameAt } from './config';
 import { $, body, replay, still } from './dom';
 import { beep } from './sound';
-import { gameToys, noDisc, secretToy } from './toys';
+import { H, W, gameToys, noDisc, secretToy } from './toys';
 import type { Pointer, Toy } from './toys';
 import { onViews, viewsOf } from './views';
 
-const SECRET = 3;
+// the channel after the last game
+const SECRET = GAMES.length;
 
 const cv = $<HTMLCanvasElement>('#screen');
 const ctx = cv.getContext('2d')!;
@@ -45,7 +46,7 @@ function showViews(ch: number): void {
 function toyFor(ch: number): Toy {
   if (ch === SECRET) return secretToy();
   const game = gameAt(ch);
-  return game ? gameToys[game.id]!() : noDisc();
+  return (game && gameToys[game.id]?.()) || noDisc();
 }
 
 function markCases(ch: number): void {
@@ -92,7 +93,7 @@ function drawStatic(): void {
     pixels[i] = 0xff000000 | (v << 16) | (v << 8) | v;
   }
   nctx.putImageData(im, 0, 0);
-  ctx.drawImage(noise, 0, 0, 640, 480);
+  ctx.drawImage(noise, 0, 0, W, H);
 }
 
 function screenStep(dt: number, t: number): void {
@@ -107,8 +108,8 @@ function screenStep(dt: number, t: number): void {
 
 function pointAt(e: PointerEvent): void {
   const b = cv.getBoundingClientRect();
-  ptr.x = ((e.clientX - b.left) / b.width) * 640;
-  ptr.y = ((e.clientY - b.top) / b.height) * 480;
+  ptr.x = ((e.clientX - b.left) / b.width) * W;
+  ptr.y = ((e.clientY - b.top) / b.height) * H;
 }
 
 const ARROWS: Partial<Record<string, [number, number]>> = {
@@ -136,8 +137,8 @@ cv.addEventListener('keydown', (e) => {
   if (step) {
     e.preventDefault();
     ptr.on = true;
-    ptr.x = Math.max(0, Math.min(640, ptr.x + step[0]));
-    ptr.y = Math.max(0, Math.min(480, ptr.y + step[1]));
+    ptr.x = Math.max(0, Math.min(W, ptr.x + step[0]));
+    ptr.y = Math.max(0, Math.min(H, ptr.y + step[1]));
   }
   if (e.key !== ' ' && e.key !== 'Enter') return;
   e.preventDefault();

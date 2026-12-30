@@ -1,6 +1,7 @@
 {
   "extends": "astro/tsconfigs/strict",
   "compilerOptions": {
+    "noUncheckedIndexedAccess": true,
     "paths": {
       "@app/*": ["./src/app/*"],
       "@entities/*": ["./src/entities/*"],

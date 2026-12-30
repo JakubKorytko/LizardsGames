@@ -1,7 +1,7 @@
 import { SKINS, green } from './config';
 import { $, body, portrait, still, wait } from './dom';
 import { fly, place } from './fly';
-import { drawChameleon } from './rig';
+import { drawChameleon, EYE, MOUTH, VIEW } from './rig';
 import { tintSign } from './sign';
 import { beep } from './sound';
 import todo from './todo';
@@ -34,13 +34,13 @@ function chamPoint(fx: number, fy: number) {
   return {
     x: b.left + b.width * f,
     y: b.top + b.height * fy,
-    k: b.width / 440,
+    k: b.width / VIEW[0],
   };
 }
 
 // The svg keeps its ratio inside the box, so its drawing is shorter than the box on some perches.
-const eyeAt = () => chamPoint(89 / 440, 133 / 400);
-const mouthAt = () => chamPoint(20 / 440, 194 / 400);
+const eyeAt = () => chamPoint(EYE[0] / VIEW[0], EYE[1] / VIEW[1]);
+const mouthAt = () => chamPoint(MOUTH[0] / VIEW[0], MOUTH[1] / VIEW[1]);
 
 function lookOnce(): void {
   const e = eyeAt();
