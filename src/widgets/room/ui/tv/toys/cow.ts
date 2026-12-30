@@ -1,3 +1,5 @@
+import autopilot from './autopilot';
+import type { Rock } from './autopilot';
 import {
   HEIGHT,
   WIDTH,
@@ -7,20 +9,8 @@ import {
   ready,
   random,
 } from './common';
-import type { Frame, Toy } from './common';
+import type { Toy } from './common';
 import { fillScreen, verticalGradient } from './shapes';
-
-interface Rock {
-  image: HTMLImageElement;
-  x: number;
-  y: number;
-  radius: number;
-  angle: number;
-  speed: number;
-  spin: number;
-  crashed?: boolean;
-  dodged?: boolean;
-}
 
 const HILLS = [
   { color: '#6d4a22', base: 372, height: 20, speed: 0.6 },
@@ -128,25 +118,7 @@ function cow(): Toy {
   let score = 0;
   let shaking = 0;
   let scroll = 0;
-
-  // without a pointer the ship dodges by itself
-  function heading({ pointer, time }: Frame) {
-    if (pointer.on) return { x: pointer.x, y: pointer.y };
-    const near = rocks.find(
-      (rock) =>
-        rock.x > ufo.x - 40 &&
-        rock.x < ufo.x + 300 &&
-        Math.abs(rock.y - ufo.y) < rock.radius + 80,
-    );
-    if (!near) return { x: 190, y: 215 + Math.sin(time * 1.3) * 60 };
-    return {
-      x: 190,
-      y:
-        near.y > ufo.y
-          ? near.y - near.radius - 100
-          : near.y + near.radius + 100,
-    };
-  }
+  const steerItself = autopilot();
 
   const hitsShip = (rock: Rock) =>
     Math.hypot((rock.x - ufo.x) * 0.8, rock.y - ufo.y) <
@@ -219,7 +191,7 @@ function cow(): Toy {
       scroll += dt * 90;
       drawLand(ctx, scroll);
 
-      const target = heading(frame);
+      const target = pointer.on ? pointer : steerItself(ufo, rocks, time);
       const before = ufo.y;
       steerUfo(target, dt);
       throwRocks(dt, pointer.still);
