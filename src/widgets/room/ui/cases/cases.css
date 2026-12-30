@@ -54,7 +54,8 @@
 }
 .box > * {
   position: absolute;
-  border-radius: 3em;
+  /* a wider rounding opens a hole where three faces meet */
+  border-radius: 1em;
 }
 .back {
   inset: 0;
@@ -109,7 +110,6 @@
   transform-origin: 0 50%;
   transform: translateZ(14em) rotateY(90deg);
   background: color-mix(in srgb, var(--case) 70%, #000);
-  border-radius: 3em 0 0 3em;
 }
 .case.returning .lid {
   transition-duration: 0.28s;
@@ -132,7 +132,6 @@
   box-sizing: border-box;
   border: solid var(--line);
   border-width: 3em 0 3em 3em;
-  border-radius: 5em 0 0 5em;
 }
 .top {
   left: 0;
@@ -144,7 +143,6 @@
   background: color-mix(in srgb, var(--case) 75%, #fff);
   box-sizing: border-box;
   border: 3em solid var(--line);
-  border-radius: 5em;
 }
 .lid {
   inset: 0;
@@ -163,7 +161,7 @@
   inset: 0;
   backface-visibility: hidden;
   overflow: hidden;
-  border-radius: 3em;
+  border-radius: 1em;
   display: flex;
   flex-direction: column;
 }
