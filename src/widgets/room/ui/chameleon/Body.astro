@@ -10,10 +10,16 @@ interface Props {
 const { glow = false } = Astro.props;
 const suffix = glow ? '-glow' : '';
 const skin = glow ? 'skin bio' : 'skin';
+const viewBox = `0 0 ${VIEW.join(' ')}`;
 const picture = { x: 5, y: 3, width: 430, height: 351 };
 ---
 
-<svg viewBox={`0 0 ${VIEW.join(' ')}`}>
+<!-- Safari ignores CSS filters inside an svg, so each tinted layer is an svg of its own -->
+<svg viewBox={viewBox} class={skin}>
+  <g class="tailg"><image href={`/room/chameleon/cham-tail${suffix}.webp`} {...picture} /></g>
+  <g class="breath"><image href={`/room/chameleon/cham-body${suffix}.webp`} {...picture} /></g>
+</svg>
+<svg viewBox={viewBox}>
   {
     !glow && (
       <defs>
@@ -24,11 +30,7 @@ const picture = { x: 5, y: 3, width: 430, height: 351 };
       </defs>
     )
   }
-  <g class={skin}>
-    <g class="tailg"><image href={`/room/chameleon/cham-tail${suffix}.webp`} {...picture} /></g>
-  </g>
   <g class="breath">
-    <g class={skin}><image href={`/room/chameleon/cham-body${suffix}.webp`} {...picture} /></g>
     <ellipse class="belly" cx="235" cy="220" rx="80" ry="65" fill="url(#full)" />
     <ellipse class="gape" cx="24" cy="194" rx="17" ry="9" fill={glow ? '#0a0d08' : '#5a0f1c'} stroke={glow ? '#e9ffb0' : '#1c1013'} stroke-width="3" />
     <g transform={`translate(${EYE.join(',')})`}>
@@ -37,15 +39,13 @@ const picture = { x: 5, y: 3, width: 430, height: 351 };
         <ellipse rx="13" ry="15" fill="#1c1013" />
         <circle cx="-4" cy="-6" r="4.5" fill="#fff" />
       </g>
-      {
-        glow ? (
-          <Eyelid fill="#0a0d08" />
-        ) : (
-          <g class="skin">
-            <Eyelid fill="#78a84c" />
-          </g>
-        )
-      }
+    </g>
+  </g>
+</svg>
+<svg viewBox={viewBox} class={glow ? undefined : 'skin'}>
+  <g class="breath">
+    <g transform={`translate(${EYE.join(',')})`}>
+      <Eyelid fill={glow ? '#0a0d08' : '#78a84c'} />
     </g>
   </g>
 </svg>
