@@ -4,3 +4,9 @@ Dockerfile
 *.md
 ecosystem.config.js
 docs/
+.git/
+.env
+.local/
+.playwright-mcp/
+.astro/
+dist/
