@@ -3,11 +3,14 @@ import { $, body, isNight, mid, root, still, wait } from './dom';
 import { fly } from './fly';
 import { lamp, measure, setLamp } from './lamp';
 import { tune } from './screen';
-import { RUNS, board, letters, sign } from './sign';
+import { RUNS, BRAND_W, board, letters, sign } from './sign';
 import state from './state';
 import { toyImages } from './toys';
 
 type Point = { x: number; y: number };
+
+// how far the firefly flies while spelling the sign
+const flightWidth = () => Math.min(innerWidth * 0.8, 900);
 
 function preload(): { done: number; total: number } {
   const pics = [...document.images, ...Object.values(toyImages)];
@@ -34,7 +37,7 @@ async function spell(
   progress: { done: number; total: number },
   scale: number,
 ): Promise<boolean> {
-  const target = Math.min(innerWidth * 0.8, 900);
+  const target = flightWidth();
   const height = sign.offsetHeight * scale;
   let skip = false;
   const skipIt = () => (skip = true);
@@ -55,7 +58,7 @@ async function spell(
         innerHeight * 0.46 + Math.sin(now / 130) * height * 0.16 - height * 0.1;
       fly.vx = 120;
       letters.forEach((l, i) => {
-        if (prog > RUNS[i]![0] / 1056) l.keep = true;
+        if (prog > RUNS[i]![0] / BRAND_W) l.keep = true;
       });
       if (skip || prog >= 1.05 || now - t0 > 9000) done();
       else requestAnimationFrame(go);
@@ -87,7 +90,7 @@ async function intro(progress: { done: number; total: number }): Promise<void> {
     stage.offsetWidth / Number(getComputedStyle(root).getPropertyValue('--sw'));
   const w = sign.offsetWidth;
   const h = sign.offsetHeight;
-  const scale = Math.min(innerWidth * 0.8, 900) / w;
+  const scale = flightWidth() / w;
   const st = stage.getBoundingClientRect();
   const ox = st.left + sign.offsetLeft + w / 2;
   const oy = st.top + sign.offsetTop - 200 * u;
@@ -118,9 +121,12 @@ async function boot(): Promise<void> {
   wear();
   measure();
   body.classList.add('loading');
+  // a click that skips the intro must not reach what the dark hides
+  $('#stage').inert = true;
   const progress = preload();
   if (!still) await intro(progress);
   body.classList.remove('loading');
+  $('#stage').inert = false;
   setLamp(true);
   letters.forEach((l) => (l.keep = false));
   state.loading = false;

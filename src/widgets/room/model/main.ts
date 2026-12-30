@@ -61,6 +61,13 @@ function live(now: number, dt: number): void {
 }
 
 function frame(now: number): void {
+  // asked for first, so an error in one frame does not stop the loop
+  requestAnimationFrame(frame);
+  // the cursor follows every refresh, the rest is capped for fast screens
+  if (now - last < 1000 / 75) {
+    place();
+    return;
+  }
   const dt = Math.min(0.04, (now - last) / 1000);
   last = now;
   if (fly.auto && !state.loading && !fly.eaten && !still) steer(dt, now / 1000);
@@ -69,7 +76,6 @@ function frame(now: number): void {
   signStep(dt, now);
   if (!still) live(now, dt);
   screenStep(dt, now / 1000);
-  requestAnimationFrame(frame);
 }
 
 addEventListener('resize', () => {

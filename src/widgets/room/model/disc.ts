@@ -16,10 +16,13 @@ interface Pose {
   rot?: number;
 }
 
-let loading = false;
+let inserting = false;
 let turn = 0;
+// widths the case and the disc are drawn at in the CSS, before scaling
+const CASE_W = 215;
+const DISC_R = 84;
 
-const isLoading = () => loading;
+const isInserting = () => inserting;
 const ejecting = () => cases.some((c) => c.dataset.back);
 
 const at = (radius: number, to: Spot, { sx, sy, rot }: Pose) => {
@@ -38,9 +41,9 @@ async function eject(i: number): Promise<void> {
   const slot = mid($('#slot'));
   disc.removeAttribute('id');
   $('#disc').after(disc);
-  const s = c.offsetWidth / 215;
-  const r = 84 * s;
-  const k = (slot.w * 0.92) / (168 * s);
+  const s = c.offsetWidth / CASE_W;
+  const r = DISC_R * s;
+  const k = (slot.w * 0.92) / (2 * DISC_R * s);
   disc.style.setProperty('--cs', `${s}px`);
   const up = { x: slot.x, y: slot.y - r * 1.4 };
   const whole = { sx: 1, sy: 1 };
@@ -53,7 +56,7 @@ async function eject(i: number): Promise<void> {
     { duration: 280, easing: 'ease-out', fill: 'forwards' },
   ).finished;
   const f = mid($('.cd', c));
-  const e = f.w / (168 * s);
+  const e = f.w / (2 * DISC_R * s);
   await disc.animate(
     [
       { opacity: 1, transform: at(r, up, whole) },
@@ -68,17 +71,17 @@ async function eject(i: number): Promise<void> {
   delete c.dataset.back;
 }
 
-async function fly(c: HTMLElement): Promise<void> {
+async function flyDisc(c: HTMLElement): Promise<void> {
   const disc = $('#disc');
   const slot = mid($('#slot'));
   c.classList.add('active');
   beep(300, { d: 0.1, type: 'square', vol: 0.05, to: 500 });
   await wait(750);
   const f = mid($('.cd', c));
-  const s = f.w / 168;
+  const s = f.w / (2 * DISC_R);
   disc.style.setProperty('--cs', `${s}px`);
-  const r = 84 * s;
-  const k = (slot.w * 0.92) / (168 * s);
+  const r = DISC_R * s;
+  const k = (slot.w * 0.92) / (2 * DISC_R * s);
   const top = Math.max(r * 0.7, Math.min(f.y, slot.y) - f.h * 1.1);
   const lifted = { x: f.x, y: f.y - f.h * 0.45 };
   const half = { x: (f.x + slot.x) / 2, y: top };
@@ -121,7 +124,13 @@ async function fly(c: HTMLElement): Promise<void> {
 }
 
 async function insert(i: number): Promise<void> {
-  if (loading || ejecting()) return;
+  if (inserting) return;
+  if (ejecting()) {
+    // the click waits for the disc on its way back
+    inserting = true;
+    while (ejecting()) await wait(50);
+    inserting = false;
+  }
   const old = currentChannel();
   if (i === old) {
     tune(-1);
@@ -129,14 +138,14 @@ async function insert(i: number): Promise<void> {
     return;
   }
   if (old >= 0) {
-    loading = true;
+    inserting = true;
     tune(-1);
     await eject(old);
     await wait(180);
   }
-  loading = true;
-  if (!still) await fly(cases[i]!);
-  loading = false;
+  inserting = true;
+  if (!still) await flyDisc(cases[i]!);
+  inserting = false;
   tune(i);
   todo('play');
 }
@@ -149,10 +158,13 @@ function showSecret(): void {
 
 cases.forEach((c, i) => c.addEventListener('click', () => void insert(i)));
 
-$('#k-ch').addEventListener('click', (e) => {
-  if (loading || ejecting()) return;
+const channelKnob = $('#k-ch');
+const soundKnob = $('#k-snd');
+
+channelKnob.addEventListener('click', () => {
+  if (inserting || ejecting()) return;
   turn += 72;
-  (e.currentTarget as HTMLElement).style.rotate = `${turn}deg`;
+  channelKnob.style.rotate = `${turn}deg`;
   const old = currentChannel();
   const next = old + 1 > (state.unlocked ? SECRET : SECRET - 1) ? -1 : old + 1;
   if (next >= 0 && next < SECRET) {
@@ -163,12 +175,9 @@ $('#k-ch').addEventListener('click', (e) => {
   void eject(old);
 });
 
-$('#k-snd').addEventListener('click', (e) => {
-  (e.currentTarget as HTMLElement).setAttribute(
-    'aria-pressed',
-    String(toggleSound()),
-  );
+soundKnob.addEventListener('click', () => {
+  soundKnob.setAttribute('aria-pressed', String(toggleSound()));
   beep(700, { d: 0.15 });
 });
 
-export { isLoading, showSecret };
+export { isInserting, showSecret };

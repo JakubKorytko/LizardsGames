@@ -1,4 +1,4 @@
-import { isLoading, showSecret } from './disc';
+import { isInserting, showSecret } from './disc';
 import { $, $$, body, mid, still, wait } from './dom';
 import { beep, party } from './sound';
 import state from './state';
@@ -48,6 +48,8 @@ async function collect(secret: HTMLElement): Promise<void> {
   stickers.setAttribute('aria-label', 'Open channel 0');
   party(2600);
   await wait(900);
+  // a disc still in the air would replace the channel on arrival
+  while (isInserting()) await wait(100);
   showSecret();
 }
 
@@ -55,5 +57,5 @@ $$('.secret').forEach((s) =>
   s.addEventListener('click', () => void collect(s)),
 );
 stickers.addEventListener('click', () => {
-  if (state.unlocked && !isLoading()) showSecret();
+  if (state.unlocked && !isInserting()) showSecret();
 });

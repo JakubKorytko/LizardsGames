@@ -13,7 +13,7 @@ const rows = $$('#todo li');
 function load(): Day {
   try {
     const saved = JSON.parse(localStorage.getItem(KEY) ?? 'null') as Day | null;
-    if (saved?.day === today) return saved;
+    if (saved?.day === today && Array.isArray(saved.done)) return saved;
   } catch {
     // storage can be blocked or hold something else, the list then starts empty
   }
@@ -39,7 +39,9 @@ function todo(id: string): void {
   if (list.done.includes(id)) return;
   list.done.push(id);
   try {
-    localStorage.setItem(KEY, JSON.stringify(list));
+    // found stickers do not outlast a reload, so neither does their tick
+    const done = list.done.filter((item) => item !== 'secrets');
+    localStorage.setItem(KEY, JSON.stringify({ day: list.day, done }));
   } catch {
     // without storage the tick lasts until reload
   }

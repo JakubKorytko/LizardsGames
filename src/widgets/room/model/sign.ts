@@ -30,6 +30,8 @@ const RUNS: [number, number][] = [
   [932, 987],
   [994, 1048],
 ];
+// width of the brand drawing the runs are measured in
+const BRAND_W = 1056;
 const NOTES = [0, 2, 4, 7, 9, 12, 14, 16, 19, 21, 24, 26, 28];
 
 const sign = $('#letters');
@@ -89,7 +91,7 @@ function sizeSign(): void {
 function drawSign(): void {
   if (!pw) sizeSign();
   ink.clearRect(0, 0, pen.width, pen.height);
-  const k = (pw * 0.86) / 1056;
+  const k = (pw * 0.86) / BRAND_W;
   const t = tint.canvas;
   letters.forEach((l, i) => {
     const [a, z] = RUNS[i]!;
@@ -106,7 +108,7 @@ function drawSign(): void {
     ink.shadowColor = `rgba(${accent.join(',')},${l.glow})`;
     ink.shadowBlur = l.glow > 0.02 ? ph * 0.13 : 0;
     ink.drawImage(t, x, y);
-    if (i) return;
+    if (i || !face.naturalWidth) return;
     ink.shadowBlur = 0;
     ink.drawImage(face, a - 2, 0, z - a + 4, 299, x, y, w, h);
   });
@@ -151,7 +153,7 @@ function signStep(dt: number, now: number): void {
   let key = '';
   letters.forEach((l, i) => {
     const [a, z] = RUNS[i]!;
-    const x = box.left + box.width * (0.02 + ((a + z) / 2112) * 0.96);
+    const x = box.left + box.width * (0.02 + ((a + z) / (2 * BRAND_W)) * 0.96);
     const d = Math.abs(fly.x - x) / (box.width * 0.075);
     const on = close && d < 1;
     if (!still) {
@@ -184,4 +186,4 @@ function signStep(dt: number, now: number): void {
   }
 }
 
-export { sign, board, letters, RUNS, tintSign, sizeSign, signStep };
+export { sign, board, letters, RUNS, BRAND_W, tintSign, sizeSign, signStep };

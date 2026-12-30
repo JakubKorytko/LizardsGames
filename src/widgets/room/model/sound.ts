@@ -35,12 +35,15 @@ function toggleSound(): boolean {
   return enabled;
 }
 
+let partyEnd = 0;
+
 function party(ms: number): void {
+  clearTimeout(partyEnd);
   body.classList.add('party');
   [523, 659, 784, 1047].forEach((f, i) =>
     setTimeout(() => beep(f, { d: 0.4 }), i * 110),
   );
-  setTimeout(() => body.classList.remove('party'), ms);
+  partyEnd = window.setTimeout(() => body.classList.remove('party'), ms);
 }
 
 export { beep, toggleSound, party };
